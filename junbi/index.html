@@ -39,6 +39,18 @@ details p{margin:6px 0}
 .done input{width:34px;height:34px;flex:none;accent-color:var(--ok-line);cursor:pointer}
 .box{border:2px dashed var(--sub);border-radius:12px;padding:8px 14px;margin:12px 0;background:#fafafa;word-break:break-all}
 .ic{font-size:1.4rem;margin-right:8px}
+.toc{margin:10px 0}
+.toc-row{display:flex;align-items:center;gap:10px;min-height:60px;padding:10px 14px;margin:8px 0;border:2px solid var(--key-line);border-radius:14px;background:#fbfcfe;color:var(--text);text-decoration:none;font-weight:700;font-size:1.1rem;word-break:normal}
+.toc-row:hover{background:var(--key-bg)}
+.toc-row .tt{flex:1}
+.toc-row .st{flex:none;font-size:1rem;color:var(--accent-d)}
+@media (max-width:520px){.toc-row{flex-wrap:wrap;row-gap:2px}.toc-row .tt{flex:1 1 70%}.toc-row .st{flex:1 1 100%;padding-left:34px;font-size:.92rem}}
+.toc-row.done{background:var(--ok-bg);border-color:var(--ok-line)}
+.toc-row.done .st{color:#1f6a37}
+.tocbtn{display:none;font:inherit;font-weight:700;font-size:1rem;min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--accent);background:#fff;color:var(--accent-d);cursor:pointer}
+.js .tocbtn{display:inline-block}
+.tocbtn[hidden]{display:none!important}
+.hright{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .list5{list-style:none;padding:0;margin:10px 0}
 .list5 li{padding:8px 12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fbfcfe}
 .big{display:none;margin-top:14px;font-size:1.2rem;font-weight:700;background:var(--accent);color:#fff;border:0;border-radius:14px;padding:14px 32px;min-height:56px;cursor:pointer}
@@ -52,7 +64,7 @@ details p{margin:6px 0}
 .head{display:none}
 /* JS on: one card at a time */
 .js .head{display:block;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;margin-bottom:10px}
-.js .hrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700}
+.js .hrow{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}
 .js #prog{font-size:1.1rem}
 .js #secname{font-size:1rem;color:var(--accent-d);text-align:right}
 .js .bar{height:8px;background:#d9e1f0;border-radius:99px;margin-top:6px;overflow:hidden}
@@ -103,7 +115,7 @@ nav.nav{display:none}
 <div class="wrap">
 
 <div class="head" role="group" aria-label="進み具合">
- <div class="hrow"><span id="prog" aria-live="polite">1 / 1</span><span id="secname"></span></div>
+ <div class="hrow"><span id="prog" aria-live="polite">1 / 1</span><span class="hright"><span id="secname"></span><button type="button" class="tocbtn" id="tocbtn" hidden>目次へ</button></span></div>
  <div class="bar" aria-hidden="true"><i id="barfill"></i></div>
 </div>
 
@@ -113,15 +125,17 @@ nav.nav{display:none}
 <article class="card" id="card-1" data-sec="はじめに" data-t="表紙">
  <span class="sec">はじめに</span>
  <h1>合宿までの準備</h1>
- <p>この準備が終わると、次の5つが手元に揃います。</p>
- <ul class="list5">
-  <li><span class="ic" aria-hidden="true">💳</span>Claude のアカウントと有料プラン</li>
-  <li><span class="ic" aria-hidden="true">🖥️</span>Claude Desktop（AIを動かすアプリ）</li>
-  <li><span class="ic" aria-hidden="true">🌐</span>Chrome の拡張機能「Claude in Chrome」</li>
-  <li><span class="ic" aria-hidden="true">🐙</span>GitHub のアカウント</li>
-  <li><span class="ic" aria-hidden="true">📝</span>Obsidian（メモアプリ）</li>
- </ul>
+ <p>行きたい項目を押すと、その最初のカードに移ります。</p>
+ <nav class="toc" aria-label="目次">
+  <a class="toc-row" href="#card-2"><span class="ic" aria-hidden="true">📖</span><span class="tt">はじめる前に</span><span class="st">読む</span></a>
+  <a class="toc-row" href="#card-3" data-count="1. Claude の準備"><span class="ic" aria-hidden="true">💳</span><span class="tt">1. Claude の準備</span><span class="st"></span></a>
+  <a class="toc-row" href="#card-8" data-count="2. Claude in Chrome"><span class="ic" aria-hidden="true">🌐</span><span class="tt">2. Claude in Chrome</span><span class="st"></span></a>
+  <a class="toc-row" href="#card-12" data-count="3. GitHub"><span class="ic" aria-hidden="true">🐙</span><span class="tt">3. GitHub</span><span class="st"></span></a>
+  <a class="toc-row" href="#card-16" data-count="4. Obsidian"><span class="ic" aria-hidden="true">📝</span><span class="tt">4. Obsidian</span><span class="st"></span></a>
+  <a class="toc-row" href="#card-18"><span class="ic" aria-hidden="true">✅</span><span class="tt">最後のチェック</span><span class="st">確認する</span></a>
+ </nav>
  <p><b>全部で <span class="total">19</span> 枚。1枚ずつ進めば大丈夫です。</b></p>
+ <p class="note">上から順に進めるときは、下の「次へ」（または「はじめる」）を押します。</p>
  <p class="note">この段階では、使い方を覚える必要はありません。アカウントを作り、アプリを入れるだけです。設定は、このあと届くファイルを使って AI が案内します。主な対象は Windows 11 です。Mac の方は「Mac の人は」の欄をご覧ください。</p>
  <button type="button" class="big" data-go="next">はじめる</button>
 </article>
@@ -451,6 +465,16 @@ nav.nav{display:none}
   m.appendChild(im);top.appendChild(tl);top.appendChild(m);imgs[k]=im;
  });
  var lastStage=0;
+ function toc(){
+  [].forEach.call(document.querySelectorAll('.toc-row[data-count]'),function(r){
+   var sec=r.getAttribute('data-count'),tot=0,ok=0;
+   boxes.forEach(function(b){if(b.closest('.card').getAttribute('data-sec')===sec){tot++;if(b.checked)ok++;}});
+   var st=r.querySelector('.st');
+   var all=tot>0&&ok===tot;
+   r.classList.toggle('done',all);
+   st.textContent=all?'✓ できた':ok+' / '+tot+' できた';
+  });
+ }
  function load(){
   try{var s=JSON.parse(localStorage.getItem(KEY));if(s){cur=parseInt(s.i,10)||0;st=s.c||{};}}catch(e){}
  }
@@ -498,7 +522,7 @@ nav.nav{display:none}
   next.disabled=(i===N-1);
   if(i===N-2)summary();
   save();
-  try{history.replaceState(null,'','#'+cards[i].id);}catch(e){}
+  document.getElementById('tocbtn').hidden=(i===0);
   if(!noFocus){
    window.scrollTo(0,0);
    var h=cards[i].querySelector('h1,h2');
@@ -510,7 +534,7 @@ nav.nav{display:none}
  load();
  boxes.forEach(function(b){
   b.checked=!!st[b.getAttribute('data-k')];
-  b.addEventListener('change',function(){st[b.getAttribute('data-k')]=b.checked;save();summary();});
+  b.addEventListener('change',function(){st[b.getAttribute('data-k')]=b.checked;save();summary();toc();});
  });
  prev.addEventListener('click',function(){go(-1);});
  next.addEventListener('click',function(){go(1);});
@@ -526,15 +550,18 @@ nav.nav{display:none}
   if(!window.confirm('チェックを全部消して、最初からやり直します。よろしいですか？'))return;
   st={};
   boxes.forEach(function(b){b.checked=false;});
-  summary();
+  summary();toc();
   show(0,-1);
  });
  var opened=[];
  window.addEventListener('beforeprint',function(){opened=[];[].forEach.call(document.querySelectorAll('details'),function(d){opened.push(d.open);d.open=true;});});
  window.addEventListener('afterprint',function(){[].forEach.call(document.querySelectorAll('details'),function(d,k){d.open=!!opened[k];});});
- summary();
+ summary();toc();
+ var tb=document.getElementById('tocbtn');
+ tb.addEventListener('click',function(){show(0,-1);});
+ [].forEach.call(document.querySelectorAll('.toc-row'),function(a){a.addEventListener('click',function(ev){ev.preventDefault();var n=parseInt(a.getAttribute('href').slice(6),10)-1;show(n,1);});});
  var hi=hashIndex();
- show(hi>=0?hi:cur,1,true);
+ show(hi>=0?hi:0,1,true);
 })();
 </script>
 </body>
