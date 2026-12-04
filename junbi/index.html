@@ -85,6 +85,22 @@ nav.nav{display:none}
 .js .reset{display:inline}
 .reset{display:none}
 @media (prefers-reduced-motion:reduce){.js .card.on,.js .card.back.on{animation:none}.js .bar i{transition:none}}
+.os-mac .only-win,.os-win .only-mac,.os-none .only-mac{display:none}
+.macnote{display:none}
+.os-none .macnote{display:block}
+html:not(.js) .only-win::before,html:not(.js) .only-mac::before{font-weight:700;color:var(--accent-d)}
+html:not(.js) .only-win::before{content:"【Windows の場合】 "}
+html:not(.js) .only-mac::before{content:"【Mac の場合】 "}
+.oschoose{margin:12px 0 16px;padding:14px 16px;border:2px solid var(--key-line);border-radius:14px;background:#f7faff}
+.oschoose p{margin:6px 0}
+.osbtns{display:none;gap:12px;flex-wrap:wrap;margin:10px 0}
+.js .osbtns{display:flex}
+.osbtns[hidden],.osnow[hidden]{display:none!important}
+.osbtn{flex:1 1 220px;font:inherit;font-weight:700;font-size:1.2rem;min-height:64px;padding:10px 16px;border-radius:14px;border:2px solid var(--accent);background:#fff;color:var(--accent-d);cursor:pointer}
+.osbtn:hover{background:var(--key-bg)}
+.osswitch{font:inherit;font-weight:700;font-size:1rem;min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--accent);background:#fff;color:var(--accent-d);cursor:pointer;margin-left:6px}
+.nojsnote{display:block}
+.js .nojsnote{display:none}
 
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}
 .top .tl{flex:1;min-width:0}
@@ -100,7 +116,11 @@ nav.nav{display:none}
 @media (prefers-reduced-motion:reduce){.mas img.pop{animation:none}}
 @media print{
  body{background:#fff;font-size:12pt}
- .head,nav.nav,.reset,.big{display:none!important}
+ .head,nav.nav,.reset,.big,.osbtns,.osswitch,.macnote{display:none!important}
+ .os-mac .only-win,.os-win .only-mac,.os-none .only-mac{display:revert!important}
+ .only-win::before,.only-mac::before{font-weight:700}
+ .only-win::before{content:"【Windows の場合】 "}
+ .only-mac::before{content:"【Mac の場合】 "}
  .js .card{display:block!important;animation:none}
  .mas img.pop{animation:none}
  .card{break-inside:avoid;box-shadow:none;margin:0 0 10pt;padding:12pt}
@@ -125,6 +145,13 @@ nav.nav{display:none}
 <article class="card" id="card-1" data-sec="はじめに" data-t="表紙">
  <span class="sec">はじめに</span>
  <h1>合宿までの準備</h1>
+ <div class="oschoose" id="oschoose">
+  <p class="note">この資料は、もともと Mac で作り、Windows でも使えるように手直ししています。まだ確かめきれていない所もあります。分からない所があれば、合宿の LINE グループで椛島までお知らせください。</p>
+  <p><b>お使いのパソコンを選んでください。</b>選ぶと、そのパソコン用の手順だけが表示されます。</p>
+  <div class="osbtns" id="osbtns"><button type="button" class="osbtn" data-os="win">Windows の方はこちら</button><button type="button" class="osbtn" data-os="mac">Mac の方はこちら</button></div>
+  <p class="osnow" id="osnow" hidden>いまは <b id="osname"></b> の手順を表示しています。<button type="button" class="osswitch" id="osswitch"></button></p>
+  <p class="note nojsnote">この環境では切り替えができないため、Windows と Mac の両方の手順をそのまま並べています。</p>
+ </div>
  <p>行きたい項目を押すと、その最初のカードに移ります。</p>
  <nav class="toc" aria-label="目次">
   <a class="toc-row" href="#card-2"><span class="ic" aria-hidden="true">📖</span><span class="tt">はじめる前に</span><span class="st">読む</span></a>
@@ -136,7 +163,7 @@ nav.nav{display:none}
  </nav>
  <p><b>全部で <span class="total">19</span> 枚。1枚ずつ進めば大丈夫です。</b></p>
  <p class="note">上から順に進めるときは、下の「次へ」（または「はじめる」）を押します。</p>
- <p class="note">この段階では、使い方を覚える必要はありません。アカウントを作り、アプリを入れるだけです。設定は、このあと届くファイルを使って AI が案内します。主な対象は Windows 11 です。Mac の方は「Mac の人は」の欄をご覧ください。</p>
+ <p class="note">この段階では、使い方を覚える必要はありません。アカウントを作り、アプリを入れるだけです。設定は、このあと届くファイルを使って AI が案内します。</p>
  <button type="button" class="big" data-go="next">はじめる</button>
 </article>
 
@@ -149,6 +176,7 @@ nav.nav{display:none}
   <li>Windows 11 または Mac のパソコン</li>
   <li>Google Chrome（なければ途中で入れます）</li>
   <li>メールアドレス</li>
+  <li>Google（またはメール）のパスワードか、確認に使うスマホ（Google でサインインすると、新しいパソコンでは、パスワードやスマホでの確認を求められることがあります）</li>
   <li>Claude の支払い方法</li>
  </ul>
  <span class="lbl">安全のために</span>
@@ -204,18 +232,24 @@ nav.nav{display:none}
  <span class="sec">1. Claude の準備</span>
  <h2>Claude Desktop をダウンロードする</h2>
  <span class="lbl">やること</span>
- <p>公式のダウンロードページを開き、<b>Windows の欄</b>のボタンを押します。</p>
- <p><a href="https://claude.com/download" target="_blank" rel="noopener">https://claude.com/download</a></p>
+ <p>公式のダウンロードページを開き、お使いのパソコン用のボタンを押します。</p>
+ <p><a href="https://claude.com/ja/download" target="_blank" rel="noopener">https://claude.com/ja/download</a></p>
  <span class="lbl">押すボタン</span>
- <p><span class="key">Download</span>（Windows の欄）</p>
- <p class="note">ページ上部には「Download for macOS」というボタンもありますが、Windows の方は Windows の欄のほうです。</p>
+ <div class="only-win">
+  <p><span class="key">Windows 用ダウンロード</span></p>
+  <p class="note">ページの上のほうに、「Windows 用ダウンロード」「Windows（arm64）」「Microsoft Store」が並んでいます。ふつうは「Windows 用ダウンロード」を押します。「Windows（arm64）」は、ARM のパソコン（一部の Surface など）の方だけです。「Microsoft Store」は、今回は押さなくて大丈夫です。</p>
+ </div>
+ <div class="only-mac">
+  <p>ページの上のほうにある、macOS 用のダウンロードボタンを押します。</p>
+  <p class="note">表示が少し違うときは、macOS と書かれたダウンロードのボタンを押してください。</p>
+ </div>
+ <span class="lbl">そのあと</span>
+ <p class="only-win">ダウンロードが始まると、インストーラーのファイルが、ブラウザの「ダウンロード一覧」に出ます。ダウンロード一覧は、キーボードの Ctrl キー＋J でも開けます。</p>
+ <p class="only-mac">ダウンロードが始まると、ファイルが、ブラウザのダウンロード一覧と「ダウンロード」フォルダに入ります。</p>
  <span class="lbl">できたら</span>
  <div class="after">インストーラーのファイルがダウンロードされた。</div>
  <label class="done"><input type="checkbox" data-k="c5"> できた</label>
- <div class="mac"><b>Mac の人は：</b>同じページの「Download for macOS」を押します。</div>
- <details><summary>パソコンが ARM（一部の Surface など）のとき</summary>
-  <p>ダウンロードページにある「Windows (arm 64)」の欄の「Download」を選びます。</p>
- </details>
+ <div class="mac macnote"><b>Mac の人は：</b>同じページの、macOS 用のダウンロードボタンを押します。表紙で「Mac の方はこちら」を選ぶと、Mac 用の手順だけが出ます。</div>
 </article>
 
 <!-- 5 インストール＆サインイン -->
@@ -224,17 +258,24 @@ nav.nav{display:none}
  <h2>インストールして、サインインする</h2>
  <span class="lbl">やること</span>
  <ol class="steps">
-  <li>① ダウンロードしたインストーラーを開き、案内に従ってインストールします。</li>
-  <li>② スタートメニューから「Claude」を起動します。</li>
-  <li>③ 前のカードで作った<b>同じアカウント</b>でサインインします。</li>
+  <li class="only-win">① ダウンロード一覧（Ctrl キー＋J）から「ファイルを開く」を押してインストーラーを開き、案内に従ってインストールします。</li>
+  <li class="only-win">② スタートメニューから「Claude」を起動します。</li>
+  <li class="only-win">③ 前のカードで作った<b>同じアカウント</b>でサインインします。</li>
+  <li class="only-win">④ ブラウザでサインインを終えると、「このサイトは、Claude を開こうとしています」という小さな画面が出ることがあります。色が濃くて目立つほうは「キャンセル」です。押さないでください。色のついていない「開く」を押します。</li>
+  <li class="only-win">⑤ その画面が消えてしまったときは、ブラウザのページにある「Claude を開く」を押します。</li>
+  <li class="only-mac">① ダウンロードしたファイルを、ブラウザのダウンロード一覧か「ダウンロード」フォルダから開き、案内に従ってインストールします。</li>
+  <li class="only-mac">② アプリケーションフォルダから「Claude」を起動します。</li>
+  <li class="only-mac">③ 前のカードで作った<b>同じアカウント</b>でサインインします。</li>
+  <li class="only-mac">④ ブラウザでサインインを終えたあと、アプリを開いてよいか聞かれたら、アプリを開くほう（許可するほう）を選びます。画面が消えてしまったときは、ブラウザのページにある「Claude を開く」を押します。</li>
  </ol>
+ <div class="warn"><p><b>Google でサインインするとき：</b>新しいパソコンでは、Google のパスワードの入力や、スマホでの確認を求められることがあります。パスワードか、確認に使うスマホを手元に用意しておいてください。</p><p>パスワードを忘れたときは、いきなり再設定せず、まず画面の「別の方法を試す」を押して、スマホでの確認を試してください。</p></div>
  <span class="lbl">できたら</span>
  <div class="after">Claude のアプリの画面が開いた。</div>
  <label class="done"><input type="checkbox" data-k="c6"> できた</label>
- <div class="mac"><b>Mac の人は：</b>インストールして、アプリケーションフォルダから「Claude」を起動します。</div>
+ <div class="mac macnote"><b>Mac の人は：</b>インストールして、アプリケーションフォルダから「Claude」を起動します。表紙で「Mac の方はこちら」を選ぶと、Mac 用の手順だけが出ます。</div>
  <details><summary>うまくいかないとき</summary>
   <p>「オンラインでサインインしてください」と出る場合は、サインインを完了してからアプリを再起動してください。</p>
-  <p>Windows で事前に入れておくべきもの（Git など）は、公式ページでは確認できませんでした <span class="unk">（未確認）</span>。必要なものは、このあと届くファイル（STEP）の中で AI が案内しますので、今は入れなくて大丈夫です。</p>
+  <p class="only-win">Windows で事前に入れておくべきもの（Git など）は、公式ページでは確認できませんでした <span class="unk">（未確認）</span>。必要なものは、このあと届くファイル（STEP）の中で AI が案内しますので、今は入れなくて大丈夫です。</p>
  </details>
 </article>
 
@@ -263,6 +304,12 @@ nav.nav{display:none}
  <span class="lbl">やること</span>
  <p>Chrome がすでに入っていれば、このカードは「できた」にして次へ進みます。入っていなければ、Google の公式サイトから入れます。</p>
  <p><a href="https://www.google.com/chrome/" target="_blank" rel="noopener">https://www.google.com/chrome/</a></p>
+ <div class="only-win">
+  <p>Edge などでこのページを開き、ダウンロードのボタンを押します。</p>
+  <div class="warn"><p>Edge でダウンロードすると、画面に「Microsoft Edge は Chrome と同じテクノロジで…」「今すぐ安全に閲覧する」という案内が出ることがあります。これは気にしなくて大丈夫です。押さずに、右の「×」で閉じてください。</p></div>
+  <p>ダウンロード一覧（Ctrl キー＋J）から「ChromeSetup.exe」を開きます。Windows の許可の画面（パソコンへの変更を許可するかを聞く画面）が出たら、「はい」を押します。</p>
+ </div>
+ <p class="only-mac">ページのダウンロードのボタンを押し、ダウンロードしたファイルを開いて、画面の案内に従って入れます。</p>
  <span class="lbl">できたら</span>
  <div class="after">Chrome が開ける。</div>
  <label class="done"><input type="checkbox" data-k="c8"> できた</label>
@@ -374,15 +421,17 @@ nav.nav{display:none}
  <span class="lbl">やること</span>
  <ul class="l">
   <li>公式サイトを開き、ボタンを押します。</li>
-  <li>ダウンロードしたファイル（.exe）を開き、インストールします。</li>
+  <li class="only-win">ダウンロード一覧（Ctrl キー＋J）から、ダウンロードしたファイル（.exe）を開き、インストールします。</li>
+  <li class="only-mac">ダウンロードしたファイル（.dmg）を開き、Obsidian をアプリケーションフォルダに入れます。</li>
  </ul>
  <p><a href="https://obsidian.md/download" target="_blank" rel="noopener">https://obsidian.md/download</a></p>
  <span class="lbl">押すボタン</span>
- <p><span class="key">Download for Windows</span></p>
+ <p class="only-win"><span class="key">Download for Windows</span></p>
+ <p class="only-mac">Mac 用のダウンロードボタンを押します（ボタンの表記は少し違うことがあります）。</p>
  <span class="lbl">できたら</span>
  <div class="after">Obsidian のインストールが終わった。</div>
  <label class="done"><input type="checkbox" data-k="c16"> できた</label>
- <div class="mac"><b>Mac の人は：</b>同じページから Mac 用（.dmg）をダウンロードして、アプリケーションフォルダに入れます。</div>
+ <div class="mac macnote"><b>Mac の人は：</b>同じページから Mac 用（.dmg）をダウンロードして、アプリケーションフォルダに入れます。表紙で「Mac の方はこちら」を選ぶと、Mac 用の手順だけが出ます。</div>
  <p class="note">公式の料金ページには、Obsidian は「Free without limits」（制限なしで無料）と書かれています。</p>
 </article>
 
@@ -531,6 +580,20 @@ nav.nav{display:none}
  }
  function go(d){show(cur+d,d);}
 
+ var OSKEY='gasshuku-prep-os',os='';
+ try{var o=localStorage.getItem(OSKEY);if(o==='win'||o==='mac')os=o;}catch(e){}
+ var osbtns=document.getElementById('osbtns'),osnow=document.getElementById('osnow'),osname=document.getElementById('osname'),osswitch=document.getElementById('osswitch');
+ function setOS(v,persist){
+  os=v;
+  de.className=de.className.replace(/\bos-(win|mac|none)\b/g,'').replace(/\s+/g,' ').replace(/\s$/,'')+' os-'+(v||'none');
+  if(persist){try{localStorage.setItem(OSKEY,v);}catch(e){}}
+  osbtns.hidden=!!v;
+  osnow.hidden=!v;
+  if(v){osname.textContent=(v==='mac')?'Mac':'Windows';osswitch.textContent=(v==='mac')?'Windows に切り替える':'Mac に切り替える';osswitch.setAttribute('data-os',(v==='mac')?'win':'mac');}
+ }
+ [].forEach.call(document.querySelectorAll('.osbtn'),function(b){b.addEventListener('click',function(){setOS(b.getAttribute('data-os'),true);});});
+ osswitch.addEventListener('click',function(){setOS(osswitch.getAttribute('data-os'),true);});
+ setOS(os,false);
  load();
  boxes.forEach(function(b){
   b.checked=!!st[b.getAttribute('data-k')];
