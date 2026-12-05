@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ステップ2：土台の道具を入れる</title>
+<title>ステップ2 土台の道具（Node.js・Python）</title>
 <script>document.documentElement.className+=" js";</script>
 <style>
 :root{--bg:#f3f6fb;--card:#fff;--text:#1d2330;--sub:#4a5568;--accent:#1a56c4;--accent-d:#123f93;--line:#d6dbe4;--warn-bg:#fff4e0;--warn-line:#c98512;--ok-bg:#e8f5ec;--ok-line:#2f8049;--ng:#fdecec;--ngl:#b83c3c;--key-bg:#e3ecff;--key-line:#8aa6e0;--key-text:#0f3485}
@@ -164,7 +164,7 @@ code{background:#eef1f6;padding:0 4px;border-radius:4px;font-size:.92em;word-bre
 <article class="card" id="card-1" data-sec="はじめに" data-t="表紙">
 <a href="../" style="display:inline-block;font-size:.85rem;font-weight:400;line-height:1.4;margin:0 0 8px;color:var(--accent)">← 総合ガイドへ</a>
  <span class="sec">はじめに</span>
- <h1>ステップ2：土台の道具を入れる</h1>
+ <h1>ステップ2 土台の道具（Node.js・Python）</h1>
  <div class="oschoose" id="oschoose">
   <p class="note">この資料は、Windows 11 を中心に作っています。まだ確かめきれていない所もあります。分からない所があれば、合宿の LINE グループで椛島までお知らせください。</p>
   <p><b>お使いのパソコンを選んでください。</b>選ぶと、そのパソコン用の手順だけが表示されます。</p>
@@ -175,12 +175,10 @@ code{background:#eef1f6;padding:0 4px;border-radius:4px;font-size:.92em;word-bre
  <p>行きたい項目を押すと、その最初のカードに移ります。</p>
  <nav class="toc" aria-label="目次">
   <a class="toc-row" href="#card-2"><span class="ic" aria-hidden="true">📖</span><span class="tt">ステップ2とは</span><span class="st">読む</span></a>
-  <a class="toc-row" href="#card-3"><span class="ic" aria-hidden="true">💻</span><span class="tt">パソコンが2台あるとき</span><span class="st">読む</span></a>
-  <a class="toc-row" href="#card-5" data-count="土台の道具"><span class="ic" aria-hidden="true">🧰</span><span class="tt">土台の道具を入れる</span><span class="st"></span></a>
-  <a class="toc-row" href="#card-7" data-count="遠隔操作（任意）"><span class="ic" aria-hidden="true">🌐</span><span class="tt">遠隔操作の設定（任意）</span><span class="st"></span></a>
-  <a class="toc-row" href="#card-8"><span class="ic" aria-hidden="true">✅</span><span class="tt">最後のチェック</span><span class="st">確認する</span></a>
+  <a class="toc-row" href="#card-3" data-count="土台の道具"><span class="ic" aria-hidden="true">🧰</span><span class="tt">土台の道具を入れる</span><span class="st"></span></a>
+  <a class="toc-row" href="#card-5"><span class="ic" aria-hidden="true">✅</span><span class="tt">最後のチェック</span><span class="st">確認する</span></a>
  </nav>
- <p><b>全部で <span class="total">9</span> 枚。1枚ずつ進めば大丈夫です。</b></p>
+ <p><b>全部で <span class="total">6</span> 枚。1枚ずつ進めば大丈夫です。</b></p>
  <p class="note">上から順に進めるときは、下の「次へ」（または「はじめる」）を押します。</p>
  <button type="button" class="big" data-go="next">はじめる</button>
 </article>
@@ -193,72 +191,14 @@ code{background:#eef1f6;padding:0 4px;border-radius:4px;font-size:.92em;word-bre
  <span class="lbl">やること</span>
  <ul class="l">
   <li>Node.js と Python を入れる（Mac の方は、先に Homebrew も入れます）</li>
-  <li>パソコンが2台あるときの使い方を、知っておく</li>
-  <li>（希望する方だけ）自宅のパソコンを、外から操作できるようにする</li>
  </ul>
+ <p>合宿に持っていくパソコンで進めてください。</p>
  <p class="note">入れるのは AI です。あなたがやるのは、ログイン・「許可」「はい」のボタン・パスワードや暗証番号の入力・Python の版を選ぶことだけです。</p>
  <div class="warn"><p>パスワードや暗証番号（PIN）は、AI とのチャットに貼らないでください。</p></div>
 </article>
 
-<!-- 3 複数PC -->
-<article class="card" id="card-3" data-sec="パソコンが2台あるとき" data-t="パソコンが2台あるとき">
- <span class="sec">パソコンが2台あるとき</span>
- <h2>パソコンが2台あるとき</h2>
- <p class="note">よくある質問：「合宿にはノートパソコンを持っていきますが、ふだんはデスクトップを使っています。家に帰ってからも続けられますか？」</p>
- <span class="lbl">どのパソコンからでも使えるもの</span>
- <ul class="l">
-  <li>Google スプレッドシート、eBay、EAGLE</li>
-  <li>GitHub に保存したもの</li>
- </ul>
- <p class="note">同じログインがあれば、どのパソコンからでも使えます。</p>
- <span class="lbl">パソコンごとに別で、自動では移らないもの</span>
- <ul class="l">
-  <li>入れたアプリ</li>
-  <li>AI の道具（MCP）</li>
-  <li>スキル（AI への手順書）</li>
-  <li>eBay のキーのファイル（安全のため、GitHub には置きません）</li>
-  <li>ファイルから読み込んだ Chrome の拡張機能</li>
-  <li>Claude アプリの「このコンピューター」での作業の履歴（そのパソコンの中だけに残ります）</li>
- </ul>
- <span class="lbl">3つのやり方</span>
- <div class="tblwrap"><table class="cmp">
-  <thead><tr><th></th><th>① 2台とも設定する</th><th>② 自宅のパソコンを外から操作する</th><th>③ ②に加えて記録を自動で同期する</th></tr></thead>
-  <tbody>
-   <tr><th>向いている人</th><td>2台とも、ふつうに使いたい人</td><td>作業は自宅のパソコンだけで済ませたい人</td><td>②に加えて、2台で記録をそろえたい人</td></tr>
-   <tr><th>よい点</th><td>どちらのパソコンでも、単独で動く</td><td>移すものが何もない。自宅の環境がそのまま使える</td><td>Obsidian の記録と AI の記憶が、2台で自動的にそろう</td></tr>
-   <tr><th>注意</th><td>2台それぞれに、同じ手順をします。eBay のキーのファイルは、人が移します</td><td>自宅のパソコンの電源を入れたまま、インターネットにつないでおきます。スリープはオフにします</td><td>やり方は準備中です。できしだいご案内します</td></tr>
-  </tbody>
- </table></div>
- <details><summary>① 2台とも設定するときの、eBay のキーについて</summary>
-  <p>2台目では、<b>ステップ1とステップ2（このあとのステップも）</b>の資料を、そのパソコンの AI にも渡して設定します。1台目で済ませたことも、2台目では、もう一度必要です。eBay のキーのファイルだけは、人が移します。</p>
-  <p>いちばん簡単なのは、2台目で eBay の開発者のページを開き、同じ値を、2台目のキーのファイルに貼ることです。</p>
-  <p><b>キーは、チャット・メール・LINE・GitHub では、絶対に送らないでください。</b>キーのセットを、もう1つ新しく作ることも、しないでください。</p>
- </details>
- <details><summary>③ の中身（説明だけです）</summary>
-  <p>あなたの Obsidian の保管庫（Windows は <code>%USERPROFILE%\Obsidian</code>、Mac は <code>~/Obsidian</code>。中に「開発ログ」フォルダ）と、AI の記憶を、あなた専用の非公開の GitHub の置き場所を通して、2台で自動的にそろえるものです。パスワードやキーなどの秘密は、同期しない予定です。</p>
-  <p><b>やり方は準備中です。できしだいご案内します。</b>（作って、試してからお渡しするためです）</p>
- </details>
-</article>
-
-<!-- 4 どれを選ぶ -->
-<article class="card" id="card-4" data-sec="パソコンが2台あるとき" data-t="どれを選ぶか">
- <span class="sec">パソコンが2台あるとき</span>
- <h2>どれを選ぶか</h2>
- <div class="must">
-  <p class="must-h">まず、合宿に持っていくパソコンから設定します</p>
-  <p>どのやり方でも、先に、<b>合宿に実際に持っていくパソコン</b>で、このステップ2を済ませてください。</p>
- </div>
- <span class="lbl">目安</span>
- <ul class="l">
-  <li>合宿に持っていくパソコンだけで続ける → 何もしなくて大丈夫です（やり方①の2台目は、あとからでも間に合います）。</li>
-  <li>家のパソコンでも続けたい → ①、または②を選びます。②は、このステップ2の中で、希望すれば設定できます（カード7）。</li>
-  <li>記録も2台でそろえたい → ③です。やり方は準備中です。できしだいご案内します。</li>
- </ul>
- <p class="note">迷ったら、いまは決めなくて大丈夫です。合宿の LINE グループで、椛島に聞いてください。</p>
-</article>
-
-<!-- 5 土台の道具 -->
-<article class="card" id="card-5" data-sec="土台の道具" data-t="土台の道具とは">
+<!-- 3 土台の道具 -->
+<article class="card" id="card-3" data-sec="土台の道具" data-t="土台の道具とは">
  <span class="sec">土台の道具</span>
  <h2>入れる道具と、その理由</h2>
  <ul class="list5">
@@ -271,8 +211,8 @@ code{background:#eef1f6;padding:0 4px;border-radius:4px;font-size:.92em;word-bre
  <p class="note">すでに入っていて、十分に新しいものは、AI が飛ばします。</p>
 </article>
 
-<!-- 6 コピー -->
-<article class="card" id="card-6" data-sec="土台の道具" data-t="AI に入れてもらう" data-step>
+<!-- 4 コピー -->
+<article class="card" id="card-4" data-sec="土台の道具" data-t="AI に入れてもらう" data-step>
  <span class="sec">土台の道具</span>
  <h2>AI に入れてもらう</h2>
  <div class="warn"><p><b>あなたがやるのは、次のものだけです。</b></p>
@@ -295,62 +235,31 @@ https://raw.githubusercontent.com/naokijodan/ai-camp-gift/main/step2/ai-setup.md
  </div>
  <p class="note" id="copyMsg" aria-live="polite"></p>
  <ol class="steps">
-  <li>③ AI は、最初に「今回、遠隔で操作する方法（方法②）も設定しますか？」と1回だけ聞きます。<b>合宿に持っていくパソコンでは、ふつう「しない」です。</b>「する」と答えるのは、自宅のパソコンで、外から操作できるようにしたいときだけです（次のカード7を見てください）。</li>
-  <li>④ AI が進めます。「許可」や「はい」の画面が出たら、AI の案内どおりに押してください。</li>
-  <li>⑤ AI に「アプリを開き直してください」と言われたら、アプリを完全に閉じて開き直し、<b>同じ1文をもう一度貼ります</b>。AI は、済んだ所を飛ばして続けます。</li>
-  <li>⑥ 最後に AI が、入った道具のバージョンを報告します。<b>Node.js が v22 以上</b>であることを確かめてください。</li>
+  <li>③ AI が進めます。「許可」や「はい」の画面が出たら、AI の案内どおりに押してください。</li>
+  <li>④ AI に「アプリを開き直してください」と言われたら、アプリを完全に閉じて開き直し、<b>同じ1文をもう一度貼ります</b>。AI は、済んだ所を飛ばして続けます。</li>
+  <li>⑤ 最後に AI が、入った道具のバージョンを報告します。<b>Node.js が v22 以上</b>であることを確かめてください。</li>
  </ol>
  <span class="lbl">できたら</span>
  <div class="after">AI が「ステップ2のセットアップが完了しました」と報告し、Node.js が v22 以上、Python が 3.x と出た。</div>
- <label class="done"><input type="checkbox" data-k="s2c6"> できた</label>
+ <label class="done"><input type="checkbox" data-k="s2c4"> できた</label>
  <details><summary>うまくいかないとき</summary>
   <p>AI が止まったり、失敗したと言ったら、そのまま AI に状況を聞いてください。AI は、同じことを繰り返さず、状況を報告するように指示されています。</p>
   <p>分からないときは、合宿の LINE グループで椛島まで。（パスワードは貼りません。）</p>
  </details>
 </article>
 
-<!-- 7 方法2 -->
-<article class="card" id="card-7" data-sec="遠隔操作（任意）" data-t="遠隔操作の設定（任意）" data-step>
- <span class="sec">遠隔操作（任意）</span>
- <h2>自宅のパソコンを外から操作する（任意）</h2>
- <p class="note">これは、前のカードの AI の質問で「する」と答えた方だけが、<b>自宅のパソコンで</b>行います。「しない」の方は、このカードは飛ばして大丈夫です。チェックも要りません。</p>
- <span class="lbl">これは何か</span>
- <p>合宿に持っていくノートパソコンから、自宅のパソコンの画面を呼び出して、操作します。作業は全部、自宅のパソコンの中で行われるので、何も移さなくて済みます。</p>
- <p>使うのは、Google の無料の <b>Chrome リモートデスクトップ</b>です（Windows でも Mac でも使えます）。Google アカウントでログインします。</p>
- <span class="lbl">あなたがやること</span>
- <ol class="steps">
-  <li>① 自宅のパソコンで、上のカード6の1文を、AI に貼ります。</li>
-  <li>② AI に聞かれたら、Google アカウントでログインします（パスワードは画面に直接入れます）。</li>
-  <li>③ <b>暗証番号（PIN）</b>を決めて、画面に直接入力します。<b>PIN はパスワードと同じです。チャットには書かないでください。</b></li>
-  <li>④ 「許可」「はい」の画面が出たら、押します。</li>
- </ol>
- <div class="warn">
-  <p><b>外にいる間は、自宅のパソコンの電源を入れたまま、インターネットにつないでおきます。</b></p>
-  <p>パソコンが眠る（スリープする）と、つながらなくなります。そのため、スリープをオフにする設定が要ります。この設定は、AI があなたに確かめて、「はい」をもらってから変えます。</p>
- </div>
- <p class="note">Windows 標準の「リモート デスクトップ」は、操作される側が Windows の Pro 版である必要があります（Home 版は不可）。AnyDesk の無料版は、個人での利用向けとされています（公式ページは確認中）。そのため、ここでは Chrome リモートデスクトップを標準にしています。</p>
- <span class="lbl">できたら</span>
- <div class="after">AI が「遠隔操作の設定」の結果を報告し、自宅のパソコンの名前が出た。</div>
- <label class="done"><input type="checkbox" data-k="s2c7"> できた</label>
- <details><summary>外から使うとき</summary>
-  <p>持ち出したパソコンで Chrome を開き、<code>remotedesktop.google.com/access</code> を開きます。同じ Google アカウントでログインし、「アクセス」から自宅のパソコンを選び、PIN を入れて、矢印を押します。終わるときは、タブを閉じます。</p>
-  <p>公式の案内：<a href="https://support.google.com/chrome/answer/1649523" target="_blank" rel="noopener">https://support.google.com/chrome/answer/1649523</a></p>
- </details>
-</article>
-
-<!-- 8 最後のチェック -->
-<article class="card" id="card-8" data-sec="おわりに" data-t="最後のチェック">
+<!-- 5 最後のチェック -->
+<article class="card" id="card-5" data-sec="おわりに" data-t="最後のチェック">
  <span class="sec">おわりに</span>
  <h2>最後のチェック</h2>
  <p>今までの「できた」の状態です。印が付いていないものは、そのカードに戻って進めてください（タップするとそのカードに移ります）。</p>
- <p class="note">遠隔操作（任意）を選ばなかった方は、その1つが残っていても大丈夫です。</p>
  <ul id="sum"></ul>
  <p id="sumtxt" aria-live="polite"><b></b></p>
  <p class="note">JavaScript が使えない環境では、この一覧は自動では埋まりません。各カードの「できた」をご覧ください。</p>
 </article>
 
-<!-- 9 次は -->
-<article class="card" id="card-9" data-sec="おわりに" data-t="次は">
+<!-- 6 次は -->
+<article class="card" id="card-6" data-sec="おわりに" data-t="次は">
  <span class="sec">おわりに</span>
  <h2>次は</h2>
  <ul class="l">
@@ -376,7 +285,7 @@ https://raw.githubusercontent.com/naokijodan/ai-camp-gift/main/step2/ai-setup.md
  var de=document.documentElement;
  if(de.className.indexOf('js')<0)de.className+=' js';
  var cards=[].slice.call(document.querySelectorAll('.card'));
- var N=cards.length,KEY='gasshuku-step2-v1',cur=0,st={};
+ var N=cards.length,KEY='gasshuku-step2-v2',cur=0,st={};
  var prog=document.getElementById('prog'),secn=document.getElementById('secname'),fill=document.getElementById('barfill');
  var prev=document.getElementById('prev'),next=document.getElementById('next');
  var boxes=[].slice.call(document.querySelectorAll('input[data-k]'));
