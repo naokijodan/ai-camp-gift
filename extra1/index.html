@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>番外編1 グローバルルール設定のすすめ</title>
+<script>document.documentElement.className+=" js";</script>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--text:#1d2330;--sub:#4a5568;--accent:#1a56c4;--accent-d:#123f93;--line:#d6dbe4;--warn-bg:#fff4e0;--warn-line:#c98512;--ok-bg:#e8f5ec;--ok-line:#2f8049;--ng:#fdecec;--ngl:#b83c3c;--key-bg:#e3ecff;--key-line:#8aa6e0;--key-text:#0f3485;--soft:#fafbfd;--pre:#f1f4f9;--head-bg:rgba(243,246,251,.96)}
+@media (prefers-color-scheme:dark){:root{--bg:#141922;--card:#1d2431;--text:#e8ecf3;--sub:#aab4c4;--accent:#6ea2ff;--accent-d:#9dbfff;--line:#37415a;--warn-bg:#3a2f1a;--warn-line:#c98512;--ok-bg:#1c3326;--ok-line:#4aa36b;--ng:#3b2020;--ngl:#d46a6a;--key-bg:#26365a;--key-line:#4c6bb0;--key-text:#cfe0ff;--soft:#222a39;--pre:#232b3b;--head-bg:rgba(20,25,34,.96)}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;font-size:18px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Sans","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif;font-size:1rem;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 40px}
+a{color:var(--accent);word-break:break-all}
+:focus-visible{outline:3px solid #f08c00;outline-offset:3px}
+h1{font-size:1.7rem;line-height:1.4;margin:0 0 12px}
+h2{font-size:1.45rem;line-height:1.4;margin:0 0 14px}
+.note{color:var(--sub);font-size:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px;margin:0 0 20px;box-shadow:0 2px 8px rgba(30,50,90,.06)}
+.sec{display:inline-block;font-size:.9rem;font-weight:700;color:var(--accent-d);background:var(--key-bg);border-radius:999px;padding:0 12px;margin:0 0 10px}
+.lbl{display:block;font-weight:700;font-size:.9rem;color:var(--sub);margin:16px 0 4px;letter-spacing:.05em}
+.card p{margin:6px 0}
+.card ul.l{margin:6px 0;padding-left:1.3em}
+.card ul.l li{margin:4px 0}
+.steps{list-style:none;padding:0;margin:6px 0}
+.steps li{margin:8px 0;padding-left:1.8em;text-indent:-1.8em}
+.steps li *{text-indent:0}
+.key{display:inline-block;background:var(--key-bg);color:var(--key-text);border:2px solid var(--key-line);border-radius:10px;padding:2px 14px;font-weight:700;margin:2px 4px 2px 0;box-shadow:0 2px 0 var(--key-line)}
+.after{background:var(--ok-bg);border:1px solid var(--ok-line);border-radius:12px;padding:8px 14px;margin:6px 0}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:12px;padding:8px 14px;margin:14px 0}
+.ng{background:var(--ng);border:1px solid var(--ngl);border-radius:12px;padding:8px 14px;margin:14px 0}
+.ng p,.warn p,.after p{margin:4px 0}
+.pt{border-left:5px solid var(--accent);background:var(--soft);border-radius:8px;padding:8px 14px;margin:12px 0}
+.pt p{margin:4px 0}
+.pt .h{font-weight:700;color:var(--accent-d)}
+.path{background:var(--pre);border:1px solid var(--line);border-radius:10px;padding:6px 12px;margin:6px 0;word-break:break-all;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.6}
+details{border:1px solid var(--line);border-radius:12px;padding:6px 14px;margin:14px 0;background:var(--soft);font-size:1rem}
+summary{cursor:pointer;font-weight:700;padding:6px 0;min-height:44px;display:flex;align-items:center}
+details p{margin:6px 0}
+.done{display:flex;align-items:center;gap:14px;margin:20px 0 4px;padding:14px 16px;border:3px solid var(--ok-line);border-radius:14px;background:var(--ok-bg);font-size:1.25rem;font-weight:700;cursor:pointer}
+.done input{width:34px;height:34px;flex:none;accent-color:var(--ok-line);cursor:pointer}
+.big{display:none;margin-top:14px;font-size:1.2rem;font-weight:700;background:var(--accent);color:#fff;border:0;border-radius:14px;padding:14px 32px;min-height:56px;cursor:pointer}
+.js .big{display:inline-block}
+.big:hover{background:var(--accent-d)}
+.kinds{list-style:none;padding:0;margin:8px 0}
+.kinds li{padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--soft)}
+.kinds b{color:var(--accent-d)}
+.kinds .why{display:block;color:var(--sub);font-size:.95rem;margin-top:2px}
+.head{display:none}
+.js .head{display:block;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;margin-bottom:10px}
+.js .hrow{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}
+.js #prog{font-size:1.1rem}
+.backlink{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 4px;font-size:.9rem;font-weight:700;line-height:1.2;color:var(--accent-d);text-decoration:underline;white-space:nowrap}
+.js #secname{font-size:1rem;color:var(--accent-d);text-align:right}
+.js .bar{height:8px;background:var(--line);border-radius:99px;margin-top:6px;overflow:hidden}
+.js .bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .25s}
+.js .card{display:none}
+.js .card.on{display:block;animation:in .25s ease-out}
+.js .wrap{padding-bottom:120px}
+@keyframes in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.js .card.back.on{animation-name:inb}
+@keyframes inb{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+nav.nav{display:none}
+.js nav.nav{display:flex;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--head-bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));justify-content:center}
+.nav button{font:inherit;font-weight:700;font-size:1.2rem;min-height:58px;border-radius:14px;border:2px solid var(--accent);cursor:pointer}
+.nav .prev{flex:1;max-width:240px;background:var(--card);color:var(--accent-d)}
+.nav .next{flex:2;max-width:380px;background:var(--accent);color:#fff}
+.nav button:disabled{opacity:.45;cursor:not-allowed}
+.reset{background:none;border:0;color:var(--sub);text-decoration:underline;font:inherit;font-size:.9rem;cursor:pointer;padding:8px 0;display:none}
+.js .reset{display:inline}
+@media (prefers-reduced-motion:reduce){.js .card.on,.js .card.back.on{animation:none}.js .bar i{transition:none}}
+.copy-pre{background:var(--pre);border:2px dashed var(--sub);border-radius:12px;padding:12px 14px;margin:6px 0;white-space:pre-wrap;word-break:break-all;font-family:inherit;font-size:1rem;line-height:1.7;user-select:all}
+.copy-btn{display:none;font:inherit;font-weight:700;font-size:1.1rem;min-height:52px;padding:0 20px;border-radius:12px;border:2px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;margin:6px 0}
+.js .copy-btn{display:inline-block}
+.copy-btn:hover{background:var(--accent-d)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}
+.top.rev{flex-direction:row-reverse}
+.top .tl{flex:1;min-width:0}
+.top h1,.top h2{margin-bottom:10px}
+.mas{flex:none;display:flex;align-items:flex-end}
+.mas img{display:block;height:96px;width:auto;max-width:90px;object-fit:contain}
+.mas.lg img{height:130px;max-width:110px}
+@media (min-width:600px){.mas img{height:130px;max-width:120px}.mas.lg img{height:170px;max-width:150px}}
+.must{border:4px solid #e00000;background:var(--ng);border-radius:14px;padding:12px 16px;margin:18px 0}
+.must .must-h{font-size:1.3rem;font-weight:800;color:#c00000;line-height:1.5;margin:0 0 6px}
+@media (prefers-color-scheme:dark){.must .must-h{color:#ff8a8a}}
+@media print{
+ body{background:#fff;font-size:12pt}
+ .head,nav.nav,.reset,.big{display:none!important}
+ .js .card{display:block!important;animation:none}
+ .card{break-inside:avoid;box-shadow:none;margin:0 0 10pt;padding:12pt}
+ .js .wrap{padding-bottom:0}
+ a{color:#000}
+ details{display:block}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="head" role="group" aria-label="進み具合">
+ <div class="hrow"><span id="prog" aria-live="polite">1 / 1</span><a class="backlink" href="../">← 総合ガイド</a><span id="secname"></span></div>
+ <div class="bar" aria-hidden="true"><i id="barfill"></i></div>
+</div>
+
+<main id="cards">
+
+<!-- 1 表紙 -->
+<article class="card" id="card-1" data-sec="はじめに">
+ <a href="../" style="display:inline-block;font-size:.85rem;font-weight:400;line-height:1.4;margin:0 0 8px;color:var(--accent)">← 総合ガイドへ</a>
+ <div class="top">
+  <div class="tl">
+   <span class="sec">番外編1</span>
+   <h1>グローバルルール設定のすすめ</h1>
+  </div>
+  <div class="mas lg"><img src="img/sensei1.png" alt="" width="110" height="130"></div>
+ </div>
+ <p>AI に、<b>「あなた専用の約束ごと」</b>を先に覚えてもらう話です。一度書いておけば、毎回の会話の最初に読み込まれ、守られやすくなります。</p>
+ <p>やるのは、AI に1文を頼んで、内容を見て「いいよ」と言うだけです。</p>
+ <p><b>全部で <span class="total">9</span> 枚。1枚ずつ進めば大丈夫です。</b></p>
+ <p class="note">この番外編は、読むだけでも大丈夫です。設定は、Claude Code を入れたらすぐがおすすめです。</p>
+ <button type="button" class="big" data-go="next">はじめる</button>
+</article>
+
+<!-- 2 とは -->
+<article class="card" id="card-2" data-sec="しくみ">
+ <div class="top">
+  <div class="tl">
+   <span class="sec">しくみ</span>
+   <h2>グローバルルールって、なに？</h2>
+  </div>
+  <div class="mas"><img src="img/sensei1.png" alt="" width="90" height="96"></div>
+ </div>
+ <p>AI が会話を始めるたびに、<b>毎回、最初に自動で読む「約束ごと」のファイル</b>です。</p>
+ <p>たとえば「です・ます調で話して」「消す前に必ず聞いて」と書いておくと、新しい会話でも、そのとおりに動いてくれます。</p>
+ <span class="lbl">置き場所（ファイルの名前は CLAUDE.md）</span>
+ <p><b>Mac</b></p>
+ <div class="path">~/.claude/CLAUDE.md</div>
+ <p><b>Windows</b></p>
+ <div class="path">C:\Users\&lt;あなたの名前&gt;\.claude\CLAUDE.md</div>
+ <p class="note">Claude Code の公式の仕組みです。自分でファイルを作らなくても、AI に頼めば作ってくれます（あとで、頼む文を渡します）。</p>
+ <div class="warn"><p><b>ステップ4を済ませた方は、記録の決まりがすでに書かれているので、このファイルはもうあるはずです。</b>この番外編のコピー文は、すでにある場合は上書きせず、足すかどうかを聞く作りなので、そのまま使えます。</p></div>
+</article>
+
+<!-- 3 役に立つ -->
+<article class="card" id="card-3" data-sec="しくみ">
+ <div class="top rev">
+  <div class="tl">
+   <span class="sec">しくみ</span>
+   <h2>何の役に立つの？</h2>
+  </div>
+  <div class="mas"><img src="img/sensei2.png" alt="" width="90" height="96"></div>
+ </div>
+ <ul class="kinds">
+  <li><b>① 安全策になる</b><span class="why">たとえば「eBay は公式の API だけを使う」「消す前・送る前に必ず聞く」。大事なアカウントや商品を守る、ガードレールです。</span></li>
+  <li><b>② 防波堤になる</b><span class="why">AI が、勝手な判断や、思い込み（推測）で進んでしまうのを止めます。「分からないときは聞く」と書いておけます。</span></li>
+  <li><b>③ 自分の決まりで動かせる</b><span class="why">話し方、確認のしかた、報告のしかたなど、あなたのやり方に合わせて動かせます。毎回説明しなくて済みます。</span></li>
+ </ul>
+</article>
+
+<!-- 4 限界 -->
+<article class="card" id="card-4" data-sec="しくみ">
+ <div class="top">
+  <div class="tl">
+   <span class="sec">正直なところ</span>
+   <h2>限界も、知っておいてください</h2>
+  </div>
+  <div class="mas"><img src="img/sensei1.png" alt="" width="90" height="96"></div>
+ </div>
+ <div class="must">
+  <p class="must-h">ルールは「お願い」です。100% 守られるわけではありません。</p>
+ </div>
+ <ul class="l">
+  <li><b>短いほど、守られやすい</b>です。長くしすぎると、大事なことが埋もれます。</li>
+  <li><b>絶対に止めたい操作</b>は、文章のルールだけに頼らず、<b>設定（許可の設定）</b>で止めます。</li>
+ </ul>
+ <div class="pt"><p class="h">筆者の実例</p>
+ <p>筆者の AI にも「確認は一問一答（質問は1回に1つ）」というルールがあります。それでも、質問をまとめて並べてしまったことがありました。</p>
+ <p>そのときは、注意して、ルールを書き直します。そうやって、少しずつ守られやすくしていきます。</p></div>
+</article>
+
+<!-- 5 筆者の中身 前半 -->
+<article class="card" id="card-5" data-sec="筆者の例">
+ <div class="top rev">
+  <div class="tl">
+   <span class="sec">筆者の例 1/2</span>
+   <h2>筆者のルールには、こんなものが</h2>
+  </div>
+  <div class="mas"><img src="img/sensei1.png" alt="" width="90" height="96"></div>
+ </div>
+ <p class="note">種類ごとに、「なぜ入れたか」を添えます。</p>
+ <ul class="kinds">
+  <li><b>話し方</b>（平易な日本語・です／ます調）<span class="why">なぜ：専門用語だらけだと、読むだけで疲れるから。</span></li>
+  <li><b>安全</b>（eBay は API だけ・秘密の文字列を書かない・壊す操作は承認後）<span class="why">なぜ：1つのミスで、アカウントや収入に響くから。</span></li>
+  <li><b>作業前に計画を見せて承認</b><span class="why">なぜ：AI が先走って、違うことを始めるのを防ぐため。</span></li>
+  <li><b>事実と推測を分ける</b>（事実／推測／不明の3つに分けて報告）<span class="why">なぜ：数字や期限を、AI が想像で言うのを防ぐため。</span></li>
+ </ul>
+</article>
+
+<!-- 6 筆者の中身 後半 -->
+<article class="card" id="card-6" data-sec="筆者の例">
+ <div class="top">
+  <div class="tl">
+   <span class="sec">筆者の例 2/2</span>
+   <h2>続きです</h2>
+  </div>
+  <div class="mas"><img src="img/sensei2.png" alt="" width="90" height="96"></div>
+ </div>
+ <ul class="kinds">
+  <li><b>確認は一問一答</b><span class="why">なぜ：質問が並ぶと、答えるのが大変だから。</span></li>
+  <li><b>失敗したら、勝手に別の方法へ切り替えず、まず報告</b><span class="why">なぜ：黙って別のやり方をされると、何が起きたか分からなくなるから。</span></li>
+  <li><b>記録と記憶</b>（作業の記録を残す・覚えておくことをファイルに書く）<span class="why">なぜ：AI は会話が変わると忘れるので、メモを残してもらうため。</span></li>
+  <li><b>AI への仕事の任せ方</b>（親が判断し、作業は子に任せる）<span class="why">なぜ：判断する役と、手を動かす役を分けると、ミスが減るから。</span></li>
+  <li><b>スキルがある作業は、スキルどおりに</b><span class="why">なぜ：決めた手順を、AI が勝手に変えないようにするため。</span></li>
+ </ul>
+ <p class="note">これは筆者の例です。全部まねする必要はありません。次の枠に、最初に入れるのにおすすめの分だけを短くまとめました。</p>
+</article>
+
+<!-- 7 おすすめ版 -->
+<article class="card" id="card-7" data-sec="見本">
+ <div class="top rev">
+  <div class="tl">
+   <span class="sec">見本</span>
+   <h2>最初のおすすめ版（10行ほど）</h2>
+  </div>
+  <div class="mas"><img src="img/sensei3.png" alt="" width="90" height="96"></div>
+ </div>
+ <p>全員に必要なものだけです。<b>コピー</b>して使えます。</p>
+ <div class="copy-wrap">
+  <pre class="copy-pre" id="copyRules"># 私のルール
+- 話し方：やさしい日本語で、です・ます調で話す。専門用語には一言説明をつける。
+- 作業の前に、何をどうするかを短く見せて、私の OK をもらってから始める。
+- 確認は一問一答。質問は1回に1つだけ。
+- 事実と推測を分ける。分からないことは「分からない」と言い、推測で進めない。
+- 失敗したら、勝手に別の方法へ切り替えず、まず私に報告する。
+- ファイルを消す・上書きする、メッセージを送る、お金や出品に関わる操作は、実行前に必ず私に聞く。
+- パスワード・API キー・トークンは、ファイルにも会話にも書かない。
+- eBay の操作は、公式の API を基本にする。eBay のページを勝手にブラウザで操作しない。ブラウザの自動操作やスクレイピングは規約違反になるおそれがあるので、安全な形で進めるために、必ず私と相談してから進める。
+- スキル（手順書）がある作業は、その手順どおりにやる。勝手に足したり省いたりしない。</pre>
+  <button type="button" class="copy-btn" data-target="copyRules">📋 コピー</button>
+ </div>
+ <p class="note" aria-live="polite" id="msgRules"></p>
+ <p class="note">自分に合わない行は、消してかまいません。足したい行があれば、あとで足せます。</p>
+</article>
+
+<!-- 8 設定のしかた -->
+<article class="card" id="card-8" data-sec="設定">
+ <div class="top">
+  <div class="tl">
+   <span class="sec">設定</span>
+   <h2>設定のしかた</h2>
+  </div>
+  <div class="mas"><img src="img/sensei2.png" alt="" width="90" height="96"></div>
+ </div>
+ <span class="lbl">やること</span>
+ <ol class="steps">
+  <li>① Claude Code で、新しい会話を開きます。</li>
+  <li>② 下の枠の文章を、<b>📋 コピー</b>のボタンでコピーして、入力欄に貼って送ります。</li>
+  <li>③ AI が見せてくる内容を読んで、よければ「いいよ」と答えます。</li>
+ </ol>
+ <span class="lbl">AI に頼む文（コピーして使います）</span>
+ <div class="copy-wrap">
+  <pre class="copy-pre" id="copyAsk">Claude Code のグローバルルール（CLAUDE.md）を設定したいです。次の順番でお願いします。
+1. まず、私のパソコンにすでに CLAUDE.md があるか確かめてください。場所は、Mac なら ~/.claude/CLAUDE.md、Windows なら C:\Users\（私の名前）\.claude\CLAUDE.md です。
+2. すでにある場合は、絶対に上書きしないでください。中身を私に見せて、下のルールを足すかどうかを私に聞いてください。
+3. まだ無い場合は、作る前に、書く中身を全部私に見せて、了解をもらってください。
+4. 私が「いいよ」と言ってから書いてください。
+5. 書いたら、場所と中身を報告して、「次の会話から効きます」と教えてください。
+
+書く中身は次のとおりです。
+# 私のルール
+- 話し方：やさしい日本語で、です・ます調で話す。専門用語には一言説明をつける。
+- 作業の前に、何をどうするかを短く見せて、私の OK をもらってから始める。
+- 確認は一問一答。質問は1回に1つだけ。
+- 事実と推測を分ける。分からないことは「分からない」と言い、推測で進めない。
+- 失敗したら、勝手に別の方法へ切り替えず、まず私に報告する。
+- ファイルを消す・上書きする、メッセージを送る、お金や出品に関わる操作は、実行前に必ず私に聞く。
+- パスワード・API キー・トークンは、ファイルにも会話にも書かない。
+- eBay の操作は、公式の API を基本にする。eBay のページを勝手にブラウザで操作しない。ブラウザの自動操作やスクレイピングは規約違反になるおそれがあるので、安全な形で進めるために、必ず私と相談してから進める。
+- スキル（手順書）がある作業は、その手順どおりにやる。勝手に足したり省いたりしない。</pre>
+  <button type="button" class="copy-btn" data-target="copyAsk">📋 コピー</button>
+ </div>
+ <p class="note" aria-live="polite" id="msgAsk"></p>
+ <div class="after"><p>すでにファイルがあっても<b>上書きしない</b>よう、コピー文で頼んであります。書く前に中身を見せてもらえます。</p>
+ <p>書いてもらったら、<b>次の会話から</b>効きます（いまの会話は、そのままです）。</p></div>
+ <label class="done"><input type="checkbox" data-k="g8"> 設定できた</label>
+</article>
+
+<!-- 9 育て方・いつ・次 -->
+<article class="card" id="card-9" data-sec="おわりに">
+ <div class="top rev">
+  <div class="tl">
+   <span class="sec">おわりに</span>
+   <h2>育て方・いつやるか・次は</h2>
+  </div>
+  <div class="mas"><img src="img/sensei3.png" alt="" width="90" height="96"></div>
+ </div>
+ <span class="lbl">育て方</span>
+ <ul class="l">
+  <li>AI に<b>注意したこと・困ったこと</b>を、ルールに足していきます。「いまの注意を、グローバルルールに足して」と頼めば、AI が見せてくれます。</li>
+  <li><b>長くしすぎない</b>。足したら、いらなくなった行は減らします。</li>
+ </ul>
+ <span class="lbl">いつやる？</span>
+ <ul class="l">
+  <li><b>Claude Code を入れたら、すぐ</b>がおすすめです。</li>
+  <li>遅くとも、<b>合宿当日に自動出品を使い始める前</b>までに。</li>
+ </ul>
+ <div class="must">
+  <p class="must-h">次は番外編2です。</p>
+  <p>総合ガイドから開いてください。</p>
+ </div>
+ <p><a href="../">← 総合ガイドへ戻る</a></p>
+</article>
+
+</main>
+
+<p style="text-align:center"><button type="button" class="reset" id="reset">最初から</button></p>
+</div>
+
+<nav class="nav" aria-label="ページ送り">
+ <button type="button" class="prev" id="prev">戻る</button>
+ <button type="button" class="next" id="next">次へ</button>
+</nav>
+
+<script>
+(function(){
+ var de=document.documentElement;
+ if(de.className.indexOf('js')<0)de.className+=' js';
+ var cards=[].slice.call(document.querySelectorAll('.card'));
+ var N=cards.length,KEY='gasshuku-extra1-v1',cur=0,st={};
+ var prog=document.getElementById('prog'),secn=document.getElementById('secname'),fill=document.getElementById('barfill');
+ var prev=document.getElementById('prev'),next=document.getElementById('next');
+ var boxes=[].slice.call(document.querySelectorAll('input[data-k]'));
+ [].forEach.call(document.querySelectorAll('.total'),function(e){e.textContent=N;});
+ function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s){cur=parseInt(s.i,10)||0;st=s.c||{};}}catch(e){}}
+ function save(){try{localStorage.setItem(KEY,JSON.stringify({i:cur,c:st}));}catch(e){}}
+ function hashIndex(){var m=/^#card-(\d+)$/.exec(location.hash);if(m){var n=parseInt(m[1],10)-1;if(n>=0&&n<N)return n;}return -1;}
+ function show(i,dir,noFocus){
+  if(i<0)i=0;if(i>=N)i=N-1;
+  var back=(dir<0)||i<cur;
+  cards.forEach(function(c,k){c.classList.remove('on','back');if(k===i){c.classList.add('on');if(back)c.classList.add('back');}});
+  cur=i;
+  prog.textContent=(i+1)+' / '+N;
+  secn.textContent=cards[i].getAttribute('data-sec')||'';
+  fill.style.width=((i+1)/N*100)+'%';
+  prev.disabled=(i===0);
+  next.disabled=(i===N-1);
+  save();
+  if(!noFocus){window.scrollTo(0,0);var h=cards[i].querySelector('h1,h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}}
+ }
+ function go(d){show(cur+d,d);}
+ load();
+ boxes.forEach(function(b){b.checked=!!st[b.getAttribute('data-k')];b.addEventListener('change',function(){st[b.getAttribute('data-k')]=b.checked;save();});});
+ prev.addEventListener('click',function(){go(-1);});
+ next.addEventListener('click',function(){go(1);});
+ [].forEach.call(document.querySelectorAll('[data-go="next"]'),function(b){b.addEventListener('click',function(){go(1);});});
+ document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  var t=e.target&&e.target.tagName;
+  if(t==='TEXTAREA'||t==='SELECT'||(e.target&&e.target.isContentEditable)||(t==='INPUT'&&e.target.type!=='checkbox'))return;
+  if(e.key==='ArrowRight'){go(1);}else if(e.key==='ArrowLeft'){go(-1);}
+ });
+ window.addEventListener('hashchange',function(){var n=hashIndex();if(n>=0&&n!==cur)show(n,n<cur?-1:1);});
+ document.getElementById('reset').addEventListener('click',function(){
+  if(!window.confirm('チェックを全部消して、最初からやり直します。よろしいですか？'))return;
+  st={};boxes.forEach(function(b){b.checked=false;});show(0,-1);
+ });
+ var opened=[];
+ window.addEventListener('beforeprint',function(){opened=[];[].forEach.call(document.querySelectorAll('details'),function(d){opened.push(d.open);d.open=true;});});
+ window.addEventListener('afterprint',function(){[].forEach.call(document.querySelectorAll('details'),function(d,k){d.open=!!opened[k];});});
+ [].forEach.call(document.querySelectorAll('.copy-btn'),function(cb){
+  var el=document.getElementById(cb.getAttribute('data-target'));
+  var msg=cb.parentNode.nextElementSibling;
+  function cmsg(t){if(msg)msg.textContent=t;var o='📋 コピー';cb.textContent=t.indexOf('コピーしました')===0?'✅ コピーしました':o;setTimeout(function(){cb.textContent=o;},2500);}
+  cb.addEventListener('click',function(){
+   var text=el?el.textContent:'';
+   function manual(){
+    try{var r=document.createRange();r.selectNodeContents(el);var sl=window.getSelection();sl.removeAllRanges();sl.addRange(r);
+     if(document.execCommand('copy')){cmsg('コピーしました。');return;}}catch(e){}
+    cmsg('自動でコピーできませんでした。枠の文章が選ばれているので、Ctrl+C（Mac は Command+C）でコピーしてください。');
+   }
+   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){cmsg('コピーしました。');},manual);}
+   else{manual();}
+  });
+ });
+ var hi=hashIndex();
+ show(hi>=0?hi:0,1,true);
+})();
+</script>
+</body>
+</html>

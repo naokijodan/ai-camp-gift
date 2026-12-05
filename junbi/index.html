@@ -67,6 +67,7 @@ details p{margin:6px 0}
 .js .head{display:block;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;margin-bottom:10px}
 .js .hrow{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}
 .js #prog{font-size:1.1rem}
+.backlink{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 4px;font-size:.9rem;font-weight:700;line-height:1.2;color:var(--accent-d);text-decoration:underline;white-space:nowrap}
 .js #secname{font-size:1rem;color:var(--accent-d);text-align:right}
 .js .bar{height:8px;background:#d9e1f0;border-radius:99px;margin-top:6px;overflow:hidden}
 .js .bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .25s}
@@ -146,7 +147,7 @@ html:not(.js) .only-mac::before{content:"【Mac の場合】 "}
 <div class="wrap">
 
 <div class="head" role="group" aria-label="進み具合">
- <div class="hrow"><span id="prog" aria-live="polite">1 / 1</span><span class="hright"><span id="secname"></span><button type="button" class="tocbtn" id="tocbtn" hidden>目次へ</button></span></div>
+ <div class="hrow"><span id="prog" aria-live="polite">1 / 1</span><span class="hright"><a class="backlink" href="../">← 総合ガイド</a><span id="secname"></span><button type="button" class="tocbtn" id="tocbtn" hidden>目次へ</button></span></div>
  <div class="bar" aria-hidden="true"><i id="barfill"></i></div>
 </div>
 
@@ -457,6 +458,7 @@ https://raw.githubusercontent.com/naokijodan/ai-camp-gift/main/junbi/ai-setup.md
   <li>登録のあと、eBay の承認メールが届くまで待ちます（目安は約1営業日。保証ではありません）。承認まで待ち時間があるので、ファイルが届いたら早めに始めましょう。</li>
   <li><b>合宿の前は、承認メールが届いたところで止めてください。</b>キーの作成と eBay とのつなぎ込みは、合宿で一緒に行います。</li>
  </ul>
+  <p><a href="../">← 総合ガイドへ戻る</a></p>
  <p class="note">この資料は、各公式ページを2026年12月2日に確認して作成しました。料金や画面の表示は変わることがあります。</p>
  <p>お疲れさまでした。</p>
 </article>

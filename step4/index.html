@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ステップ4 記録の置き場</title>
+<script>document.documentElement.className+=" js";</script>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--text:#1d2330;--sub:#4a5568;--accent:#1a56c4;--accent-d:#123f93;--line:#d6dbe4;--warn-bg:#fff4e0;--warn-line:#c98512;--ok-bg:#e8f5ec;--ok-line:#2f8049;--ng:#fdecec;--ngl:#b83c3c;--key-bg:#e3ecff;--key-line:#8aa6e0;--key-text:#0f3485}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;font-size:18px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Sans","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif;font-size:1rem;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 40px}
+a{color:var(--accent);word-break:break-all}
+:focus-visible{outline:3px solid #f08c00;outline-offset:3px}
+h1{font-size:1.7rem;line-height:1.4;margin:0 0 12px}
+h2{font-size:1.45rem;line-height:1.4;margin:0 0 14px}
+.note{color:var(--sub);font-size:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px;margin:0 0 20px;box-shadow:0 2px 8px rgba(30,50,90,.06)}
+.sec{display:inline-block;font-size:.9rem;font-weight:700;color:var(--accent-d);background:var(--key-bg);border-radius:999px;padding:0 12px;margin:0 0 10px}
+.lbl{display:block;font-weight:700;font-size:.9rem;color:var(--sub);margin:16px 0 4px;letter-spacing:.05em}
+.card p{margin:6px 0}
+.card ul.l{margin:6px 0;padding-left:1.3em}
+.card ul.l li{margin:4px 0}
+.steps{list-style:none;padding:0;margin:6px 0}
+.steps li{margin:8px 0;padding-left:1.8em;text-indent:-1.8em}
+.steps li *{text-indent:0}
+.key{display:inline-block;background:var(--key-bg);color:var(--key-text);border:2px solid var(--key-line);border-radius:10px;padding:2px 14px;font-weight:700;margin:2px 4px 2px 0;box-shadow:0 2px 0 var(--key-line)}
+.after{background:var(--ok-bg);border:1px solid var(--ok-line);border-radius:12px;padding:8px 14px;margin:6px 0}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:12px;padding:8px 14px;margin:14px 0}
+.ng{background:var(--ng);border:1px solid var(--ngl);border-radius:12px;padding:8px 14px;margin:14px 0}
+.ng p,.warn p{margin:4px 0}
+.mac{background:#eef2fb;border-left:5px solid var(--accent);border-radius:8px;padding:6px 12px;margin:14px 0;font-size:1rem}
+.unk{background:#e8e8e8;padding:0 5px;border-radius:4px;font-size:.92em}
+details{border:1px solid var(--line);border-radius:12px;padding:6px 14px;margin:14px 0;background:#fafbfd;font-size:1rem}
+summary{cursor:pointer;font-weight:700;padding:6px 0;min-height:44px;display:flex;align-items:center}
+details p{margin:6px 0}
+.done{display:flex;align-items:center;gap:14px;margin:20px 0 4px;padding:14px 16px;border:3px solid var(--ok-line);border-radius:14px;background:var(--ok-bg);font-size:1.25rem;font-weight:700;cursor:pointer}
+.done input{width:34px;height:34px;flex:none;accent-color:var(--ok-line);cursor:pointer}
+.box{border:2px dashed var(--sub);border-radius:12px;padding:8px 14px;margin:12px 0;background:#fafafa;word-break:break-all}
+.ic{font-size:1.4rem;margin-right:8px}
+.toc{margin:10px 0}
+.toc-row{display:flex;align-items:center;gap:10px;min-height:60px;padding:10px 14px;margin:8px 0;border:2px solid var(--key-line);border-radius:14px;background:#fbfcfe;color:var(--text);text-decoration:none;font-weight:700;font-size:1.1rem;word-break:normal}
+.toc-row:hover{background:var(--key-bg)}
+.toc-row .tt{flex:1}
+.toc-row .st{flex:none;font-size:1rem;color:var(--accent-d)}
+@media (max-width:520px){.toc-row{flex-wrap:wrap;row-gap:2px}.toc-row .tt{flex:1 1 70%}.toc-row .st{flex:1 1 100%;padding-left:34px;font-size:.92rem}}
+.toc-row.done{background:var(--ok-bg);border-color:var(--ok-line)}
+.toc-row.done .st{color:#1f6a37}
+.tocbtn{display:none;font:inherit;font-weight:700;font-size:1rem;min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--accent);background:#fff;color:var(--accent-d);cursor:pointer}
+.js .tocbtn{display:inline-block}
+.tocbtn[hidden]{display:none!important}
+.hright{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.list5{list-style:none;padding:0;margin:10px 0}
+.list5 li{padding:8px 12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fbfcfe}
+.big{display:none;margin-top:14px;font-size:1.2rem;font-weight:700;background:var(--accent);color:#fff;border:0;border-radius:14px;padding:14px 32px;min-height:56px;cursor:pointer}
+.js .big{display:inline-block}
+.big:hover{background:var(--accent-d)}
+#sum{list-style:none;padding:0;margin:10px 0}
+#sum li{padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0;background:#fbfcfe;display:flex;gap:10px;align-items:flex-start;font-size:1rem;line-height:1.5}
+#sum li.y{background:var(--ok-bg);border-color:var(--ok-line)}
+#sum .m{flex:none;font-weight:700;width:1.6em}
+#sum a{word-break:normal}
+.head{display:none}
+/* JS on: one card at a time */
+.js .head{display:block;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;margin-bottom:10px}
+.js .hrow{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}
+.js #prog{font-size:1.1rem}
+.backlink{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 4px;font-size:.9rem;font-weight:700;line-height:1.2;color:var(--accent-d);text-decoration:underline;white-space:nowrap}
+.js #secname{font-size:1rem;color:var(--accent-d);text-align:right}
+.js .bar{height:8px;background:#d9e1f0;border-radius:99px;margin-top:6px;overflow:hidden}
+.js .bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .25s}
+.js .card{display:none}
+.js .card.on{display:block;animation:in .25s ease-out}
+.js .wrap{padding-bottom:120px}
+@keyframes in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.js .card.back.on{animation-name:inb}
+@keyframes inb{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+nav.nav{display:none}
+.js nav.nav{display:flex;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(243,246,251,.96);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));max-width:none;justify-content:center}
+.nav button{font:inherit;font-weight:700;font-size:1.2rem;min-height:58px;border-radius:14px;border:2px solid var(--accent);cursor:pointer}
+.nav .prev{flex:1;max-width:240px;background:#fff;color:var(--accent-d)}
+.nav .next{flex:2;max-width:380px;background:var(--accent);color:#fff}
+.nav button:disabled{opacity:.45;cursor:not-allowed}
+.reset{background:none;border:0;color:var(--sub);text-decoration:underline;font:inherit;font-size:.9rem;cursor:pointer;padding:8px 0;display:none}
+.js .reset{display:inline}
+@media (prefers-reduced-motion:reduce){.js .card.on,.js .card.back.on{animation:none}.js .bar i{transition:none}}
+.os-mac .only-win,.os-win .only-mac,.os-none .only-mac{display:none}
+.macnote{display:none}
+.os-none .macnote{display:block}
+html:not(.js) .only-win::before,html:not(.js) .only-mac::before{font-weight:700;color:var(--accent-d)}
+html:not(.js) .only-win::before{content:"【Windows の場合】 "}
+html:not(.js) .only-mac::before{content:"【Mac の場合】 "}
+.oschoose{margin:12px 0 16px;padding:14px 16px;border:2px solid var(--key-line);border-radius:14px;background:#f7faff}
+.oschoose p{margin:6px 0}
+.osbtns{display:none;gap:12px;flex-wrap:wrap;margin:10px 0}
+.js .osbtns{display:flex}
+.osbtns[hidden],.osnow[hidden]{display:none!important}
+.osbtn{flex:1 1 220px;font:inherit;font-weight:700;font-size:1.2rem;min-height:64px;padding:10px 16px;border-radius:14px;border:2px solid var(--accent);background:#fff;color:var(--accent-d);cursor:pointer}
+.osbtn:hover{background:var(--key-bg)}
+.osswitch{font:inherit;font-weight:700;font-size:1rem;min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--accent);background:#fff;color:var(--accent-d);cursor:pointer;margin-left:6px}
+.copy-pre{background:#f1f4f9;border:2px dashed var(--sub);border-radius:12px;padding:12px 14px;margin:6px 0;white-space:pre-wrap;word-break:break-all;font-family:inherit;font-size:1rem;line-height:1.7;user-select:all}
+.copy-btn{display:none;font:inherit;font-weight:700;font-size:1.1rem;min-height:52px;padding:0 20px;border-radius:12px;border:2px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;margin:6px 0}
+.js .copy-btn{display:inline-block}
+.copy-btn:hover{background:var(--accent-d)}
+.nojsnote{display:block}
+.js .nojsnote{display:none}
+
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}
+.top .tl{flex:1;min-width:0}
+.top h1,.top h2{margin-bottom:10px}
+.mas{flex:none;display:flex;align-items:flex-end}
+.mas img{display:block;height:96px;width:auto;max-width:110px;object-fit:contain}
+.mas.big6 img,.mas.bigc img{height:140px;max-width:130px}
+.mas img.pop{animation:pop .6s ease-out}
+@keyframes pop{0%{transform:scale(.6)}55%{transform:scale(1.18)}100%{transform:scale(1)}}
+.bubble{position:relative;display:inline-block;background:#fff8e1;border:2px solid #e0b84a;border-radius:14px;padding:4px 12px;font-size:1rem;line-height:1.5;margin:2px 14px 6px 0;color:var(--text)}
+.bubble::after{content:"";position:absolute;right:-10px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:10px solid #e0b84a;border-right:0}
+@media (min-width:600px){.mas img{height:130px;max-width:150px}.mas.big6 img,.mas.bigc img{height:180px;max-width:190px}}
+@media (prefers-reduced-motion:reduce){.mas img.pop{animation:none}}
+@media print{
+ body{background:#fff;font-size:12pt}
+ .head,nav.nav,.reset,.big,.osbtns,.osswitch,.macnote{display:none!important}
+ .os-mac .only-win,.os-win .only-mac,.os-none .only-mac{display:revert!important}
+ .only-win::before,.only-mac::before{font-weight:700}
+ .only-win::before{content:"【Windows の場合】 "}
+ .only-mac::before{content:"【Mac の場合】 "}
+ .js .card{display:block!important;animation:none}
+ .mas img.pop{animation:none}
+ .card{break-inside:avoid;box-shadow:none;margin:0 0 10pt;padding:12pt}
+ .js .wrap{padding-bottom:0}
+ a{color:#000}
+ details{display:block}
+ .done input{width:20px;height:20px}
+}
+.shot{margin:10px 0}.shot img{max-width:100%;height:auto;border-radius:10px;border:1px solid #ccd;display:block}.shot figcaption{font-size:.85rem;color:#555;margin-top:4px}@media print{.shot{break-inside:avoid}.shot img{max-width:80%}}
+.must{border:4px solid #e00000;background:#fff0f0;border-radius:14px;padding:12px 16px;margin:18px 0}
+.must .must-h{font-size:1.3rem;font-weight:800;color:#c00000;line-height:1.5;margin:0 0 6px}
+.must .must-ng{color:#c00000;font-weight:700}
+.must .shot img{border:2px solid #e00000}
+@media print{.must{break-inside:avoid;border-color:#000;background:#fff}.must .must-h,.must .must-ng{color:#000}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="head" role="group" aria-label="進み具合">
+ <div class="hrow"><span id="prog" aria-live="polite">1 / 1</span><span class="hright"><a class="backlink" href="../">← 総合ガイド</a><span id="secname"></span></span></div>
+ <div class="bar" aria-hidden="true"><i id="barfill"></i></div>
+</div>
+
+<main id="cards">
+
+<!-- 1 表紙 -->
+<article class="card" id="card-1" data-sec="はじめに" data-t="表紙">
+<a href="../" style="display:inline-block;font-size:.85rem;font-weight:400;line-height:1.4;margin:0 0 8px;color:var(--accent)">← 総合ガイドへ</a>
+ <span class="sec">ステップ4</span>
+ <h1>記録の置き場</h1>
+ <p>AI と作業した記録をためておく「置き場」を、整えるステップです。<b>やるのは、AI の質問に答えることと、「はい」を伝えることが中心</b>です。</p>
+ <div class="oschoose" id="oschoose">
+  <p><b>お使いのパソコンを選んでください。</b>選ぶと、そのパソコン用の案内だけが表示されます。</p>
+  <div class="osbtns" id="osbtns"><button type="button" class="osbtn" data-os="win">Windows の方はこちら</button><button type="button" class="osbtn" data-os="mac">Mac の方はこちら</button></div>
+  <p class="osnow" id="osnow" hidden>いまは <b id="osname"></b> の案内を表示しています。<button type="button" class="osswitch" id="osswitch"></button></p>
+  <p class="note nojsnote">この環境では切り替えができないため、Windows と Mac の両方の案内をそのまま並べています。</p>
+ </div>
+ <p><b>全部で <span class="total">9</span> 枚。1枚ずつ進めば大丈夫です。</b></p>
+ <p class="note">下の「はじめる」（または「次へ」）を押して進みます。分からない所があれば、合宿の LINE グループで椛島までお知らせください。</p>
+ <button type="button" class="big" data-go="next">はじめる</button>
+</article>
+
+<!-- 2 このステップは -->
+<article class="card" id="card-2" data-sec="はじめに" data-t="このステップは">
+ <span class="sec">はじめに</span>
+ <h2>このステップは、何をするの？</h2>
+ <p>AI と一緒に作業した内容を、<b>「記録」として残しておく場所</b>を整えます。記録は、メモのアプリ「Obsidian（オブシディアン）」の保管庫（メモ用のフォルダ）に入れます。</p>
+ <span class="lbl">今回やること</span>
+ <ul class="l">
+  <li>Obsidian の保管庫を、作業の記録の置き場として整える</li>
+  <li>AI への「個人ルール」を書き足す（日本語で返事をしてもらう、記録の置き場での決まりを守ってもらう、など）</li>
+  <li>記録を、GitHub の<b>非公開</b>の場所にバックアップする</li>
+  <li>最初の記録を1つ書く</li>
+ </ul>
+ <span class="lbl">なぜやるの？</span>
+ <ul class="l">
+  <li>AI と作業した記録が残ります。次の作業のとき、AI がその記録を読んで、<b>続きから</b>進められます。</li>
+  <li>バックアップがあるので、パソコンが壊れても、「開発ログ」の記録は残ります。</li>
+  <li>2台目のパソコンでも、同じ記録を使えます。</li>
+ </ul>
+ <p class="note">バックアップの場所は、あなただけが見られる「非公開」の場所です。AI が、公開にすることはありません。</p>
+ <p class="note">バックアップされるのは、保管庫の中の「開発ログ」フォルダのノートだけです。ほかのメモは入りません。</p>
+</article>
+
+<!-- 3 始める前に -->
+<article class="card" id="card-3" data-sec="はじめに" data-t="はじめる前に" data-step>
+ <span class="sec">はじめに</span>
+ <h2>はじめる前に</h2>
+ <span class="lbl">済んでいること</span>
+ <ul class="l">
+  <li><a href="../junbi/">ステップ1「合宿前の準備」</a>（GitHub・Git・Obsidian の準備）が終わっている</li>
+  <li>「ステップ2」（土台の道具）が終わっている</li>
+  <li>ステップ3の、<b>GitHub の招待を承認</b>している（まだの方は、<a href="../step3/#card-4">ステップ3の「招待を承認する」</a>を先に済ませてください）</li>
+ </ul>
+ <span class="lbl">時間の目安</span>
+ <p>30〜40分ほどです。</p>
+ <span class="lbl">どのパソコンで進める？</span>
+ <p><b>合宿で使うパソコン</b>で進めます。このパソコンは「1台目」になります（くわしくは、あとの「1台目と2台目」で説明します）。</p>
+ <div class="ng">
+  <p>パスワードや確認コードを、AI とのチャットに貼らないでください。</p>
+  <p>GitHub の画面は、AI は触りません。必要なときは、あなたが自分で操作します。</p>
+ </div>
+ <span class="lbl">できたら</span>
+ <div class="after">上の3つが済んでいる。</div>
+ <label class="done"><input type="checkbox" data-k="s4c3"> 済んでいる</label>
+</article>
+
+<!-- 4 1文を貼る -->
+<article class="card" id="card-4" data-sec="AI に任せる" data-t="AI に1文を貼る" data-step>
+ <span class="sec">AI に任せる</span>
+ <h2>AI に、次の1文を貼る</h2>
+ <span class="lbl">やること</span>
+ <ol class="steps">
+  <li>① Claude アプリの左上の <span class="key">&lt;/&gt;</span>（Code）を押して、新しい会話を開きます。</li>
+  <li>② 入力欄の下の左端が<b>「このコンピューター」</b>になっていることを確かめます。違っていたら押して、「ローカル」の「このコンピューター」を選びます。</li>
+  <li>③ すぐ下の枠の文章を、<b>📋 コピー</b>のボタンでコピーして、入力欄に貼り付けて送ります。</li>
+ </ol>
+ <span class="lbl">貼る1文（コピーして使います）</span>
+ <div class="copy-wrap">
+  <pre class="copy-pre" id="copyText">GitHub の非公開リポジトリ ebay-ai-camp/ai-camp-files を、ホームフォルダの直下に gh repo clone ebay-ai-camp/ai-camp-files で取ってきてください。すでに同じフォルダがあれば、その中で git pull をして最新にしてください。取ってこられないときは『招待の承認がまだか、GitHub のログインが切れているかもしれません』と私に伝えて止まってください。取ってきたら、その中の STEP04_記録の置き場.md だけを読んで、書いてある通りに進めてください。</pre>
+  <button type="button" class="copy-btn" id="copyBtn" data-target="copyText">📋 コピー</button>
+ </div>
+ <p class="note">ホームフォルダ＝Windows では C:\Users\（あなたの名前）、Mac では「ユーザー名」のフォルダのことです。git pull＝最新の内容を取ってくる操作です。</p>
+ <p class="note" id="copyMsg" aria-live="polite"></p>
+ <div class="warn"><p>「gh」は、GitHub を使うための道具です（ステップ1で、AI がログインを済ませています）。</p></div>
+ <span class="lbl">できたら</span>
+ <div class="after">AI が手順書を読み、いまの状態を調べて、表で見せてくれた。そのあと、質問をしてきた。</div>
+ <label class="done"><input type="checkbox" data-k="s4c4"> できた</label>
+</article>
+
+<!-- 5 役割分担 -->
+<article class="card" id="card-5" data-sec="AI に任せる" data-t="あなたと AI の役割" data-step>
+ <span class="sec">AI に任せる</span>
+ <h2>あなたがやること・AI がやること</h2>
+ <span class="lbl">あなたがやること</span>
+ <ul class="l">
+  <li>AI の質問に答える
+   <ul class="l">
+    <li>「GitHub のユーザー名は〇〇です。このアカウントで合っていますか？」</li>
+    <li>「このパソコンは、1台目ですか？ 2台目ですか？」</li>
+   </ul>
+  </li>
+  <li>AI がまとめて確認してくるたびに、よければ<b>「はい」</b>と答える（3〜4回ほどです。上の2つの質問への答えとは別です）</li>
+  <li>Obsidian の画面を見て、記録のフォルダが見えているかを確かめる
+   <span class="only-win"><br><span class="note">Windows：画面下のタスクバーにある Obsidian のアイコンを押します。ほかのウィンドウの後ろに隠れていることがあります。見えなければ、AI が1画面ずつ案内します。</span></span>
+   <span class="only-mac"><br><span class="note">Mac：画面下の Dock にある Obsidian のアイコンを押します。ほかのウィンドウの後ろに隠れていることがあります。見えなければ、AI が1画面ずつ案内します。</span></span>
+  </li>
+ </ul>
+ <span class="lbl">AI がやること</span>
+ <ul class="l">
+  <li>いまの状態を確認する</li>
+  <li>設定を書き足す</li>
+  <li>バックアップを作って、送る</li>
+  <li>最初の記録を書く</li>
+ </ul>
+ <p>AI が、あなたの AI のルールのファイル（CLAUDE.md）の末尾に、決まりを書き足します。先に全文を見せて、あなたが「はい」と答えてから書きます。元のファイルは控えを残します。この決まりには「どのフォルダでも日本語で返事する」も含まれ、このパソコンの Claude Code 全体に効きます。</p>
+ <div class="ng">
+  <p>AI があなたにパスワードを聞くことはありません。聞かれたら答えず、LINE グループで椛島までお知らせください。パスワードや確認コードは、AI とのチャットに書かないでください。</p>
+  <p>AI は、バックアップを公開にしません。必ず「非公開」のままにします。</p>
+ </div>
+ <p class="note">AI は、1回に1つずつ頼んできます。あなたが答えるのを待ってから、次へ進みます。</p>
+ <span class="lbl">できたら</span>
+ <div class="after">AI が、バックアップを送り終えて、最初の記録を書いたと伝えてくれた。</div>
+ <label class="done"><input type="checkbox" data-k="s4c5"> できた</label>
+</article>
+
+<!-- 6 1台目と2台目 -->
+<article class="card" id="card-6" data-sec="AI に任せる" data-t="1台目と2台目" data-step>
+ <span class="sec">AI に任せる</span>
+ <h2>1台目と2台目</h2>
+ <p>AI が「このパソコンは1台目ですか？ 2台目ですか？」と聞いてきます。</p>
+ <span class="lbl">どう答える？</span>
+ <ul class="l">
+  <li><b>合宿で使うパソコン</b>は、「<b>1台目</b>」と答えます。</li>
+  <li>帰宅後に、<b>別のパソコン</b>でも使う場合は、そのパソコンでも同じ1文を貼り、「<b>2台目</b>」と答えます。</li>
+ </ul>
+ <div class="after">2台目では、新しい置き場は作りません。<b>1台目のバックアップに、つなぐだけ</b>です。</div>
+ <span class="lbl">2台で使うときの決まり</span>
+ <ul class="l">
+  <li>作業の前に、最新の記録を取ってくる（AI がやります）</li>
+  <li>作業のあとに、記録を送る（AI がやります）</li>
+  <li><b>同時に2台で、同じ記録を書き換えない</b>（これだけは、あなたが気をつけてください）</li>
+ </ul>
+ <p>2台目のパソコンでは、先にステップ1とステップ2を済ませてください。同じ GitHub アカウントでログインし、招待を承認済みであることも必要です。</p>
+ <p class="note">詳しい2台の使い方は、このステップの範囲外です。</p>
+ <label class="done"><input type="checkbox" data-k="s4c6"> 読んだ</label>
+</article>
+
+<!-- 7 終わったら -->
+<article class="card" id="card-7" data-sec="おわりに" data-t="終わったら" data-step>
+ <span class="sec">おわりに</span>
+ <h2>終わったら</h2>
+ <p>最後に、AI が<b>「報告のひな形」</b>を出して、止まります。1台目か2台目か、置き場の場所、バックアップが「非公開」であること、などがまとまっています。</p>
+ <div class="must">
+  <p class="must-h">ここで、このステップは終わりです</p>
+  <p>次はステップ5です。総合ガイドから開いてください。</p>
+ </div>
+ <p class="note">バックアップされるのは、保管庫の中の「開発ログ」フォルダのノートだけです。ほかのメモは入りません。</p>
+ <p class="note">バックアップには、仕事のメモが入ることがあります。「非公開」のままにして、そのアドレスを、公開の場所に貼らないでください。</p>
+ <span class="lbl">できたら</span>
+ <div class="after">AI が報告のひな形を出して、止まった。</div>
+ <label class="done"><input type="checkbox" data-k="s4c7"> 終わった</label>
+</article>
+
+<!-- 8 困ったとき -->
+<article class="card" id="card-8" data-sec="困ったとき" data-t="困ったとき">
+ <span class="sec">困ったとき</span>
+ <h2>困ったとき</h2>
+ <div class="warn"><p><b>AI が「取ってこられません」と言ったとき</b></p>
+ <p>GitHub の招待をまだ承認していないか、GitHub のログインが切れているのかもしれません。</p></div>
+ <ul class="l">
+  <li>招待を承認していなければ、<a href="../step3/#card-4">ステップ3の「招待を承認する」</a>を済ませます。</li>
+  <li>承認が済んでいるときは、AI にそのまま状況を聞いてください。</li>
+  <li>そのあと、同じ1文をもう一度貼ります。</li>
+ </ul>
+ <div class="warn"><p><b>AI が途中で止まって、相談してきたとき</b></p>
+ <p>AI は、失敗しても、勝手に別の方法を試さず、止まって伝えるように指示されています。その内容を、合宿の LINE グループで椛島までお知らせください。パスワードや鍵（キー）は、貼らないでください。</p></div>
+ <div class="warn"><p><b>AI が「バックアップが公開（PUBLIC）になっています」と言ったとき</b></p>
+ <p>何も押さず、AI にも変更させないでください。合宿の LINE グループで椛島までお知らせください。</p></div>
+ <div class="warn"><p><b>AI が「1台目がまだ送っていません」「つなぐ先が見つかりません」と言ったとき</b></p>
+ <p>2台目の作業の前に、1台目が終わっているか、同じ GitHub アカウントかを確かめてください。分からないときは、椛島までお知らせください。</p></div>
+ <div class="warn"><p><b>AI が「すでに作ってあるようです。別のパソコンで作りましたか？」と聞いてきたとき</b></p>
+ <p>事実のとおりに答えてください。</p></div>
+ <div class="warn"><p><b>AI が「秘密が入っているかもしれません」と言ったとき</b></p>
+ <p>AI は、中身は見せず、ファイル名だけを伝えます。そのファイルを、あなたが確かめます。分からないときは、<b>送らずに</b>、LINE グループで相談してください。</p></div>
+ <details><summary>そのほか</summary>
+  <p>パスワードや確認コードは、LINE にも書かないでください。</p>
+  <p>分からないときは、合宿の LINE グループで椛島まで。</p>
+ </details>
+</article>
+
+<!-- 9 次は -->
+<article class="card" id="card-9" data-sec="おわりに" data-t="次は">
+ <span class="sec">おわりに</span>
+ <h2>次は</h2>
+ <ul class="l">
+  <li>ここで、ステップ4は終わりです。</li>
+  <li>次はステップ5です。総合ガイドから開いてください。</li>
+  <li>困ったときは、合宿の LINE グループで椛島までお知らせください。</li>
+ </ul>
+  <p><a href="../">← 総合ガイドへ戻る</a></p>
+ <p class="note">この資料は、Mac と Windows 11 の両方で使えるように作っています。ただ、作成者が Mac を使っているため、Windows での細かい確認がまだ進んでいない所もあります。できる限り Windows の画面でも確認していますが、お使いの環境によっては、違う画面が出ることもあります。そのときは、その都度、合宿の LINE グループか椛島までお知らせいただけると幸いです。このステップは、Windows での最初から最後までの確認がまだ終わっていません。うまくいかないときは止まって、合宿の LINE グループか椛島までお知らせください。</p>
+ <p>お疲れさまでした。</p>
+</article>
+
+</main>
+
+<p style="text-align:center"><button type="button" class="reset" id="reset">最初から</button></p>
+</div>
+
+<nav class="nav" aria-label="ページ送り">
+ <button type="button" class="prev" id="prev">戻る</button>
+ <button type="button" class="next" id="next">次へ</button>
+</nav>
+
+<script>
+(function(){
+ var de=document.documentElement;
+ if(de.className.indexOf('js')<0)de.className+=' js';
+ var cards=[].slice.call(document.querySelectorAll('.card'));
+ var N=cards.length,KEY='gasshuku-step4-v1',cur=0,st={};
+ var prog=document.getElementById('prog'),secn=document.getElementById('secname'),fill=document.getElementById('barfill');
+ var prev=document.getElementById('prev'),next=document.getElementById('next');
+ var boxes=[].slice.call(document.querySelectorAll('input[data-k]'));
+ [].forEach.call(document.querySelectorAll('.total'),function(e){e.textContent=N;});
+ function load(){
+  try{var s=JSON.parse(localStorage.getItem(KEY));if(s){cur=parseInt(s.i,10)||0;st=s.c||{};}}catch(e){}
+ }
+ function save(){
+  try{localStorage.setItem(KEY,JSON.stringify({i:cur,c:st}));}catch(e){}
+ }
+ function hashIndex(){
+  var m=/^#card-(\d+)$/.exec(location.hash);
+  if(m){var n=parseInt(m[1],10)-1;if(n>=0&&n<N)return n;}
+  return -1;
+ }
+ function show(i,dir,noFocus){
+  if(i<0)i=0;if(i>=N)i=N-1;
+  var back=(dir<0)||i<cur;
+  cards.forEach(function(c,k){
+   c.classList.remove('on','back');
+   if(k===i){c.classList.add('on');if(back)c.classList.add('back');}
+  });
+  cur=i;
+  prog.textContent=(i+1)+' / '+N;
+  secn.textContent=cards[i].getAttribute('data-sec')||'';
+  fill.style.width=((i+1)/N*100)+'%';
+  prev.disabled=(i===0);
+  next.disabled=(i===N-1);
+  save();
+  if(!noFocus){
+   window.scrollTo(0,0);
+   var h=cards[i].querySelector('h1,h2');
+   if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}
+  }
+ }
+ function go(d){show(cur+d,d);}
+
+ var OSKEY='gasshuku-step4-os',os='';
+ try{var o=localStorage.getItem(OSKEY);if(o==='win'||o==='mac')os=o;}catch(e){}
+ var osbtns=document.getElementById('osbtns'),osnow=document.getElementById('osnow'),osname=document.getElementById('osname'),osswitch=document.getElementById('osswitch');
+ function setOS(v,persist){
+  os=v;
+  de.className=de.className.replace(/\bos-(win|mac|none)\b/g,'').replace(/\s+/g,' ').replace(/\s$/,'')+' os-'+(v||'none');
+  if(persist){try{localStorage.setItem(OSKEY,v);}catch(e){}}
+  osbtns.hidden=!!v;
+  osnow.hidden=!v;
+  if(v){osname.textContent=(v==='mac')?'Mac':'Windows';osswitch.textContent=(v==='mac')?'Windows に切り替える':'Mac に切り替える';osswitch.setAttribute('data-os',(v==='mac')?'win':'mac');}
+ }
+ [].forEach.call(document.querySelectorAll('.osbtn'),function(b){b.addEventListener('click',function(){setOS(b.getAttribute('data-os'),true);});});
+ osswitch.addEventListener('click',function(){setOS(osswitch.getAttribute('data-os'),true);});
+ setOS(os,false);
+ load();
+ boxes.forEach(function(b){
+  b.checked=!!st[b.getAttribute('data-k')];
+  b.addEventListener('change',function(){st[b.getAttribute('data-k')]=b.checked;save();});
+ });
+ prev.addEventListener('click',function(){go(-1);});
+ next.addEventListener('click',function(){go(1);});
+ [].forEach.call(document.querySelectorAll('[data-go="next"]'),function(b){b.addEventListener('click',function(){go(1);});});
+ document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  var t=e.target&&e.target.tagName;
+  if(t==='TEXTAREA'||t==='SELECT'||(e.target&&e.target.isContentEditable)||(t==='INPUT'&&e.target.type!=='checkbox'))return;
+  if(e.key==='ArrowRight'){go(1);}else if(e.key==='ArrowLeft'){go(-1);}
+ });
+ window.addEventListener('hashchange',function(){var n=hashIndex();if(n>=0&&n!==cur)show(n,n<cur?-1:1);});
+ document.getElementById('reset').addEventListener('click',function(){
+  if(!window.confirm('チェックを全部消して、最初からやり直します。よろしいですか？'))return;
+  st={};
+  boxes.forEach(function(b){b.checked=false;});
+  show(0,-1);
+ });
+ var opened=[];
+ window.addEventListener('beforeprint',function(){opened=[];[].forEach.call(document.querySelectorAll('details'),function(d){opened.push(d.open);d.open=true;});});
+ window.addEventListener('afterprint',function(){[].forEach.call(document.querySelectorAll('details'),function(d,k){d.open=!!opened[k];});});
+ var cb=document.getElementById('copyBtn'),cm=document.getElementById('copyMsg');
+ function cmsg(t){if(cm)cm.textContent=t;if(cb){var o='📋 コピー';cb.textContent=t.indexOf('コピーしました')===0?'✅ コピーしました':o;setTimeout(function(){cb.textContent=o;},2500);}}
+ if(cb){cb.addEventListener('click',function(){
+  var el=document.getElementById(cb.getAttribute('data-target'));
+  var text=el?el.textContent:'';
+  function manual(){
+   try{var r=document.createRange();r.selectNodeContents(el);var sl=window.getSelection();sl.removeAllRanges();sl.addRange(r);
+    if(document.execCommand('copy')){cmsg('コピーしました。');return;}}catch(e){}
+   cmsg('自動でコピーできませんでした。枠の文章が選ばれているので、Ctrl+C（Mac は Command+C）でコピーしてください。');
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){cmsg('コピーしました。');},manual);}
+  else{manual();}
+ });}
+ var hi=hashIndex();
+ show(hi>=0?hi:0,1,true);
+})();
+</script>
+</body>
+</html>

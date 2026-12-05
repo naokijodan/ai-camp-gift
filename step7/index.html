@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ステップ7 自動出品のスキルを入れる</title>
+<script>document.documentElement.className+=" js";</script>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--text:#1d2330;--sub:#4a5568;--accent:#1a56c4;--accent-d:#123f93;--line:#d6dbe4;--warn-bg:#fff4e0;--warn-line:#c98512;--ok-bg:#e8f5ec;--ok-line:#2f8049;--ng:#fdecec;--ngl:#b83c3c;--key-bg:#e3ecff;--key-line:#8aa6e0;--key-text:#0f3485}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;font-size:18px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Sans","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif;font-size:1rem;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 40px}
+a{color:var(--accent);word-break:break-all}
+:focus-visible{outline:3px solid #f08c00;outline-offset:3px}
+h1{font-size:1.7rem;line-height:1.4;margin:0 0 12px}
+h2{font-size:1.45rem;line-height:1.4;margin:0 0 14px}
+.note{color:var(--sub);font-size:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px;margin:0 0 20px;box-shadow:0 2px 8px rgba(30,50,90,.06)}
+.sec{display:inline-block;font-size:.9rem;font-weight:700;color:var(--accent-d);background:var(--key-bg);border-radius:999px;padding:0 12px;margin:0 0 10px}
+.lbl{display:block;font-weight:700;font-size:.9rem;color:var(--sub);margin:16px 0 4px;letter-spacing:.05em}
+.card p{margin:6px 0}
+.card ul.l{margin:6px 0;padding-left:1.3em}
+.card ul.l li{margin:4px 0}
+.steps{list-style:none;padding:0;margin:6px 0}
+.steps li{margin:8px 0;padding-left:1.8em;text-indent:-1.8em}
+.steps li *{text-indent:0}
+.key{display:inline-block;background:var(--key-bg);color:var(--key-text);border:2px solid var(--key-line);border-radius:10px;padding:2px 14px;font-weight:700;margin:2px 4px 2px 0;box-shadow:0 2px 0 var(--key-line)}
+.after{background:var(--ok-bg);border:1px solid var(--ok-line);border-radius:12px;padding:8px 14px;margin:6px 0}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:12px;padding:8px 14px;margin:14px 0}
+.ng{background:var(--ng);border:1px solid var(--ngl);border-radius:12px;padding:8px 14px;margin:14px 0}
+.ng p,.warn p{margin:4px 0}
+.mac{background:#eef2fb;border-left:5px solid var(--accent);border-radius:8px;padding:6px 12px;margin:14px 0;font-size:1rem}
+.unk{background:#e8e8e8;padding:0 5px;border-radius:4px;font-size:.92em}
+details{border:1px solid var(--line);border-radius:12px;padding:6px 14px;margin:14px 0;background:#fafbfd;font-size:1rem}
+summary{cursor:pointer;font-weight:700;padding:6px 0;min-height:44px;display:flex;align-items:center}
+details p{margin:6px 0}
+.done{display:flex;align-items:center;gap:14px;margin:20px 0 4px;padding:14px 16px;border:3px solid var(--ok-line);border-radius:14px;background:var(--ok-bg);font-size:1.25rem;font-weight:700;cursor:pointer}
+.done input{width:34px;height:34px;flex:none;accent-color:var(--ok-line);cursor:pointer}
+.box{border:2px dashed var(--sub);border-radius:12px;padding:8px 14px;margin:12px 0;background:#fafafa;word-break:break-all}
+.ic{font-size:1.4rem;margin-right:8px}
+.toc{margin:10px 0}
+.toc-row{display:flex;align-items:center;gap:10px;min-height:60px;padding:10px 14px;margin:8px 0;border:2px solid var(--key-line);border-radius:14px;background:#fbfcfe;color:var(--text);text-decoration:none;font-weight:700;font-size:1.1rem;word-break:normal}
+.toc-row:hover{background:var(--key-bg)}
+.toc-row .tt{flex:1}
+.toc-row .st{flex:none;font-size:1rem;color:var(--accent-d)}
+@media (max-width:520px){.toc-row{flex-wrap:wrap;row-gap:2px}.toc-row .tt{flex:1 1 70%}.toc-row .st{flex:1 1 100%;padding-left:34px;font-size:.92rem}}
+.toc-row.done{background:var(--ok-bg);border-color:var(--ok-line)}
+.toc-row.done .st{color:#1f6a37}
+.tocbtn{display:none;font:inherit;font-weight:700;font-size:1rem;min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--accent);background:#fff;color:var(--accent-d);cursor:pointer}
+.js .tocbtn{display:inline-block}
+.tocbtn[hidden]{display:none!important}
+.hright{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.list5{list-style:none;padding:0;margin:10px 0}
+.list5 li{padding:8px 12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fbfcfe}
+.big{display:none;margin-top:14px;font-size:1.2rem;font-weight:700;background:var(--accent);color:#fff;border:0;border-radius:14px;padding:14px 32px;min-height:56px;cursor:pointer}
+.js .big{display:inline-block}
+.big:hover{background:var(--accent-d)}
+#sum{list-style:none;padding:0;margin:10px 0}
+#sum li{padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0;background:#fbfcfe;display:flex;gap:10px;align-items:flex-start;font-size:1rem;line-height:1.5}
+#sum li.y{background:var(--ok-bg);border-color:var(--ok-line)}
+#sum .m{flex:none;font-weight:700;width:1.6em}
+#sum a{word-break:normal}
+.head{display:none}
+/* JS on: one card at a time */
+.js .head{display:block;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;margin-bottom:10px}
+.js .hrow{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}
+.js #prog{font-size:1.1rem}
+.backlink{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 4px;font-size:.9rem;font-weight:700;line-height:1.2;color:var(--accent-d);text-decoration:underline;white-space:nowrap}
+.js #secname{font-size:1rem;color:var(--accent-d);text-align:right}
+.js .bar{height:8px;background:#d9e1f0;border-radius:99px;margin-top:6px;overflow:hidden}
+.js .bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .25s}
+.js .card{display:none}
+.js .card.on{display:block;animation:in .25s ease-out}
+.js .wrap{padding-bottom:120px}
+@keyframes in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.js .card.back.on{animation-name:inb}
+@keyframes inb{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+nav.nav{display:none}
+.js nav.nav{display:flex;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(243,246,251,.96);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));max-width:none;justify-content:center}
+.nav button{font:inherit;font-weight:700;font-size:1.2rem;min-height:58px;border-radius:14px;border:2px solid var(--accent);cursor:pointer}
+.nav .prev{flex:1;max-width:240px;background:#fff;color:var(--accent-d)}
+.nav .next{flex:2;max-width:380px;background:var(--accent);color:#fff}
+.nav button:disabled{opacity:.45;cursor:not-allowed}
+.reset{background:none;border:0;color:var(--sub);text-decoration:underline;font:inherit;font-size:.9rem;cursor:pointer;padding:8px 0;display:none}
+.js .reset{display:inline}
+@media (prefers-reduced-motion:reduce){.js .card.on,.js .card.back.on{animation:none}.js .bar i{transition:none}}
+.os-mac .only-win,.os-win .only-mac,.os-none .only-mac{display:none}
+.macnote{display:none}
+.os-none .macnote{display:block}
+html:not(.js) .only-win::before,html:not(.js) .only-mac::before{font-weight:700;color:var(--accent-d)}
+html:not(.js) .only-win::before{content:"【Windows の場合】 "}
+html:not(.js) .only-mac::before{content:"【Mac の場合】 "}
+.oschoose{margin:12px 0 16px;padding:14px 16px;border:2px solid var(--key-line);border-radius:14px;background:#f7faff}
+.oschoose p{margin:6px 0}
+.osbtns{display:none;gap:12px;flex-wrap:wrap;margin:10px 0}
+.js .osbtns{display:flex}
+.osbtns[hidden],.osnow[hidden]{display:none!important}
+.osbtn{flex:1 1 220px;font:inherit;font-weight:700;font-size:1.2rem;min-height:64px;padding:10px 16px;border-radius:14px;border:2px solid var(--accent);background:#fff;color:var(--accent-d);cursor:pointer}
+.osbtn:hover{background:var(--key-bg)}
+.osswitch{font:inherit;font-weight:700;font-size:1rem;min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--accent);background:#fff;color:var(--accent-d);cursor:pointer;margin-left:6px}
+.copy-pre{background:#f1f4f9;border:2px dashed var(--sub);border-radius:12px;padding:12px 14px;margin:6px 0;white-space:pre-wrap;word-break:break-all;font-family:inherit;font-size:1rem;line-height:1.7;user-select:all}
+.copy-btn{display:none;font:inherit;font-weight:700;font-size:1.1rem;min-height:52px;padding:0 20px;border-radius:12px;border:2px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;margin:6px 0}
+.js .copy-btn{display:inline-block}
+.copy-btn:hover{background:var(--accent-d)}
+.nojsnote{display:block}
+.js .nojsnote{display:none}
+
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}
+.top .tl{flex:1;min-width:0}
+.top h1,.top h2{margin-bottom:10px}
+.mas{flex:none;display:flex;align-items:flex-end}
+.mas img{display:block;height:96px;width:auto;max-width:110px;object-fit:contain}
+.mas.big6 img,.mas.bigc img{height:140px;max-width:130px}
+.mas img.pop{animation:pop .6s ease-out}
+@keyframes pop{0%{transform:scale(.6)}55%{transform:scale(1.18)}100%{transform:scale(1)}}
+.bubble{position:relative;display:inline-block;background:#fff8e1;border:2px solid #e0b84a;border-radius:14px;padding:4px 12px;font-size:1rem;line-height:1.5;margin:2px 14px 6px 0;color:var(--text)}
+.bubble::after{content:"";position:absolute;right:-10px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:10px solid #e0b84a;border-right:0}
+@media (min-width:600px){.mas img{height:130px;max-width:150px}.mas.big6 img,.mas.bigc img{height:180px;max-width:190px}}
+@media (prefers-reduced-motion:reduce){.mas img.pop{animation:none}}
+@media print{
+ body{background:#fff;font-size:12pt}
+ .head,nav.nav,.reset,.big,.osbtns,.osswitch,.macnote{display:none!important}
+ .os-mac .only-win,.os-win .only-mac,.os-none .only-mac{display:revert!important}
+ .only-win::before,.only-mac::before{font-weight:700}
+ .only-win::before{content:"【Windows の場合】 "}
+ .only-mac::before{content:"【Mac の場合】 "}
+ .js .card{display:block!important;animation:none}
+ .mas img.pop{animation:none}
+ .card{break-inside:avoid;box-shadow:none;margin:0 0 10pt;padding:12pt}
+ .js .wrap{padding-bottom:0}
+ a{color:#000}
+ details{display:block}
+ .done input{width:20px;height:20px}
+}
+.shot{margin:10px 0}.shot img{max-width:100%;height:auto;border-radius:10px;border:1px solid #ccd;display:block}.shot figcaption{font-size:.85rem;color:#555;margin-top:4px}@media print{.shot{break-inside:avoid}.shot img{max-width:80%}}
+.must{border:4px solid #e00000;background:#fff0f0;border-radius:14px;padding:12px 16px;margin:18px 0}
+.must .must-h{font-size:1.3rem;font-weight:800;color:#c00000;line-height:1.5;margin:0 0 6px}
+.must .must-ng{color:#c00000;font-weight:700}
+.must .shot img{border:2px solid #e00000}
+@media print{.must{break-inside:avoid;border-color:#000;background:#fff}.must .must-h,.must .must-ng{color:#000}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="head" role="group" aria-label="進み具合">
+ <div class="hrow"><span id="prog" aria-live="polite">1 / 1</span><span class="hright"><a class="backlink" href="../">← 総合ガイド</a><span id="secname"></span></span></div>
+ <div class="bar" aria-hidden="true"><i id="barfill"></i></div>
+</div>
+
+<main id="cards">
+
+<!-- 1 表紙 -->
+<article class="card" id="card-1" data-sec="はじめに" data-t="表紙">
+<a href="../" style="display:inline-block;font-size:.85rem;font-weight:400;line-height:1.4;margin:0 0 8px;color:var(--accent)">← 総合ガイドへ</a>
+ <span class="sec">ステップ7</span>
+ <h1>自動出品のスキルを入れる</h1>
+ <p>自動出品の道具を、あなたのパソコンに入れて、動く状態かを点検するステップです。<b>入れる所までです。使い方は、合宿当日に一緒に行います。</b></p>
+ <div class="oschoose" id="oschoose">
+  <p><b>お使いのパソコンを選んでください。</b>選ぶと、そのパソコン用の案内だけが表示されます。</p>
+  <div class="osbtns" id="osbtns"><button type="button" class="osbtn" data-os="win">Windows の方はこちら</button><button type="button" class="osbtn" data-os="mac">Mac の方はこちら</button></div>
+  <p class="osnow" id="osnow" hidden>いまは <b id="osname"></b> の案内を表示しています。<button type="button" class="osswitch" id="osswitch"></button></p>
+  <p class="note nojsnote">この環境では切り替えができないため、Windows と Mac の両方の案内をそのまま並べています。</p>
+ </div>
+ <p><b>全部で <span class="total">13</span> 枚。1枚ずつ進めば大丈夫です。</b></p>
+ <p class="note">下の「はじめる」（または「次へ」）を押して進みます。分からない所があれば、合宿の LINE グループで椛島までお知らせください。</p>
+ <button type="button" class="big" data-go="next">はじめる</button>
+</article>
+
+<!-- 2 このステップは -->
+<article class="card" id="card-2" data-sec="はじめに" data-t="このステップは">
+ <span class="sec">はじめに</span>
+ <h2>このステップは、何をするの？</h2>
+ <p><b>自動出品</b>とは、フリマ・オークションサイトの商品を、あなたの条件に合う物だけ選び、eBay の出品（EAGLE への登録）まで進める仕組みです。このステップでは、そのための道具を<b>入れて、動く状態かを点検する</b>ところまでを行います。</p>
+ <span class="lbl">このステップでやること</span>
+ <ol class="steps">
+  <li>① 前のステップが済んでいるかを、AI が確かめる。</li>
+  <li>② スキルを2つ入れる（自動出品の本体と、出品リレー）。</li>
+  <li>③ 設定フォルダ「とりこみ君絞り込み」を確かめて、中の入れ物と雛形を置く。</li>
+  <li>④ 送信先（スプレッドシートの受け取り口）を作って、とりこみ君に登録する。<b>ここだけは、あなたが Chrome で操作します。</b></li>
+  <li>⑤ 動作の点検をする。</li>
+  <li>⑥ 使い方の説明を案内して、止まる。</li>
+ </ol>
+ <span class="lbl">やらないこと</span>
+ <ul class="l">
+  <li>条件づくり・試し運転・初回設定の質問は、<b>合宿当日</b>にスキルを使って一緒に行います。</li>
+  <li>このステップでは、<b>EAGLE にも eBay にも、何も送りません。何も書き換えません。</b></li>
+ </ul>
+</article>
+
+<!-- 3 はじめる前に -->
+<article class="card" id="card-3" data-sec="はじめに" data-t="はじめる前に" data-step>
+ <span class="sec">はじめに</span>
+ <h2>はじめる前に</h2>
+ <span class="lbl">済んでいること</span>
+ <ul class="l">
+  <li><a href="../step2/">ステップ2「土台の道具」</a>が終わっている（Chrome・Git・Node.js・Python）</li>
+  <li><a href="../step3/#card-4">ステップ3の、GitHub の招待の承認</a>を済ませている</li>
+  <li><a href="../step4/">ステップ4「記録の置き場」</a>が終わっている</li>
+  <li><a href="../step5/">ステップ5「EAGLE の API トークン」</a>が終わっている（設定フォルダ「とりこみ君絞り込み」と、トークンのファイルがある）</li>
+  <li><a href="../step6/">ステップ6「スプレッドシートにつなぐ・スキルを入れる」</a>が終わっている</li>
+ </ul>
+ <span class="lbl">用意するもの</span>
+ <ul class="l">
+  <li>Chrome に、<b>とりこみ君</b>が入っている（Chrome ウェブストアで公開されている版でかまいません）。AI は、Chrome の拡張機能の画面を開けないので、入っているかどうかは、あなたに質問します。</li>
+  <li>一括シート（V5）が、Chrome で開ける。</li>
+ </ul>
+ <p class="note">eBay の API を使う入口は、さらに「eBay API の準備」（ステップ3の後半）が済んでから使えます。<b>このステップでは要りません</b>（無くても、スキルは入ります）。</p>
+ <span class="lbl">できたら</span>
+ <div class="after">上が済んでいて、とりこみ君が Chrome に入っている。</div>
+ <label class="done"><input type="checkbox" data-k="s7c3"> 済んでいる</label>
+</article>
+
+<!-- 4 守ること -->
+<article class="card" id="card-4" data-sec="はじめに" data-t="守ること" data-step>
+ <span class="sec">はじめに</span>
+ <h2>いちばん大事：守ること</h2>
+ <div class="must">
+  <p class="must-h">トークンと URL は、パスワードと同じくらい大事です</p>
+  <p class="must-ng">チャットに貼らない。LINE やメールで送らない。人に見せない。</p>
+  <p>送信先の URL を知っている人は、誰でも、あなたのシートにデータを送り込めます。AI も、トークンや URL の中身は開きません。<b>貼るのは、AI が開いてくれたメモ帳（Mac はテキストエディット）だけ</b>です。</p>
+ </div>
+ <span class="lbl">そのほか</span>
+ <ul class="l">
+  <li>eBay の画面は、AI に自動で操作させない・読ませません。eBay は、公式の API だけを使います。テラピークの画面も、AI は開きません。</li>
+  <li>すでにある物は、AI は、あなたの了解なしに上書きしません。消しません。</li>
+  <li>「止まって」と言えば、AI はすぐ止まります。</li>
+ </ul>
+ <label class="done"><input type="checkbox" data-k="s7c4"> 読んだ</label>
+</article>
+
+<!-- 5 AI に1文を貼る -->
+<article class="card" id="card-5" data-sec="AI に任せる" data-t="AI に1文を貼る" data-step>
+ <span class="sec">AI に任せる</span>
+ <h2>AI に、次の1文を貼る</h2>
+ <span class="lbl">やること</span>
+ <ol class="steps">
+  <li>① Claude アプリの左上の <span class="key">&lt;/&gt;</span>（Code）を押して、新しい会話を開きます。</li>
+  <li>② 入力欄の下の左端が<b>「このコンピューター」</b>になっていることを確かめます。違っていたら押して、「ローカル」の「このコンピューター」を選びます。</li>
+  <li>③ すぐ下の枠の文章を、<b>📋 コピー</b>のボタンでコピーして、入力欄に貼り付けて送ります。</li>
+ </ol>
+ <span class="lbl">貼る1文（コピーして使います）</span>
+ <div class="copy-wrap">
+  <pre class="copy-pre" id="copyText">GitHub の非公開リポジトリ ebay-ai-camp/ai-camp-files を、ホームフォルダの直下に gh repo clone ebay-ai-camp/ai-camp-files で取ってきてください。すでに同じフォルダがあれば、その中で git pull をして最新にしてください。取ってこられないときは『招待の承認がまだか、GitHub のログインが切れているかもしれません』と私に伝えて止まってください。取ってきたら、その中の STEP07_自動出品.md だけを読んで、書いてある通りに進めてください。</pre>
+  <button type="button" class="copy-btn" id="copyBtn" data-target="copyText">📋 コピー</button>
+ </div>
+ <p class="note">ホームフォルダ＝Windows では C:\Users\（あなたの名前）、Mac では「ユーザー名」のフォルダのことです。git pull＝最新の内容を取ってくる操作です。</p>
+ <p class="note" id="copyMsg" aria-live="polite"></p>
+ <div class="warn"><p>「gh」は、GitHub を使うための道具です（ステップ1で、AI がログインを済ませています）。</p></div>
+ <span class="lbl">できたら</span>
+ <div class="after">AI が手順書を読み、前のステップが済んでいるかを調べて、表で見せてくれた。</div>
+ <label class="done"><input type="checkbox" data-k="s7c5"> できた</label>
+</article>
+
+<!-- 6 AI がやること -->
+<article class="card" id="card-6" data-sec="AI に任せる" data-t="AI がやること" data-step>
+ <span class="sec">AI に任せる</span>
+ <h2>流れ：AI がやること</h2>
+ <p>AI は、<b>1回に1つずつ</b>頼んできます。あなたが答えるのを待ってから、次へ進みます。</p>
+ <span class="lbl">1. 前提を確かめる（読むだけ）</span>
+ <p>パソコンの種類、Python が動くか、入れるスキルの元のフォルダ、設定フォルダの場所、トークンのファイルの<b>名前と大きさ</b>（中身は開きません）を、表にして見せます。足りない物があれば、戻る先を伝えて止まります。</p>
+ <span class="lbl">2. スキルを2つ入れる</span>
+ <ul class="l">
+  <li><b>自動出品</b>（torikomi-screening）：自動出品の本体です。入口の見本集・手順書・道具がついています。</li>
+  <li><b>出品リレー</b>（listing-relay）：自動出品を、時間割どおりに順に回す司令塔のスキルです。</li>
+ </ul>
+ <p>1つずつ、やることを見せて、あなたの了解を取ってからコピーします。<b>すでに同じ名前の物があれば、上書きしません。</b>中身を見せて、あなたが選びます。</p>
+ <span class="lbl">3. 設定フォルダに、入れ物と雛形を置く</span>
+ <p>設定フォルダ（「とりこみ君絞り込み」。ステップ5で作った場所です）の中に、空の入れ物（categories・my_entries・logs・runs）と、共通の設定の雛形（common.md）を置きます。<b>値は書きません。</b>値は、合宿当日の初回設定で、あなたの答えから書きます。</p>
+ <ul class="l">
+  <li>設定フォルダが、OneDrive・iCloud・Dropbox・Google Drive など<b>同期される場所</b>にあったら、AI は使わずに止まって、あなたと相談します（トークンがクラウドに複製されるためです）。</li>
+  <li>スキルのフォルダの中身は、書き換えません。あなたの物は、すべて設定フォルダに置きます。</li>
+ </ul>
+ <div class="after">このあと、送信先づくり（次の2枚）が、あなたの番です。</div>
+ <label class="done"><input type="checkbox" data-k="s7c6"> 読んだ</label>
+</article>
+
+<!-- 7 送信先を作る -->
+<article class="card" id="card-7" data-sec="あなたの操作" data-t="送信先を作る" data-step>
+ <span class="sec">あなたの操作</span>
+ <h2>送信先を作る（Chrome で操作）</h2>
+ <p><b>送信先</b>とは、あなたの一括シート（V5）に作る「データを受け取る入口」のことです。この入口の URL を、とりこみ君に登録します。</p>
+ <div class="warn"><p>ここは、<b>あなたが Chrome で、自分で操作します</b>。AI は Chrome を開かず、ボタンも押さず、スプレッドシートも読みません。1画面ずつ、言葉で案内するだけです。</p>
+ <p>すでにとりこみ君に送信先を登録してある方は、AI がそう伝えます。その場合は、登録の確認だけです。</p></div>
+ <ol class="steps">
+  <li>① 一括シート（V5）を Chrome で開き、メニューの<b>「拡張機能」→「Apps Script」</b>を開きます。</li>
+  <li>② 右上の<b>「デプロイ」→「デプロイを管理」</b>を開きます。</li>
+  <li>③ <b>「デプロイメントの作成」</b>を押します。</li>
+  <li>④ 種類を<b>「ウェブアプリ」</b>、実行を<b>「自分」</b>、アクセスを<b>「全員」</b>にして、<b>「デプロイ」</b>を押します。</li>
+  <li>⑤ 表示された<b>ウェブアプリURL</b>をコピーします。<b>まだ、どこにも貼りません。</b></li>
+  <li>⑥ とりこみ君の設定画面（ツールバーのアイコンから出るサイドパネル）の<b>「新しいスプレッドシートを追加」</b>に、3つを入れて<b>「➕ 追加」</b>を押します。
+   <ul class="l">
+    <li><b>識別名</b>（送信先の名前。とりこみ君の「選択送信」の行に出る名前です。<b>あとで、同じ名前で AI に答えます。1文字も違わないようにします</b>）</li>
+    <li><b>Webhook URL</b>（⑤でコピーした URL）</li>
+    <li><b>出力先シート名</b>（初めから入っている「インポート用」のままでかまいません）</li>
+   </ul></li>
+  <li>⑦ <b>「テスト」</b>を押して、つながるかを確かめます。画面の下の<b>「設定を保存」</b>も押します。結果（成功したか、出た文面）を、AI に教えます。</li>
+ </ol>
+ <div class="warn"><p>④のあと、Google が「承認が必要です」「権限を確認」などの画面を出すことがあります。<b>内容を読んで、進めるかどうかは、あなたが決めます。AI は代わりに許可しません。</b>この画面の言葉と出る順番は、確認できていません。見えた言葉を、そのまま AI に伝えてください。</p>
+ <p>画面の出方が上の説明と違うときは、見えている画面を優先して、見えた言葉を AI に伝えてください。</p></div>
+ <span class="lbl">できたら</span>
+ <div class="after">とりこみ君の「テスト」が成功した。「設定を保存」も押した。</div>
+ <label class="done"><input type="checkbox" data-k="s7c7"> できた</label>
+</article>
+
+<!-- 8 URL のファイルを作る -->
+<article class="card" id="card-8" data-sec="あなたの操作" data-t="URL のファイルを作る" data-step>
+ <span class="sec">あなたの操作</span>
+ <h2>URL を、ファイルに1回だけ貼る</h2>
+ <p>翻訳のスキルが写真を取るときに、同じウェブアプリの URL を使います。一括シートのメニューが作る指示文に「doGet URL:」の行があれば、そちらが先に使われます。ここで保存するのは、その行が無いときの<b>控え</b>です。</p>
+ <span class="lbl">流れ</span>
+ <ol class="steps">
+  <li>① AI が、設定フォルダの中に、空のテキストファイル「（識別名）_doget_url.txt」を作ります（<b>secrets/sheets</b> フォルダの中です。すでにあれば、上書きせず、あなたに聞きます）。</li>
+  <li>② AI が、<span class="only-win">メモ帳</span><span class="only-mac">テキストエディット</span>でそのファイルを開きます。</li>
+  <li>③ あなたが、URL を<b>1行だけ</b>貼って、保存して（上書き保存です）、閉じて、「保存した」と伝えます。URL をコピーし直したいときは、Apps Script の「デプロイ」→「デプロイを管理」から出せます。</li>
+  <li>④ AI が、ファイルがあること・大きさが0でないこと（<b>名前と大きさだけ</b>）を確かめます。<b>中身は読みません・表示しません。</b></li>
+ </ol>
+ <div class="ng"><p>URL は、チャットにも LINE にも貼りません。</p></div>
+ <div class="warn"><p>貼ったあと、ほかの文字を1回コピーして、コピーの記録から URL を消します。<span class="only-win"><br><span class="note">Windows：Win キーを押しながら V を押し、出てきた画面の「すべてクリア」を押します。</span></span><span class="only-mac"><br><span class="note">Mac：ほかの文字を1回コピーします。</span></span></p></div>
+ <p class="note">この URL が、とりこみ君に登録した送信先と同じ URL でよいかは、参加者の方のシートでは、確認できていません。あとで翻訳が doGet のエラーを出したときは、AI は、止まって報告します（URL を探し直したり、別の URL を作ったりしません）。</p>
+ <p class="note">共通の設定（common.md）の「送信先」の欄は、このステップでは書きません。合宿当日の初回設定で、足りない分を1つずつ聞いて書きます。そのときに、ここで決めた識別名を、同じ名前で答えます。</p>
+ <span class="lbl">できたら</span>
+ <div class="after">「（識別名）_doget_url.txt」があり、大きさが0ではない。</div>
+ <label class="done"><input type="checkbox" data-k="s7c8"> できた</label>
+</article>
+
+<!-- 9 動作の点検 -->
+<article class="card" id="card-9" data-sec="AI に任せる" data-t="動作の点検" data-step>
+ <span class="sec">AI に任せる</span>
+ <h2>動作の点検（何も送りません）</h2>
+ <p>入れた道具が、あなたのパソコンで動く状態かを、<b>読むだけの確認</b>で確かめます。ネットには出ません。シート・EAGLE・eBay・Chrome には触れません。</p>
+ <span class="lbl">AI がやること</span>
+ <ol class="steps">
+  <li>① 自動出品の道具（8本）に、使い方を表示させます（「-h」だけを付けて実行します）。使い方の説明が出れば成功です。</li>
+  <li>② Claude で <span class="key">/skills</span> を打って、一覧に自動出品と listing-relay が出るかを見ます。出なければ、<span class="key">/reload-skills</span>、それでも出なければ新しい会話を開きます。</li>
+  <li>③ 設定フォルダの中身を、もう一度、名前だけで確かめます。</li>
+  <li>④ チャットにトークンや URL の値が出ていないかを、振り返ります。</li>
+ </ol>
+ <div class="ng"><p><b>やらないこと：</b>スキルを実際に動かす（「自動出品して」と言う）／Chrome を開く／スプレッドシートを読む・書く／EAGLE や eBay につなぐ／とりこみ君の画面を開く。これらは、合宿当日に行います。</p></div>
+ <p class="note">エラーが出たときは、AI は直そうとせず、出た文面をそのまま報告して止まります。</p>
+ <span class="lbl">できたら</span>
+ <div class="after">8本の「-h」が動いて、/skills に2つのスキルが出た。</div>
+ <label class="done"><input type="checkbox" data-k="s7c9"> できた</label>
+</article>
+
+<!-- 10 終わったら -->
+<article class="card" id="card-10" data-sec="おわりに" data-t="終わったら" data-step>
+ <span class="sec">おわりに</span>
+ <h2>終わったら</h2>
+ <p>最後に、AI が、実測した値だけで<b>完了の報告</b>を出します（入れたスキルの名前と場所・設定フォルダの場所・「-h」が動いた本数・/skills の結果・確かめていないこと）。</p>
+ <p>そして、人が読む説明<b>「スキルの使い方.md」</b>の場所を案内して、止まります。入口の一覧・最初は2〜3件で試すこと・テラピークのページの保存のしかたなどが書いてあります。</p>
+ <div class="must">
+  <p class="must-h">ここで、このステップは終わりです</p>
+  <p>次は番外編1です。総合ガイドから開いてください。</p>
+ </div>
+ <span class="lbl">合宿当日のこと</span>
+ <ul class="l">
+  <li>「設定」と言うと、初回設定が始まります。</li>
+  <li>「自動出品して」と、検索結果の URL を伝えると、実際の実行に入ります。<b>最初は、2〜3件で試します。</b></li>
+  <li>eBay の API を使う入口は、当日の eBay API の準備が済んでから使えます。</li>
+ </ul>
+ <p class="note">ステップ6で入れた翻訳のスキル（ebay-translation）は、自動出品のスキルが入ると、「出品まで」を行えるようになります。ただし、初回設定で EAGLE のアカウント名を書くまでは、<b>翻訳してシートに書くところまで</b>で止まります。これは正常です。</p>
+ <p class="note">AI が、記録の置き場に、作業の記録を1行書いてよいかを、1回だけ聞くことがあります。トークンや URL の値は書きません。</p>
+ <span class="lbl">できたら</span>
+ <div class="after">AI が報告を出して、止まった。</div>
+ <label class="done"><input type="checkbox" data-k="s7c10"> 終わった</label>
+</article>
+
+<!-- 11 困ったとき -->
+<article class="card" id="card-11" data-sec="困ったとき" data-t="困ったとき">
+ <span class="sec">困ったとき</span>
+ <h2>困ったとき</h2>
+ <div class="warn"><p><b>AI が「取ってこられません」と言ったとき</b></p>
+ <p>GitHub の招待をまだ承認していないか、GitHub のログインが切れているのかもしれません。<a href="../step3/#card-4">ステップ3の「招待を承認する」</a>を済ませてから、同じ1文をもう一度貼ります。</p></div>
+ <div class="warn"><p><b>同じ名前のスキルが、すでにあると言われたとき</b></p>
+ <p>前に、別のものを入れたのかもしれません。AI は上書きしません。AI が中身を見せるので、あなたが選びます。同じ名前や似た名前のスキルが2つあると、AI が混乱するので、古い物は、スキルの置き場の外に移します（AI が、了解を取ってから行います）。</p></div>
+ <div class="warn"><p><b>設定フォルダが見つからない・同期される場所にあると言われたとき</b></p>
+ <p>ステップ5が済んでいないか、別の場所に置いたのかもしれません。何も消さず、動かさず、AI の質問に答えるか、合宿の LINE グループで椛島までお知らせください。</p></div>
+ <div class="warn"><p><b>トークンのファイルの大きさが 0 と言われたとき</b></p>
+ <p>ステップ5の、トークンを貼る所が済んでいないのかもしれません。ステップ5の続きをしてください（AI は、値を見ません）。</p></div>
+ <div class="warn"><p><b>とりこみ君の「テスト」が失敗するとき</b></p>
+ <p>デプロイの種類・アクセスの設定・URL の貼り間違いが考えられます。出た文面を、そのまま AI に伝えてください。URL を作り直すかどうかは、AI と相談して決めます。</p></div>
+ <div class="warn"><p><b>/skills に出ないとき</b></p>
+ <p><span class="key">/reload-skills</span>、または新しい会話を開いてください。</p></div>
+ <div class="warn"><p><b>トークンや URL を、チャットに貼ってしまったとき</b></p>
+ <p>作り直せるかを、確かめてください（作り直すかどうかは、ご自身で決めてください。分からなければ、合宿の LINE グループで椛島まで。）そのうえで、合宿の LINE グループで椛島までお知らせください。<b>チャットの内容は、送らないでください。</b></p></div>
+ <details><summary>そのほか</summary>
+  <p>パスワードやトークンは、LINE にも書かないでください。</p>
+  <p>分からないときは、合宿の LINE グループで椛島まで。</p>
+ </details>
+</article>
+
+<!-- 12 確認できていないこと -->
+<article class="card" id="card-12" data-sec="おわりに" data-t="確認できていないこと">
+ <span class="sec">おわりに</span>
+ <h2>確認できていないこと</h2>
+ <ul class="l">
+  <li>Windows の実機では、このステップと自動出品のスキル全体を、まだ試していません。道具の使い方の表示（「-h」）は、Mac で動くことを確かめました。</li>
+  <li>Chrome・Windows の画面の言葉、/skills や /reload-skills の画面の出方は、実機で確かめていません。</li>
+  <li>送信先づくりでの、Google の承認画面の言葉と出る順番、とりこみ君の画面の言葉は、確認できていません。</li>
+  <li>保存したテラピークのページから、売れたデータが読めるかは、まだ確かめていません。</li>
+  <li>出品リレーが、お使いの Claude アプリで動くか、Windows でパソコンをスリープさせない方法は、確認できていません。</li>
+  <li>eBay の API を使う入口は、eBay API の準備（合宿当日）のあとでないと、試せません。</li>
+ </ul>
+ <p class="note">うまくいかないときは止まって、合宿の LINE グループか椛島までお知らせください。</p>
+</article>
+
+<!-- 13 次は -->
+<article class="card" id="card-13" data-sec="おわりに" data-t="次は">
+ <span class="sec">おわりに</span>
+ <h2>次は</h2>
+ <ul class="l">
+  <li>ここで、ステップ7は終わりです。</li>
+  <li>次は番外編1です。総合ガイドから開いてください。</li>
+  <li>困ったときは、合宿の LINE グループで椛島までお知らせください。</li>
+ </ul>
+  <p><a href="../">← 総合ガイドへ戻る</a></p>
+ <p class="note">この資料は、Mac と Windows 11 の両方で使えるように作っています。ただ、作成者が Mac を使っているため、Windows での細かい確認がまだ進んでいない所もあります。できる限り Windows の画面でも確認していますが、お使いの環境によっては、違う画面が出ることもあります。そのときは、その都度、合宿の LINE グループか椛島までお知らせいただけると幸いです。このステップは、Windows での最初から最後までの確認がまだ終わっていません。うまくいかないときは止まって、合宿の LINE グループか椛島までお知らせください。</p>
+ <p>お疲れさまでした。</p>
+</article>
+
+</main>
+
+<p style="text-align:center"><button type="button" class="reset" id="reset">最初から</button></p>
+</div>
+
+<nav class="nav" aria-label="ページ送り">
+ <button type="button" class="prev" id="prev">戻る</button>
+ <button type="button" class="next" id="next">次へ</button>
+</nav>
+
+<script>
+(function(){
+ var de=document.documentElement;
+ if(de.className.indexOf('js')<0)de.className+=' js';
+ var cards=[].slice.call(document.querySelectorAll('.card'));
+ var N=cards.length,KEY='gasshuku-step7-v1',cur=0,st={};
+ var prog=document.getElementById('prog'),secn=document.getElementById('secname'),fill=document.getElementById('barfill');
+ var prev=document.getElementById('prev'),next=document.getElementById('next');
+ var boxes=[].slice.call(document.querySelectorAll('input[data-k]'));
+ [].forEach.call(document.querySelectorAll('.total'),function(e){e.textContent=N;});
+ function load(){
+  try{var s=JSON.parse(localStorage.getItem(KEY));if(s){cur=parseInt(s.i,10)||0;st=s.c||{};}}catch(e){}
+ }
+ function save(){
+  try{localStorage.setItem(KEY,JSON.stringify({i:cur,c:st}));}catch(e){}
+ }
+ function hashIndex(){
+  var m=/^#card-(\d+)$/.exec(location.hash);
+  if(m){var n=parseInt(m[1],10)-1;if(n>=0&&n<N)return n;}
+  return -1;
+ }
+ function show(i,dir,noFocus){
+  if(i<0)i=0;if(i>=N)i=N-1;
+  var back=(dir<0)||i<cur;
+  cards.forEach(function(c,k){
+   c.classList.remove('on','back');
+   if(k===i){c.classList.add('on');if(back)c.classList.add('back');}
+  });
+  cur=i;
+  prog.textContent=(i+1)+' / '+N;
+  secn.textContent=cards[i].getAttribute('data-sec')||'';
+  fill.style.width=((i+1)/N*100)+'%';
+  prev.disabled=(i===0);
+  next.disabled=(i===N-1);
+  save();
+  if(!noFocus){
+   window.scrollTo(0,0);
+   var h=cards[i].querySelector('h1,h2');
+   if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}
+  }
+ }
+ function go(d){show(cur+d,d);}
+
+ var OSKEY='gasshuku-step7-os',os='';
+ try{var o=localStorage.getItem(OSKEY);if(o==='win'||o==='mac')os=o;}catch(e){}
+ var osbtns=document.getElementById('osbtns'),osnow=document.getElementById('osnow'),osname=document.getElementById('osname'),osswitch=document.getElementById('osswitch');
+ function setOS(v,persist){
+  os=v;
+  de.className=de.className.replace(/\bos-(win|mac|none)\b/g,'').replace(/\s+/g,' ').replace(/\s$/,'')+' os-'+(v||'none');
+  if(persist){try{localStorage.setItem(OSKEY,v);}catch(e){}}
+  osbtns.hidden=!!v;
+  osnow.hidden=!v;
+  if(v){osname.textContent=(v==='mac')?'Mac':'Windows';osswitch.textContent=(v==='mac')?'Windows に切り替える':'Mac に切り替える';osswitch.setAttribute('data-os',(v==='mac')?'win':'mac');}
+ }
+ [].forEach.call(document.querySelectorAll('.osbtn'),function(b){b.addEventListener('click',function(){setOS(b.getAttribute('data-os'),true);});});
+ osswitch.addEventListener('click',function(){setOS(osswitch.getAttribute('data-os'),true);});
+ setOS(os,false);
+ load();
+ boxes.forEach(function(b){
+  b.checked=!!st[b.getAttribute('data-k')];
+  b.addEventListener('change',function(){st[b.getAttribute('data-k')]=b.checked;save();});
+ });
+ prev.addEventListener('click',function(){go(-1);});
+ next.addEventListener('click',function(){go(1);});
+ [].forEach.call(document.querySelectorAll('[data-go="next"]'),function(b){b.addEventListener('click',function(){go(1);});});
+ document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  var t=e.target&&e.target.tagName;
+  if(t==='TEXTAREA'||t==='SELECT'||(e.target&&e.target.isContentEditable)||(t==='INPUT'&&e.target.type!=='checkbox'))return;
+  if(e.key==='ArrowRight'){go(1);}else if(e.key==='ArrowLeft'){go(-1);}
+ });
+ window.addEventListener('hashchange',function(){var n=hashIndex();if(n>=0&&n!==cur)show(n,n<cur?-1:1);});
+ document.getElementById('reset').addEventListener('click',function(){
+  if(!window.confirm('チェックを全部消して、最初からやり直します。よろしいですか？'))return;
+  st={};
+  boxes.forEach(function(b){b.checked=false;});
+  show(0,-1);
+ });
+ var opened=[];
+ window.addEventListener('beforeprint',function(){opened=[];[].forEach.call(document.querySelectorAll('details'),function(d){opened.push(d.open);d.open=true;});});
+ window.addEventListener('afterprint',function(){[].forEach.call(document.querySelectorAll('details'),function(d,k){d.open=!!opened[k];});});
+ var cb=document.getElementById('copyBtn'),cm=document.getElementById('copyMsg');
+ function cmsg(t){if(cm)cm.textContent=t;if(cb){var o='📋 コピー';cb.textContent=t.indexOf('コピーしました')===0?'✅ コピーしました':o;setTimeout(function(){cb.textContent=o;},2500);}}
+ if(cb){cb.addEventListener('click',function(){
+  var el=document.getElementById(cb.getAttribute('data-target'));
+  var text=el?el.textContent:'';
+  function manual(){
+   try{var r=document.createRange();r.selectNodeContents(el);var sl=window.getSelection();sl.removeAllRanges();sl.addRange(r);
+    if(document.execCommand('copy')){cmsg('コピーしました。');return;}}catch(e){}
+   cmsg('自動でコピーできませんでした。枠の文章が選ばれているので、Ctrl+C（Mac は Command+C）でコピーしてください。');
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){cmsg('コピーしました。');},manual);}
+  else{manual();}
+ });}
+ var hi=hashIndex();
+ show(hi>=0?hi:0,1,true);
+})();
+</script>
+</body>
+</html>

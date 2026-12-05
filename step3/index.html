@@ -67,6 +67,7 @@ details p{margin:6px 0}
 .js .head{display:block;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;margin-bottom:10px}
 .js .hrow{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}
 .js #prog{font-size:1.1rem}
+.backlink{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 4px;font-size:.9rem;font-weight:700;line-height:1.2;color:var(--accent-d);text-decoration:underline;white-space:nowrap}
 .js #secname{font-size:1rem;color:var(--accent-d);text-align:right}
 .js .bar{height:8px;background:#d9e1f0;border-radius:99px;margin-top:6px;overflow:hidden}
 .js .bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .25s}
@@ -145,7 +146,7 @@ html:not(.js) .only-mac::before{content:"【Mac の場合】 "}
 <div class="wrap">
 
 <div class="head" role="group" aria-label="進み具合">
- <div class="hrow"><span id="prog" aria-live="polite">1 / 1</span><span class="hright"><span id="secname"></span></span></div>
+ <div class="hrow"><span id="prog" aria-live="polite">1 / 1</span><span class="hright"><a class="backlink" href="../">← 総合ガイド</a><span id="secname"></span></span></div>
  <div class="bar" aria-hidden="true"><i id="barfill"></i></div>
 </div>
 
@@ -199,7 +200,7 @@ html:not(.js) .only-mac::before{content:"【Mac の場合】 "}
   <p>パスワードや確認コードを、AIとのチャットに貼らないでください。画面に直接入力します。</p>
   <p>eBay の画面は、<b>あなたが自分で</b>操作します。AI は、文章で案内するだけで、eBay の画面は触りません。</p>
  </div>
- <p class="note">STEP01（土台のセットアップ）が終わっていなくても、このステップは進められます。</p>
+ <p class="note">STEP02（土台のセットアップ）が終わっていなくても、このステップは進められます。</p>
 </article>
 
 <!-- 4 招待の承認 -->
@@ -328,6 +329,7 @@ html:not(.js) .only-mac::before{content:"【Mac の場合】 "}
   <li>キーの作成・eBay とのつなぎ込みは、<b>合宿で一緒に</b>行います。</li>
   <li>届かないとき・困ったときは、合宿の LINE グループで椛島までお知らせください。</li>
  </ul>
+  <p><a href="../">← 総合ガイドへ戻る</a></p>
  <p class="note">Windows の実機では、この手順はまだ十分に確かめていません <span class="unk">（未確認）</span>。うまくいかないときは、止まって相談してください。</p>
  <p>お疲れさまでした。</p>
 </article>
