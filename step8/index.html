@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ステップ8 eBay のキーを取って、道具（MCP）を入れる</title>
+<script>document.documentElement.className+=" js";</script>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--text:#1d2330;--sub:#4a5568;--accent:#1a56c4;--accent-d:#123f93;--line:#d6dbe4;--warn-bg:#fff4e0;--warn-line:#c98512;--ok-bg:#e8f5ec;--ok-line:#2f8049;--ng:#fdecec;--ngl:#b83c3c;--key-bg:#e3ecff;--key-line:#8aa6e0;--key-text:#0f3485}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;font-size:18px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Sans","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif;font-size:1rem;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 40px}
+a{color:var(--accent);word-break:break-all}
+:focus-visible{outline:3px solid #f08c00;outline-offset:3px}
+h1{font-size:1.7rem;line-height:1.4;margin:0 0 12px}
+h2{font-size:1.45rem;line-height:1.4;margin:0 0 14px}
+.note{color:var(--sub);font-size:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px;margin:0 0 20px;box-shadow:0 2px 8px rgba(30,50,90,.06)}
+.sec{display:inline-block;font-size:.9rem;font-weight:700;color:var(--accent-d);background:var(--key-bg);border-radius:999px;padding:0 12px;margin:0 0 10px}
+.lbl{display:block;font-weight:700;font-size:.9rem;color:var(--sub);margin:16px 0 4px;letter-spacing:.05em}
+.card p{margin:6px 0}
+.card ul.l{margin:6px 0;padding-left:1.3em}
+.card ul.l li{margin:4px 0}
+.steps{list-style:none;padding:0;margin:6px 0}
+.steps li{margin:8px 0;padding-left:1.8em;text-indent:-1.8em}
+.steps li *{text-indent:0}
+.key{display:inline-block;background:var(--key-bg);color:var(--key-text);border:2px solid var(--key-line);border-radius:10px;padding:2px 14px;font-weight:700;margin:2px 4px 2px 0;box-shadow:0 2px 0 var(--key-line)}
+.after{background:var(--ok-bg);border:1px solid var(--ok-line);border-radius:12px;padding:8px 14px;margin:6px 0}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:12px;padding:8px 14px;margin:14px 0}
+.ng{background:var(--ng);border:1px solid var(--ngl);border-radius:12px;padding:8px 14px;margin:14px 0}
+.ng p,.warn p{margin:4px 0}
+.mac{background:#eef2fb;border-left:5px solid var(--accent);border-radius:8px;padding:6px 12px;margin:14px 0;font-size:1rem}
+.unk{background:#e8e8e8;padding:0 5px;border-radius:4px;font-size:.92em}
+details{border:1px solid var(--line);border-radius:12px;padding:6px 14px;margin:14px 0;background:#fafbfd;font-size:1rem}
+summary{cursor:pointer;font-weight:700;padding:6px 0;min-height:44px;display:flex;align-items:center}
+details p{margin:6px 0}
+.done{display:flex;align-items:center;gap:14px;margin:20px 0 4px;padding:14px 16px;border:3px solid var(--ok-line);border-radius:14px;background:var(--ok-bg);font-size:1.25rem;font-weight:700;cursor:pointer}
+.done input{width:34px;height:34px;flex:none;accent-color:var(--ok-line);cursor:pointer}
+.box{border:2px dashed var(--sub);border-radius:12px;padding:8px 14px;margin:12px 0;background:#fafafa;word-break:break-all}
+.ic{font-size:1.4rem;margin-right:8px}
+.toc{margin:10px 0}
+.toc-row{display:flex;align-items:center;gap:10px;min-height:60px;padding:10px 14px;margin:8px 0;border:2px solid var(--key-line);border-radius:14px;background:#fbfcfe;color:var(--text);text-decoration:none;font-weight:700;font-size:1.1rem;word-break:normal}
+.toc-row:hover{background:var(--key-bg)}
+.toc-row .tt{flex:1}
+.toc-row .st{flex:none;font-size:1rem;color:var(--accent-d)}
+@media (max-width:520px){.toc-row{flex-wrap:wrap;row-gap:2px}.toc-row .tt{flex:1 1 70%}.toc-row .st{flex:1 1 100%;padding-left:34px;font-size:.92rem}}
+.toc-row.done{background:var(--ok-bg);border-color:var(--ok-line)}
+.toc-row.done .st{color:#1f6a37}
+.tocbtn{display:none;font:inherit;font-weight:700;font-size:1rem;min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--accent);background:#fff;color:var(--accent-d);cursor:pointer}
+.js .tocbtn{display:inline-block}
+.tocbtn[hidden]{display:none!important}
+.hright{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.list5{list-style:none;padding:0;margin:10px 0}
+.list5 li{padding:8px 12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fbfcfe}
+.big{display:none;margin-top:14px;font-size:1.2rem;font-weight:700;background:var(--accent);color:#fff;border:0;border-radius:14px;padding:14px 32px;min-height:56px;cursor:pointer}
+.js .big{display:inline-block}
+.big:hover{background:var(--accent-d)}
+#sum{list-style:none;padding:0;margin:10px 0}
+#sum li{padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0;background:#fbfcfe;display:flex;gap:10px;align-items:flex-start;font-size:1rem;line-height:1.5}
+#sum li.y{background:var(--ok-bg);border-color:var(--ok-line)}
+#sum .m{flex:none;font-weight:700;width:1.6em}
+#sum a{word-break:normal}
+.head{display:none}
+/* JS on: one card at a time */
+.js .head{display:block;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;margin-bottom:10px}
+.js .hrow{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}
+.js #prog{font-size:1.1rem}
+.backlink{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 4px;font-size:.9rem;font-weight:700;line-height:1.2;color:var(--accent-d);text-decoration:underline;white-space:nowrap}
+.js #secname{font-size:1rem;color:var(--accent-d);text-align:right}
+.js .bar{height:8px;background:#d9e1f0;border-radius:99px;margin-top:6px;overflow:hidden}
+.js .bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .25s}
+.js .card{display:none}
+.js .card.on{display:block;animation:in .25s ease-out}
+.js .wrap{padding-bottom:120px}
+@keyframes in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.js .card.back.on{animation-name:inb}
+@keyframes inb{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+nav.nav{display:none}
+.js nav.nav{display:flex;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(243,246,251,.96);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));max-width:none;justify-content:center}
+.nav button{font:inherit;font-weight:700;font-size:1.2rem;min-height:58px;border-radius:14px;border:2px solid var(--accent);cursor:pointer}
+.nav .prev{flex:1;max-width:240px;background:#fff;color:var(--accent-d)}
+.nav .next{flex:2;max-width:380px;background:var(--accent);color:#fff}
+.nav button:disabled{opacity:.45;cursor:not-allowed}
+.reset{background:none;border:0;color:var(--sub);text-decoration:underline;font:inherit;font-size:.9rem;cursor:pointer;padding:8px 0;display:none}
+.js .reset{display:inline}
+@media (prefers-reduced-motion:reduce){.js .card.on,.js .card.back.on{animation:none}.js .bar i{transition:none}}
+.os-mac .only-win,.os-win .only-mac,.os-none .only-mac{display:none}
+.macnote{display:none}
+.os-none .macnote{display:block}
+html:not(.js) .only-win::before,html:not(.js) .only-mac::before{font-weight:700;color:var(--accent-d)}
+html:not(.js) .only-win::before{content:"【Windows の場合】 "}
+html:not(.js) .only-mac::before{content:"【Mac の場合】 "}
+.oschoose{margin:12px 0 16px;padding:14px 16px;border:2px solid var(--key-line);border-radius:14px;background:#f7faff}
+.oschoose p{margin:6px 0}
+.osbtns{display:none;gap:12px;flex-wrap:wrap;margin:10px 0}
+.js .osbtns{display:flex}
+.osbtns[hidden],.osnow[hidden]{display:none!important}
+.osbtn{flex:1 1 220px;font:inherit;font-weight:700;font-size:1.2rem;min-height:64px;padding:10px 16px;border-radius:14px;border:2px solid var(--accent);background:#fff;color:var(--accent-d);cursor:pointer}
+.osbtn:hover{background:var(--key-bg)}
+.osswitch{font:inherit;font-weight:700;font-size:1rem;min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--accent);background:#fff;color:var(--accent-d);cursor:pointer;margin-left:6px}
+.copy-pre{background:#f1f4f9;border:2px dashed var(--sub);border-radius:12px;padding:12px 14px;margin:6px 0;white-space:pre-wrap;word-break:break-all;font-family:inherit;font-size:1rem;line-height:1.7;user-select:all}
+.copy-btn{display:none;font:inherit;font-weight:700;font-size:1.1rem;min-height:52px;padding:0 20px;border-radius:12px;border:2px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;margin:6px 0}
+.js .copy-btn{display:inline-block}
+.copy-btn:hover{background:var(--accent-d)}
+.nojsnote{display:block}
+.js .nojsnote{display:none}
+
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}
+.top .tl{flex:1;min-width:0}
+.top h1,.top h2{margin-bottom:10px}
+.mas{flex:none;display:flex;align-items:flex-end}
+.mas img{display:block;height:96px;width:auto;max-width:90px;object-fit:contain}
+.mas.lg img{height:130px;max-width:110px}
+.mas img.pop{animation:pop .6s ease-out}
+@keyframes pop{0%{transform:scale(.6)}55%{transform:scale(1.18)}100%{transform:scale(1)}}
+.bubble{position:relative;display:inline-block;background:#fff8e1;border:2px solid #e0b84a;border-radius:14px;padding:4px 12px;font-size:1rem;line-height:1.5;margin:2px 14px 6px 0;color:var(--text)}
+.bubble::after{content:"";position:absolute;right:-10px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:10px solid #e0b84a;border-right:0}
+@media (min-width:600px){.mas img{height:130px;max-width:120px}.mas.lg img{height:170px;max-width:150px}}
+@media (prefers-reduced-motion:reduce){.mas img.pop{animation:none}}
+@media print{
+ body{background:#fff;font-size:12pt}
+ .head,nav.nav,.reset,.big,.osbtns,.osswitch,.macnote{display:none!important}
+ .os-mac .only-win,.os-win .only-mac,.os-none .only-mac{display:revert!important}
+ .only-win::before,.only-mac::before{font-weight:700}
+ .only-win::before{content:"【Windows の場合】 "}
+ .only-mac::before{content:"【Mac の場合】 "}
+ .js .card{display:block!important;animation:none}
+ .mas img.pop{animation:none}
+ .card{break-inside:avoid;box-shadow:none;margin:0 0 10pt;padding:12pt}
+ .js .wrap{padding-bottom:0}
+ a{color:#000}
+ details{display:block}
+ .done input{width:20px;height:20px}
+}
+.shot{margin:10px 0}.shot img{max-width:100%;height:auto;border-radius:10px;border:1px solid #ccd;display:block}.shot figcaption{font-size:.85rem;color:#555;margin-top:4px}@media print{.shot{break-inside:avoid}.shot img{max-width:80%}}
+.must{border:4px solid #e00000;background:#fff0f0;border-radius:14px;padding:12px 16px;margin:18px 0}
+.must .must-h{font-size:1.3rem;font-weight:800;color:#c00000;line-height:1.5;margin:0 0 6px}
+.must .must-ng{color:#c00000;font-weight:700}
+.must .shot img{border:2px solid #e00000}
+@media print{.must{break-inside:avoid;border-color:#000;background:#fff}.must .must-h,.must .must-ng{color:#000}}
+
+.first{margin:14px 0}
+.first .ribbon{display:inline-block;background:#c00000;color:#fff;font-weight:800;font-size:1.1rem;line-height:1.4;padding:4px 16px;border-radius:8px 8px 0 0;letter-spacing:.05em}
+.first .arrow{color:#c00000;font-size:1.8rem;line-height:1;margin:0 0 2px 22px;font-weight:800}
+.first .must{margin:0;border-width:5px;background:#ffe3e3;box-shadow:0 4px 14px rgba(192,0,0,.35)}
+.first .must .must-h{font-size:1.5rem}
+.hl{font-weight:800;background:linear-gradient(transparent 55%,#ffe066 55%)}
+.pbox{border-radius:12px;padding:8px 14px;margin:10px 0;background:#fff}
+.pbox .pl{display:block;font-weight:800;margin:0 0 2px}
+.pbox p{margin:4px 0}
+.pbox.pok{border:2px solid var(--ok-line);background:var(--ok-bg)}
+.pbox.pok .pl{color:#1f6a37}
+.pbox.png{border:3px solid var(--warn-line);background:var(--warn-bg)}
+.pbox.png .pl{color:#8a5a00}
+.mas .bubble{margin:0 0 12px;padding:3px 10px;font-size:.85rem;font-weight:700;min-width:150px;max-width:170px;text-align:center}
+.mas .bubble::after{right:auto;left:50%;top:auto;bottom:-10px;margin:0 0 0 -6px;border:6px solid transparent;border-top:10px solid #e0b84a;border-bottom:0;border-left-color:transparent}
+.mas{flex-direction:column;align-items:center}
+@media (max-width:520px){.first .ribbon{font-size:1rem}.first .must .must-h{font-size:1.3rem}
+.top{flex-direction:column}.top .mas,.top .mas.lg{align-self:flex-end;flex-direction:row;align-items:flex-end}
+.mas .bubble{min-width:140px;max-width:160px;font-size:.8rem;margin:0 14px 6px 0}
+.mas .bubble::after{right:-10px;left:auto;top:50%;bottom:auto;margin:-6px 0 0 0;border:6px solid transparent;border-left:10px solid #e0b84a;border-right:0}}
+.steps{counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:8px 10px 8px 2.8em;text-indent:0;border:1px solid var(--line);border-radius:10px;background:#fbfcfe;margin:8px 0}
+.steps li::before{content:counter(s);position:absolute;left:8px;top:8px;width:1.7em;height:1.7em;border-radius:50%;background:var(--accent);color:#fff;text-align:center;font-weight:800;line-height:1.7em;font-size:.95rem}
+.todo{margin:0 0 8px;color:var(--sub);font-size:.95rem;line-height:1.5}
+.todo b{color:var(--accent-d)}
+.card[data-sec^="前半"]{border-top:6px solid var(--accent)}
+.card[data-sec^="後半"]{border-top:6px solid var(--ok-line)}
+.tblwrap tbody tr:nth-child(even){background:#f1f5fb}
+.tblwrap tr.rw td{background:var(--warn-bg);font-weight:700}
+.tblwrap tr.rw td:first-child{border-left:5px solid var(--warn-line)}
+code{background:#eef1f6;border-radius:4px;padding:0 4px;font-size:.92em;word-break:break-all}
+.tblwrap{overflow-x:auto;margin:10px 0}
+.tblwrap table{border-collapse:collapse;width:100%;font-size:.95rem;line-height:1.5}
+.tblwrap th,.tblwrap td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.tblwrap th{background:var(--key-bg);color:var(--key-text);white-space:nowrap}
+.card ul.l ul.l{margin:4px 0}
+.card .copy-wrap{margin:4px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="head" role="group" aria-label="進み具合">
+ <div class="hrow"><span id="prog" aria-live="polite">1 / 1</span><span class="hright"><a class="backlink" href="../">← 総合ガイド</a><span id="secname"></span></span></div>
+ <div class="bar" aria-hidden="true"><i id="barfill"></i></div>
+</div>
+
+<main id="cards">
+
+
+<!-- 1 表紙 -->
+<article class="card" id="card-1" data-sec="はじめに" data-t="表紙">
+<a href="../" style="display:inline-block;font-size:.85rem;font-weight:400;line-height:1.4;margin:0 0 8px;color:var(--accent)">← 総合ガイドへ</a>
+ <div class="top">
+  <div class="tl">
+   <span class="sec">ステップ8</span>
+  <h1>eBay のキーを取って、道具（MCP）を入れる</h1>
+  </div>
+  <div class="mas lg"><span class="bubble">ここが、いちばん大事です！</span><img class="pop" src="img/sensei1.png" alt="" width="110" height="130"></div>
+ </div>
+ <div class="first">
+  <div class="ribbon">⚠ いちばん大事</div>
+  <div class="arrow" aria-hidden="true">▼</div>
+  <div class="must">
+   <p class="must-h">キーを作る所は、慎重に進めてください</p>
+   <p class="must-ng"><span class="hl">無理に進めなくて大丈夫です</span>。</p>
+   <div class="pbox pok">
+    <span class="pl">✅ ある程度分かる方</span>
+    <p>ある程度分かる方は、<b>そのまま進めて</b>ください。場所が分からないときは、画面の<span class="hl">スクショを AI に貼って</span>ください。どこを押すか、AI が教えてくれます（キーの値が出る画面は撮りません）。</p>
+   </div>
+   <div class="pbox png">
+    <span class="pl">✋ まったく分からない方</span>
+    <p>まったく分からない方は、<b>無理に進めないでください</b>。合宿の当日まで待つか、合宿の LINE グループで椛島に、<span class="hl">Zoom でのサポートを頼んで</span>ください。</p>
+   </div>
+  </div>
+ </div>
+ <p>キーを入れると、AI があなたの代わりに eBay の仕事をしてくれます。このステップでは、そのためのキーを取って、道具を入れます。<b>2つの部に分かれています。</b></p>
+ <ul class="list5">
+  <li><b>前半：eBay のキー（API キー）を取る</b>（2〜7枚目）<br>eBay と AI をつなぐ「キー」を作って、つながるかをテストします。</li>
+  <li><b>後半：eBay の道具（MCP）を5つ入れる</b>（8〜21枚目）<br>AI が eBay を読めるようにする道具を、あなたのパソコンに入れて、Claude に登録します。</li>
+ </ul>
+ <div class="must">
+  <p class="must-h">このステップのポイント</p>
+  <ol class="steps">
+   <li>キーは、eBay の仕事を AI に任せる「鍵」です。<b>Cert ID とトークンは、パスワードと同じくらい大事</b>です。</li>
+   <li><b>キーは、チャット・LINE・メールに貼らない、送らない。</b></li>
+   <li>後半の道具は、<b>キーがまだでも、登録まで進められます。</b></li>
+  </ol>
+ </div>
+ <p class="note">前半は、eBay 開発者プログラムの承認メールが届いてからです。届いていない方も、後半の「登録まで」は先に進められます。</p>
+ <div class="oschoose" id="oschoose">
+  <p><b>お使いのパソコンを選んでください。</b>選ぶと、そのパソコン用の案内だけが表示されます。</p>
+  <div class="osbtns" id="osbtns"><button type="button" class="osbtn" data-os="win">Windows の方はこちら</button><button type="button" class="osbtn" data-os="mac">Mac の方はこちら</button></div>
+  <p class="osnow" id="osnow" hidden>いまは <b id="osname"></b> の案内を表示しています。<button type="button" class="osswitch" id="osswitch"></button></p>
+  <p class="note nojsnote">この環境では切り替えができないため、Windows と Mac の両方の案内をそのまま並べています。</p>
+ </div>
+ <p><b>全部で <span class="total">21</span> 枚。1枚ずつ進めば大丈夫です。</b>進められる方は、どんどん進めてください。</p>
+ <p class="note">下の「はじめる」（または「次へ」）を押して進みます。分からない所があれば、合宿の LINE グループで椛島までお知らせください。合宿当日もサポートします。</p>
+ <button type="button" class="big" data-go="next">はじめる</button>
+</article>
+
+<!-- 2 前半のはじめに -->
+<article class="card" id="card-2" data-prog="前半 1/6" data-sec="前半：キーを取る" data-t="前半のはじめに" data-step>
+ <div class="top">
+  <div class="tl">
+   <span class="sec">前半：キーを取る</span>
+  <h2>前半は、キーを取ります</h2>
+  <p class="todo">このカードでやること：<b>読むだけ（済んでいることを確かめる）</b></p>
+  </div>
+  <div class="mas"><span class="bubble">まずは前半、キーづくり！</span><img class="pop" src="img/sensei1.png" alt="" width="90" height="96"></div>
+ </div>
+ <p>ここからが前半です。eBay と AI をつなぐための「キー」を作ります。</p>
+ <div class="must">
+  <p class="must-h">ここがポイント（前半）</p>
+  <p>キーは、eBay の仕事を AI に任せるための「鍵」です。<b>Cert ID と、あとで出てくるトークンは、<span class="hl">パスワードと同じくらい大事</span></b>です。</p>
+  <p class="must-ng">チャットに貼らない。LINE やメールで送らない。</p>
+  <p>迷ったら、そこで止めて、合宿の LINE グループで椛島までお知らせください。</p>
+  <p>分からなくなったら、無理に進めず、当日まで待つか、椛島に Zoom を頼んでください（1枚目）。</p>
+ </div>
+ <span class="lbl">済んでいること</span>
+ <ul class="l">
+  <li><a href="../step2/">ステップ2「土台の道具」</a>が終わっている</li>
+  <li><a href="../step3/">ステップ3（eBay 開発者プログラムの登録）</a>が終わっていて、承認メールが届いている</li>
+ </ul>
+ <span class="lbl">やること（大きな流れ）</span>
+ <ul class="l">
+  <li>キーを作る</li>
+  <li>eBay の決まりの手続き（データ削除通知の免除）をする</li>
+  <li>キーを、専用のファイルに貼る</li>
+  <li>RuName（許可のあとに戻る先の名前）を作って、ファイルに貼る</li>
+  <li>eBay にログインして、許可する</li>
+  <li>つながったか、テストする</li>
+ </ul>
+ <div class="warn"><p><b>前半に進める条件：</b>eBay からの<b><span class="hl">承認メールが届いていること</span></b>です。まだ届いていない方は、承認を待ってください。それまで、ステップ4〜7は、キーがなくても進められます。後半の「登録まで」も進められます。</p></div>
+ <p>所要時間は、まだ測れていないので書きません <span class="unk">（未確認）</span>。</p>
+ <p><b>迷ったら、そこで止めて</b>、合宿の LINE グループで椛島までお知らせください。合宿の当日もサポートします。</p>
+ <span class="lbl">できたら</span>
+ <div class="after">上が済んでいて、承認メールが届いている。</div>
+ <label class="done"><input type="checkbox" data-k="s8c2"> 済んでいる</label>
+</article>
+
+<!-- 3 前半の1文 -->
+<article class="card" id="card-3" data-prog="前半 2/6" data-sec="前半：キーを取る" data-t="AI に前半の1文を貼る" data-step>
+ <div class="top">
+  <div class="tl">
+   <span class="sec">前半：キーを取る</span>
+  <h2>AI に、次の1文を貼る（前半用）</h2>
+  <p class="todo">このカードでやること：<b>コピーして、AI に貼る</b></p>
+  </div>
+  <div class="mas"><span class="bubble">ここはコピーして貼るだけ！</span><img class="pop" src="img/sensei2.png" alt="" width="90" height="96"></div>
+ </div>
+ <span class="lbl">やること</span>
+ <ol class="steps">
+  <li>Claude アプリの左上の <span class="key">&lt;/&gt;</span>（Code）を押して、<b><span class="hl">新しい会話</span></b>を開きます。</li>
+  <li>入力欄の下の左端が<b><span class="hl">「このコンピューター」</span></b>になっていることを確かめます。違っていたら押して、「ローカル」の「このコンピューター」を選びます。</li>
+  <li>すぐ下の枠の文章を、<b><span class="hl">📋 コピー</span></b>のボタンでコピーして、入力欄に貼り付けて送ります。</li>
+ </ol>
+ <span class="lbl">貼る1文（コピーして使います）</span>
+ <div class="copy-wrap">
+  <pre class="copy-pre" id="copyText1">GitHub の非公開リポジトリ ebay-ai-camp/ai-camp-files を、ホームフォルダの直下に gh repo clone ebay-ai-camp/ai-camp-files で取ってきてください。すでに同じフォルダがあれば、その中で git pull をして最新にしてください。取ってこられないときは『招待の承認がまだか、GitHub のログインが切れているかもしれません』と私に伝えて止まってください。取ってきたら、その中の STEP08-1_eBayのキーを取る.md だけを読んで、書いてある通りに進めてください。</pre>
+  <button type="button" class="copy-btn" id="copyBtn1" data-target="copyText1" data-msg="copyMsg1">📋 コピー</button>
+ </div>
+ <p class="note" id="copyMsg1" aria-live="polite"></p>
+ <div class="warn"><p><b>途中で止まって、あとで戻るときも、同じ1文で大丈夫です。</b>AI が、キーのファイルがあるかを確かめて、続きから進めます。</p><p>パスワードや確認コードは、AI とのチャットに貼らないでください。</p></div>
+ <span class="lbl">できたら</span>
+ <div class="after">AI が手順書を読み、「パソコンは Windows ですか？ Mac ですか？」などと聞いてきた。</div>
+ <label class="done"><input type="checkbox" data-k="s8c3"> できた</label>
+</article>
+
+<!-- 4 役割分担（前半） -->
+<article class="card" id="card-4" data-prog="前半 3/6" data-sec="前半：キーを取る" data-t="あなたと AI の役割（前半）" data-step>
+ <div class="top">
+  <div class="tl">
+   <span class="sec">前半：キーを取る</span>
+  <h2>あなたがやること・AI がやること（前半）</h2>
+  <p class="todo">このカードでやること：<b>読むだけ</b></p>
+  </div>
+  <div class="mas"><span class="bubble">画面は自分で操作します</span><img class="pop" src="img/sensei1.png" alt="" width="90" height="96"></div>
+ </div>
+ <span class="lbl">✅ あなたがやること</span>
+ <ul class="l">
+  <li>eBay 開発者サイトで、ボタンを押す（キーを作る、など）</li>
+  <li>データ削除通知の免除の「理由」を、<b>ご自分の状況に合うものを自分で選ぶ</b></li>
+  <li>メモ帳（Mac はテキストエディット）で、キーの値をファイルに貼る</li>
+  <li>eBay にログインして、許可（同意）する</li>
+  <li>許可のあとに出る「戻りのアドレス」をコピーして、AI に貼る</li>
+ </ul>
+ <span class="lbl">✅ AI がやること</span>
+ <ul class="l">
+  <li>手順を、1画面ずつ案内する</li>
+  <li>ファイルを作る</li>
+  <li>確認やテストのコマンドを実行する</li>
+ </ul>
+ <div class="pbox png">
+  <span class="pl">⛔ やらないこと</span>
+  <p><b><span class="hl">AI は、キーのファイルの中身を見ません。</span></b>見せる必要もありません。</p>
+  <p>eBay の画面は、あなたが自分で操作します。</p>
+ </div>
+ <div class="warn">
+  <p><b><span class="hl">場所が分からないときは、スクショを貼ってください。</span></b>画面の写真（スクリーンショット）を AI に貼ると、AI が「右上の○○というボタンです」と場所を教えてくれます。分かる方は、そのまま進めて大丈夫です。</p>
+  <p class="only-win">Windows：<b>Windows キー＋Shift＋S</b> を押し、範囲を選ぶとコピーされます。AI の入力欄で <b>Ctrl＋V</b> を押すと貼れます。</p>
+  <p class="only-mac">Mac：<b>command＋control＋shift＋4</b> を押し、範囲を選ぶとコピーされます。AI の入力欄で <b>command＋V</b> を押すと貼れます。</p>
+  <p class="note">パスワードや確認コードを入力している途中の画面は、撮らないでください。次の画面は、スクショを送らないでください（AI が手前で知らせます）。</p>
+  <ul class="l">
+   <li>キーの値（App ID・Dev ID・Cert ID）が出る画面</li>
+   <li>RuName の画面</li>
+   <li>User Tokens の画面</li>
+   <li>許可のあとに、トークンが写る画面</li>
+   <li>キーのファイル（ebay.env）を開いた、メモ帳（Mac はテキストエディット）</li>
+  </ul>
+ </div>
+</article>
+
+<!-- 5 守ること（前半） -->
+<article class="card" id="card-5" data-prog="前半 4/6" data-sec="前半：キーを取る" data-t="守ること（前半）">
+ <div class="top">
+  <div class="tl">
+   <span class="sec">前半：キーを取る</span>
+  <h2>守ること（前半）</h2>
+  <p class="todo">このカードでやること：<b>読むだけ（守ることを確かめる）</b></p>
+  </div>
+  <div class="mas"><span class="bubble">ここは絶対に守ってね！</span><img class="pop" src="img/sensei2.png" alt="" width="90" height="96"></div>
+ </div>
+ <div class="first">
+  <div class="ribbon">⚠ いちばん大事</div>
+  <div class="arrow" aria-hidden="true">▼</div>
+ <div class="must">
+  <p class="must-h">Cert ID とトークンは、パスワードと同じくらい大事です</p>
+  <p class="must-ng"><span class="hl">チャットに貼らない。キーのファイルを、LINE にも、メールにも送らない。</span></p>
+  <p><b>Cert ID と、あとで出てくるトークンは、AI とのチャットに貼らない。</b>ファイルにだけ貼ります。</p>
+  <p><b><span class="hl">「+ Request another keyset」と「Rotate (Reset) Cert ID」は、絶対に押さない。</span></b></p>
+  <p><b>キーのファイルを、人に送らない。</b>LINE にも、メールにも送りません。</p>
+  <p><b>次の画面は、スクショを送らない。</b>キーの値が出る画面、RuName の画面、User Tokens の画面、許可のあとにトークンが写る画面、キーのファイル（ebay.env）を開いたメモ帳（Mac はテキストエディット）。AI が手前で知らせます。</p>
+ </div>
+ </div>
+ <ul class="l">
+  <li>App ID と RuName は、チャットに出ても問題ありません。ただ、ファイルには入れます。</li>
+  <li>戻りのアドレスは、チャットに貼ってかまいません（1回しか使えず、約5分で切れるためです）。</li>
+  <li>データ削除通知の免除の理由は、<b>事実に合うものを、ご自分で選んでください。</b>事実と違う申告は、アカウントに影響する可能性があります。</li>
+  <li>許可のとき、ログインするのは<b>出品に使っている eBay アカウント</b>です。</li>
+ </ul>
+</article>
+
+<!-- 6 前半の流れ -->
+<article class="card" id="card-6" data-prog="前半 5/6" data-sec="前半：キーを取る" data-t="前半の流れ">
+ <div class="top">
+  <div class="tl">
+   <span class="sec">前半：キーを取る</span>
+  <h2>前半の流れ（AI が案内します）</h2>
+  <p class="todo">このカードでやること：<b>読むだけ（流れをつかむ）</b></p>
+  </div>
+  <div class="mas"><span class="bubble">全部で8つの手順です</span><img class="pop" src="img/sensei2.png" alt="" width="90" height="96"></div>
+ </div>
+ <ol class="steps">
+  <li><b>キーを作る</b>：eBay 開発者サイトで、<span class="hl">Production（本番）のほうだけ</span>「Create a keyset」を押します。Sandbox（テスト用）は使いません。出てきた3つの値は、まだどこにも書き写しません。</li>
+  <li><b>データ削除通知の免除</b>：「Not persisting eBay data」をオンにして「Confirm」を押し、<span class="hl">理由をご自分で選んで</span>「Submit」します。</li>
+  <li><b>ファイルを作って、キーを貼る</b>：AI がファイルを作り、メモ帳（Mac はテキストエディット）が開きます。App ID・Dev ID・Cert ID を、あなたが貼って保存します。</li>
+  <li><b>RuName を作って貼る</b>：eBay 開発者サイトで RuName を作り、ファイルに貼ります。</li>
+  <li><b>ファイルの確認</b>：AI が、値が入っているかを確認します（値は表示されません）。</li>
+  <li><b>許可</b>：AI が出すアドレスを、あなたがコピーして Chrome のアドレス欄に貼って開き、出品に使っている eBay アカウントでログインして、同意します。AI はブラウザを開きません。最後に出る「戻りのアドレス」をコピーして、<span class="hl">5分以内</span>に AI に貼ります。</li>
+  <li><b>許可を保存</b>：AI が、許可を保存します。</li>
+  <li><b>動作テスト</b>：AI がテストをして、あなたの eBay ユーザー名が出れば完了です。</li>
+ </ol>
+ <p class="note">各画面の細かい操作は、AI が1画面ずつ案内します。画面の表示が説明と違うときは、画面に出ている言葉をそのまま AI に伝えてください。</p>
+</article>
+
+<!-- 7 できたら（前半） -->
+<article class="card" id="card-7" data-prog="前半 6/6" data-sec="前半：キーを取る" data-t="できたら（前半）" data-step>
+ <div class="top">
+  <div class="tl">
+   <span class="sec">前半：キーを取る</span>
+  <h2>できたら（前半の終わり）</h2>
+  <p class="todo">このカードでやること：<b>キーのテストが通ったか確かめる</b></p>
+  </div>
+  <div class="mas"><span class="bubble">前半はここまで！おつかれ</span><img class="pop" src="img/sensei3.png" alt="" width="90" height="96"></div>
+ </div>
+ <p>最後のテストで、AI が「eBay ユーザー名 = ○○」と、<b><span class="hl">あなたの eBay の ID</span></b> を出したら、前半は完了です。</p>
+ <div class="warn"><p>出てきた名前が、ご自分の eBay の ID と違うときは、別のアカウントでログインしています。AI に伝えて、許可からやり直してください。</p></div>
+ <span class="lbl">できたら</span>
+ <div class="after">「eBay ユーザー名 = ○○」と、自分の eBay の ID が出た。</div>
+ <label class="done"><input type="checkbox" data-k="s8c7"> つながった</label>
+ <p class="note">次の8枚目から、後半（道具を入れる）です。</p>
+</article>
+
+<!-- 8 後半のはじめに -->
+<article class="card" id="card-8" data-prog="後半 1/11" data-sec="後半：道具を入れる" data-t="後半のはじめに">
+ <div class="top">
+  <div class="tl">
+   <span class="sec">後半：道具を入れる</span>
+  <h2>後半は、eBay の道具（MCP）を入れます</h2>
+  <p class="todo">このカードでやること：<b>読むだけ</b></p>
+  </div>
+  <div class="mas"><span class="bubble">ここから後半の道具です</span><img class="pop" src="img/sensei1.png" alt="" width="90" height="96"></div>
+ </div>
+ <p>ここからが後半です。AI が eBay の情報を読めるようにする「道具」を5つ、あなたのパソコンに入れて、Claude に登録します。使い方は、合宿当日に一緒に行います。</p>
+ <p>次の4枚で、キーを入れると何ができるようになるかを説明します。そのあと、入れる手順に進みます。</p>
+ <span class="lbl">後半でやること</span>
+ <ol class="steps">
+  <li>5つの道具に必要な部品を入れる</li>
+  <li>Claude に5つを登録する</li>
+  <li>Claude アプリを再起動する</li>
+  <li>（キーができてから）読むだけのテストをする</li>
+ </ol>
+ <div class="must">
+  <p class="must-h">ここがポイント（後半）</p>
+  <p class="must-ng"><span class="hl">キーがまだなくても、1〜3（登録まで）は進められます</span>。</p>
+  <p>前半が終わっている方も、まだの方も、同じように進めます。読むだけのテスト（4番）だけは、キーができてからです。</p>
+  <p>5つのうち、eBay を書き換えられる道具は2つです（14枚目）。</p>
+ </div>
+ <div class="pbox png"><span class="pl">⛔ やらないこと</span><p>eBay の内容を書き換える操作は、このステップではしません。</p></div>
+</article>
+
+<!-- 9 冒頭1 -->
+<article class="card" id="card-9" data-prog="後半 2/11" data-sec="後半：道具を入れる" data-t="キーを入れると、AI が eBay の仕事をしてくれます">
+ <div class="top">
+  <div class="tl">
+   <span class="sec">後半：道具を入れる</span>
+  <h2>キーを入れると、AI が eBay の仕事をしてくれます</h2>
+  <p class="todo">このカードでやること：<b>読むだけ</b></p>
+  </div>
+  <div class="mas"><span class="bubble">まずは読むだけでOK</span><img class="pop" src="img/sensei1.png" alt="" width="90" height="96"></div>
+ </div>
+ <p>eBay の API キーを入れると、AI が eBay の画面を開かずに、eBay 公式の入口（API）から仕事をしてくれます。できることは、大きく10の分野です。</p>
+ <div class="tblwrap"><table>
+  <thead><tr><th>分野</th><th>AI ができること</th></tr></thead>
+  <tbody>
+   <tr><td>出品</td><td>出品する、値段・数量・説明・Item Specifics を直す、出品を終える</td></tr>
+   <tr><td>カテゴリ</td><td>カテゴリの番号や、必要な項目を調べる</td></tr>
+   <tr><td>配送ポリシー</td><td>送料、送らない国、発送日数を変える</td></tr>
+   <tr><td>注文と発送</td><td>注文や未発送を確かめる、追跡番号を登録する</td></tr>
+   <tr><td>メッセージ</td><td>問い合わせを読む、返信する</td></tr>
+   <tr><td>評価</td><td>評価を読む、お礼を返す</td></tr>
+   <tr><td>販売促進</td><td>クーポン、広告、ウォッチしている人へのオファー</td></tr>
+   <tr><td>数字の確認</td><td>閲覧数・表示回数、セラー基準、売上・手数料</td></tr>
+   <tr><td>大量処理</td><td>数千件をまとめて直す</td></tr>
+   <tr><td>通知</td><td>「売れた」「問い合わせが来た」を知らせてもらう（受け取る仕組みが別に要ります）</td></tr>
+  </tbody>
+ </table></div>
+ <p>出品を変える操作（値段の変更や終了など）は、<span class="hl">AI が一覧を作り、あなたが承認してから</span>、少しずつ実行します。</p>
+</article>
+
+<!-- 10 冒頭2 -->
+<article class="card" id="card-10" data-prog="後半 3/11" data-sec="後半：道具を入れる" data-t="よく使う所は、すぐ使える道具にしてあります">
+ <div class="top">
+  <div class="tl">
+   <span class="sec">後半：道具を入れる</span>
+  <h2>よく使う所は、すぐ使える道具にしてあります</h2>
+  <p class="todo">このカードでやること：<b>読むだけ</b></p>
+  </div>
+  <div class="mas"><span class="bubble">入れる道具は5つです</span><img class="pop" src="img/sensei1.png" alt="" width="90" height="96"></div>
+ </div>
+ <p>10の分野のうち、よく使う所は、AI がすぐ使える道具（MCP）にしてあります。このステップで入れるのは、次の5つです。</p>
+ <div class="tblwrap"><table>
+  <thead><tr><th>道具</th><th>できること</th><th>eBay を書き換えるか</th></tr></thead>
+  <tbody>
+   <tr><td>出品（listings）</td><td>出品の一覧・詳細・検索、セラー基準、ストア情報</td><td>書き換えない（読むだけ）</td></tr>
+   <tr><td>注文（orders）</td><td>注文の一覧・詳細・未発送・発送情報</td><td>書き換えない（読むだけ）</td></tr>
+   <tr class="rw"><td>メッセージ（messages）</td><td>受信箱を読む、買い手に返信する</td><td>返信を送る（あなたの確認のあとだけ）</td></tr>
+   <tr><td>評価（feedback）</td><td>評価の一覧・集計</td><td>書き換えない（読むだけ）</td></tr>
+   <tr class="rw"><td>配送ポリシー（shipping-policy）</td><td>配送ポリシーを見る・直す、出品をまとめて終了する</td><td>書き換える（強力なので注意）</td></tr>
+  </tbody>
+ </table></div>
+ <p><b><span class="hl">MCP</span></b> とは、AI が外のサービスの道具を使うための「差し込み口」のことです。</p>
+</article>
+
+<!-- 11 冒頭3 -->
+<article class="card" id="card-11" data-prog="後半 4/11" data-sec="後半：道具を入れる" data-t="道具になっていないことも、AI に頼めばやってくれます">
+ <div class="top">
+  <div class="tl">
+   <span class="sec">後半：道具を入れる</span>
+  <h2>道具になっていないことも、AI に頼めばやってくれます</h2>
+  <p class="todo">このカードでやること：<b>読むだけ</b></p>
+  </div>
+  <div class="mas"><span class="bubble">頼み方の例を見よう</span><img class="pop" src="img/sensei1.png" alt="" width="90" height="96"></div>
+ </div>
+ <p>5つの道具にないことも、キーがあれば、AI がその場で eBay の API を使ってやってくれます。新しく道具を作る必要はありません。</p>
+ <span class="lbl">頼み方の例</span>
+ <ul class="l">
+  <li>「出品中の商品の、直近30日の閲覧数とウォッチ数を一覧にして」</li>
+  <li>「30日以上閲覧が0の出品を洗い出して、終了の候補を出して」</li>
+  <li>「この3件の値段を、それぞれ5%下げる案を作って」</li>
+ </ul>
+ <span class="lbl">気をつけること</span>
+ <ul class="l">
+  <li>出品を書き換える頼みごとは、AI が先に一覧を見せます。あなたが承認してから、少しずつ実行します。</li>
+  <li>API には、<b><span class="hl">1日に使える回数の上限</span></b>があります。たとえば、全部の出品を1件ずつ詳しく調べるような頼み方をすると、1日分を一気に使い切ってしまうことがあります。筆者も上限に当たり、eBay に申請して上限を上げてもらいました。</li>
+  <li>たくさん調べたいときは、先に AI に「何回くらい問い合わせることになるか」を聞いてから頼みます。</li>
+ </ul>
+</article>
+
+<!-- 12 冒頭4 -->
+<article class="card" id="card-12" data-prog="後半 5/11" data-sec="後半：道具を入れる" data-t="この指示は、スマホからも送れます">
+ <div class="top">
+  <div class="tl">
+   <span class="sec">後半：道具を入れる</span>
+  <h2>この指示は、スマホからも送れます</h2>
+  <p class="todo">このカードでやること：<b>読むだけ</b></p>
+  </div>
+  <div class="mas"><span class="bubble">スマホからも頼めます</span><img class="pop" src="img/sensei1.png" alt="" width="90" height="96"></div>
+ </div>
+ <p>ここまでのことは、パソコンの前にいなくても頼めます。家のパソコンで Claude を動かしておけば、外出先から<span class="hl">スマホの Claude アプリで指示を送れます</span>（リモートコントロール）。</p>
+ <span class="lbl">たとえば</span>
+ <ul class="l">
+  <li>「今日の注文と、未返信のメッセージを確認して」</li>
+  <li>「未返信のメッセージに、返信の案を作って」</li>
+  <li>「ウォッチしている人に、オファーを送る候補を出して」</li>
+ </ul>
+ <p>スマホの小さな画面で eBay を操作しなくても、AI と話すだけで仕事が進みます。設定のしかたは、番外編2の「外から家のパソコンを使う」にあります。</p>
+</article>
+
+<!-- 13 はじめる前に -->
+<article class="card" id="card-13" data-prog="後半 6/11" data-sec="後半：道具を入れる" data-t="はじめる前に（後半）" data-step>
+ <div class="top">
+  <div class="tl">
+   <span class="sec">後半：道具を入れる</span>
+  <h2>はじめる前に</h2>
+  <p class="todo">このカードでやること：<b>済んでいることを確かめる</b></p>
+  </div>
+  <div class="mas"><span class="bubble">キーがなくても大丈夫</span><img class="pop" src="img/sensei1.png" alt="" width="90" height="96"></div>
+ </div>
+ <p><b><span class="hl">キーがまだなくても、登録までは進められます。</span></b></p>
+ <span class="lbl">済んでいること</span>
+ <ul class="l">
+  <li><a href="../step2/">ステップ2「土台の道具」</a>が終わっている（Node.js が入っている）</li>
+  <li><a href="../step3/#card-4">ステップ3の「GitHub の招待を承認する」</a>が終わっている（これが無いと、1文でファイルを取ってこられません）</li>
+ </ul>
+ <p>eBay からの承認メールは、まだ届いていなくても、登録までは進められます。読むだけのテスト（18枚目）には、前半で作るキーが必要です。</p>
+ <span class="lbl">キー（eBay の API キー）について</span>
+ <p>キーは、<b>このステップの前半（2〜7枚目）で作ります</b>。</p>
+ <ul class="l">
+  <li><b>前半でキーを作った方：</b>そのまま進めます。AI が、キーが使えるかを確かめて、登録と再起動のあと、読むだけのテスト（18枚目）まで進みます。</li>
+  <li><b>キーがまだの方：</b>次の3つは進められます。
+   <ul class="l">
+    <li>部品を入れる</li>
+    <li>Claude に登録する</li>
+    <li>アプリを再起動する</li>
+   </ul>
+   <span class="hl">読むだけのテストだけは、キーができてからです</span>。道具は、起動するときにキーを読みます。そのため、キーを置いたあとに、もう一度アプリの再起動が要ります。キーができたら、18枚目のテストをします。</li>
+ </ul>
+ <span class="lbl">できたら</span>
+ <div class="after">ステップ2と、GitHub の招待の承認が済んでいる。</div>
+ <label class="done"><input type="checkbox" data-k="s8c13"> 招待の承認が済んでいる</label>
+</article>
+
+<!-- 14 守ること（後半） -->
+<article class="card" id="card-14" data-prog="後半 7/11" data-sec="後半：道具を入れる" data-t="守ること（後半）" data-step>
+ <div class="top">
+  <div class="tl">
+   <span class="sec">後半：道具を入れる</span>
+  <h2>守ること（後半）</h2>
+  <p class="todo">このカードでやること：<b>読むだけ（守ることを確かめる）</b></p>
+  </div>
+  <div class="mas"><span class="bubble">書き換えは2つだけ！</span><img class="pop" src="img/sensei2.png" alt="" width="90" height="96"></div>
+ </div>
+ <div class="first">
+  <div class="ribbon">⚠ いちばん大事</div>
+  <div class="arrow" aria-hidden="true">▼</div>
+ <div class="must">
+  <p class="must-h">5つのうち、eBay を書き換えられるのは2つです</p>
+  <p class="must-ng">メッセージの返信と、配送ポリシーの出品の終了・ポリシーの削除は、<span class="hl">取り消せません。</span></p>
+  <p>読むだけの道具は3つです（出品・注文・評価）。eBay の内容は変わりません。書き換えができる道具は2つです。</p>
+ </div>
+ </div>
+ <div class="tblwrap"><table>
+  <thead><tr><th>道具</th><th>書き換えられること</th><th>取り消し</th></tr></thead>
+  <tbody>
+   <tr class="rw"><td>メッセージ（messages）</td><td>買い手への返信を送る</td><td>送ったものは取り消せません</td></tr>
+   <tr class="rw"><td>配送ポリシー（shipping-policy）</td><td>ポリシーの削除・編集、出品の一括終了 など</td><td>出品の終了とポリシーの削除は取り消せません</td></tr>
+  </tbody>
+ </table></div>
+ <span class="lbl">AI は、書き換えの前に、必ずこの順で進めます</span>
+ <ol class="steps">
+  <li>あなたがはっきり頼んだ作業だけを行う。</li>
+  <li>まず予行演習（実際には変えない確認）をして、何件・どれが・どう変わるかを見せる。返信は、送る前に文面だけを見せる。</li>
+  <li>あなたが<span class="hl">「実行してよい」と言ってから、実行する</span>。承認は1回の作業ごとです。前の承認は使い回しません。</li>
+  <li>取り消せない操作では、「元に戻せません」と言ってから確認する。</li>
+  <li>失敗しても、自動でやり直さない（二重に実行されるのを防ぐため）。</li>
+ </ol>
+ <div class="pbox pok"><span class="pl">✅ あなたが気をつけること</span>
+ <ul class="l">
+  <li>予行演習の結果を読んでから、「実行してよい」と言ってください。</li>
+  <li><span class="hl">分からないまま「実行してよい」と言わないでください</span>。</li>
+  <li>このステップのテストでは、書き換える道具は使いません。</li>
+ </ul></div>
+ <div class="pbox png">
+  <span class="pl">⛔ やらないこと</span>
+  <p>eBay の画面は、AI に自動で操作させません。eBay は、公式の API だけを使います。</p>
+  <p>キー（認証ファイル）の中身は、AI は開きません。チャットにも貼らないでください。</p>
+ </div>
+ <label class="done"><input type="checkbox" data-k="s8c14"> 読んだ</label>
+</article>
+
+<!-- 15 後半の1文 -->
+<article class="card" id="card-15" data-prog="後半 8/11" data-sec="後半：道具を入れる" data-t="AI に後半の1文を貼る" data-step>
+ <div class="top">
+  <div class="tl">
+   <span class="sec">後半：道具を入れる</span>
+  <h2>AI に、次の1文を貼る（後半用）</h2>
+  <p class="todo">このカードでやること：<b>コピーして、AI に貼る</b></p>
+  </div>
+  <div class="mas"><span class="bubble">ここもコピーして貼るだけ</span><img class="pop" src="img/sensei2.png" alt="" width="90" height="96"></div>
+ </div>
+ <span class="lbl">やること</span>
+ <ol class="steps">
+  <li>Claude アプリの左上の <span class="key">&lt;/&gt;</span>（Code）を押して、<b><span class="hl">新しい会話</span></b>を開きます。</li>
+  <li>入力欄の下の左端が<b>「このコンピューター」</b>になっていることを確かめます。違っていたら押して、「ローカル」の「このコンピューター」を選びます。</li>
+  <li>すぐ下の枠の文章を、<b><span class="hl">📋 コピー</span></b>のボタンでコピーして、入力欄に貼り付けて送ります。</li>
+ </ol>
+ <span class="lbl">貼る1文（コピーして使います）</span>
+ <div class="copy-wrap">
+  <pre class="copy-pre" id="copyText2">GitHub の非公開リポジトリ ebay-ai-camp/ai-camp-files を、ホームフォルダの直下に gh repo clone ebay-ai-camp/ai-camp-files で取ってきてください。すでに同じフォルダがあれば、その中で git pull をして最新にしてください。取ってこられないときは『招待の承認がまだか、GitHub のログインが切れているかもしれません』と私に伝えて止まってください。取ってきたら、その中の STEP08-2_自作MCP.md だけを読んで、書いてある通りに進めてください。</pre>
+  <button type="button" class="copy-btn" id="copyBtn2" data-target="copyText2" data-msg="copyMsg2">📋 コピー</button>
+ </div>
+ <p class="note">ホームフォルダ＝Windows では C:\Users\（あなたの名前）、Mac では「ユーザー名」のフォルダのことです。git pull＝最新の内容を取ってくる操作です。</p>
+ <p class="note" id="copyMsg2" aria-live="polite"></p>
+ <div class="warn"><p>「gh」は、GitHub を使うための道具です（ステップ1で、AI がログインを済ませています）。</p></div>
+ <div class="warn"><p><b>キーがあってもなくても、同じ1文です。</b>AI が、キーのファイルがあるかを確かめて（中身は開きません）、進め方を変えます。</p><p><b><span class="hl">キーができたあとに、同じ1文をもう一度貼ります。</span></b>AI は、登録が済んでいるかを確かめて、キーの確認と読むだけのテストだけを行います（18枚目）。</p></div>
+ <span class="lbl">できたら</span>
+ <div class="after">AI が手順書を読み、パソコンの種類などを1つずつ聞いてきた。</div>
+ <label class="done"><input type="checkbox" data-k="s8c15"> できた</label>
+</article>
+
+<!-- 16 AI がやること（後半） -->
+<article class="card" id="card-16" data-prog="後半 9/11" data-sec="後半：道具を入れる" data-t="AI がやること（後半）" data-step>
+ <div class="top">
+  <div class="tl">
+   <span class="sec">後半：道具を入れる</span>
+  <h2>流れ：AI がやること（後半）</h2>
+  <p class="todo">このカードでやること：<b>読むだけ（AI の質問には答えます）</b></p>
+  </div>
+  <div class="mas"><span class="bubble">AI が案内します</span><img class="pop" src="img/sensei1.png" alt="" width="90" height="96"></div>
+ </div>
+ <p>AI は、<b><span class="hl">1回に1つずつ</span></b>頼んできます。あなたが答えるのを待ってから、次へ進みます。ファイルを作る・部品を入れる・登録するときは、その前に何をするかを見せて、あなたの了解を取ります。</p>
+ <span class="lbl">1. 確認する（読むだけ）</span>
+ <p>Node.js が動くか、道具の入っているフォルダ（mcp）の場所、お使いのパソコン（Windows か Mac か）を確かめます。あわせて、キーのファイルがあるかを、名前と大きさだけで確かめます（中身は開きません）。キーがまだ使える状態でないときは、そう伝えて、先へ進みます。</p>
+ <span class="lbl">2. 部品を入れる（npm install）</span>
+ <p>6つのフォルダで、順番に部品をダウンロードします（インターネットが要ります。数分）。フォルダの中に「node_modules」という部品置き場ができます。eBay には何も書きません。失敗したら、AI は自動でやり直さず、止まって説明します。</p>
+ <span class="lbl">3. Claude に登録する</span>
+ <p>5つの道具を、Claude が起動できるように登録します。登録のしかたは2通りあり、AI が確かめて、どちらにするかをあなたに見せます。</p>
+ <ul class="l">
+  <li>方法A：コマンドで登録する（<code>claude</code> コマンドが使えるとき）。あなたが開いた PowerShell（Mac はターミナル）に、AI が渡すコマンドを1本ずつ貼ります。</li>
+  <li>方法B：<code>.mcp.json</code> というファイルで登録する（使えないとき）。そのフォルダを開いたときだけ使えます。最初に使うときに、Claude が「使ってよいか」と聞くので、あなたが自分で承認します。</li>
+ </ul>
+ <p>すでに同じ名前の道具があれば、<span class="hl">AI は上書きせず、あなたに相談します</span>。キーなどの秘密の値は、登録の内容に入れません。</p>
+ <div class="after">このあとは、あなたの操作です（次の1枚）。</div>
+ <label class="done"><input type="checkbox" data-k="s8c16"> 読んだ</label>
+</article>
+
+<!-- 17 アプリを再起動する -->
+<article class="card" id="card-17" data-prog="後半 10/11" data-sec="後半：道具を入れる" data-t="アプリを再起動する" data-step>
+ <div class="top">
+  <div class="tl">
+   <span class="sec">後半：道具を入れる</span>
+  <h2>Claude アプリを、いったん完全に終了して、もう一度開く</h2>
+  <p class="todo">このカードでやること：<b>Claude アプリを再起動する</b></p>
+  </div>
+  <div class="mas"><span class="bubble">再起動を忘れずに！</span><img class="pop" src="img/sensei2.png" alt="" width="90" height="96"></div>
+ </div>
+ <span class="lbl">やること</span>
+ <ol class="steps">
+  <li><span class="hl">Claude アプリを終了します</span>。<span class="only-win">Windows は、タスクトレイ（画面右下）の Claude も終了します。</span><span class="only-mac">Mac は command + Q を押します。</span></li>
+  <li><span class="hl">もう一度アプリを開きます</span>。</li>
+  <li>Code タブで、いつものフォルダを開きます。</li>
+ </ol>
+ <span class="lbl">そのあと、AI がやること</span>
+ <p>5つの道具が見えているか、Code の会話で <span class="key">/mcp</span> を入力して確かめます。見え方は、実際の画面で確認します。✘（エラー）が付いていたら、AI が失敗の詳細を日本語で説明して、止まります。</p>
+ <div class="warn"><p><b>キーがまだない場合：</b>登録して再起動するところまでで、このステップは一度止めてかまいません。キーができたら、もう一度アプリを再起動してから、18枚目へ進みます。</p>
+ <p>キーがなくて、一覧に失敗の印が出ても、原因が「認証情報が足りません（Missing credentials）」だけなら、登録はそのままで大丈夫です。AI がそう伝えます。</p></div>
+ <span class="lbl">できたら</span>
+ <div class="after">5つの道具が、<span class="key">/mcp</span> の一覧に出ている。</div>
+ <label class="done"><input type="checkbox" data-k="s8c17"> できた</label>
+</article>
+
+<!-- 18 キーができたら：読むだけのテスト -->
+<article class="card" id="card-18" data-prog="後半 11/11" data-sec="後半：道具を入れる" data-t="キーができたら：読むだけのテスト" data-step>
+ <div class="top">
+  <div class="tl">
+   <span class="sec">後半：道具を入れる</span>
+  <h2>キーができたら、読み取りだけでテストします</h2>
+  <p class="todo">このカードでやること：<b>キーができたら、テストをする</b></p>
+  </div>
+  <div class="mas"><span class="bubble">読むだけのテスト！</span><img class="pop" src="img/sensei2.png" alt="" width="90" height="96"></div>
+ </div>
+ <p>前半（2〜7枚目）でキーができたら、次の順で進めます。</p>
+ <ol class="steps">
+  <li><span class="hl">もう一度、Claude アプリを再起動します</span>。道具は、起動するときにキーを読むためです。</li>
+  <li>新しい会話を開いて、<span class="hl">15枚目と同じ1文を、もう一度貼ります</span>（下のボタンでコピーできます）。AI は、登録が済んでいるかを確かめて、キーの確認と、読むだけのテストだけを行います。</li>
+  <li>AI が、まずストア情報（またはセラー基準）を1回だけ読んで、結果を日本語で見せます。</li>
+  <li>見せられたのが、あなたのアカウントの内容か、確かめてください。</li>
+  <li>続けて、あなたの了解を取って、未発送の注文を少しだけ読む（件数を少なく）テストをします。</li>
+ </ol>
+ <div class="copy-wrap">
+  <button type="button" class="copy-btn" id="copyBtn3" data-target="copyText2" data-msg="copyMsg3">📋 15枚目の1文をコピー</button>
+ </div>
+ <p class="note" id="copyMsg3" aria-live="polite"></p>
+ <div class="pbox png"><span class="pl">⛔ このテストでしないこと</span><p><b><span class="hl">このテストでは、書き換える道具は呼びません。</span></b>eBay には何も書き込みません。</p></div>
+ <p>つながったら、これからは「未発送の注文を教えて」のように話しかけるだけで、AI が読んで答えます。書き換えが要る作業は、予行演習を見せて、あなたが「実行してよい」と言ったときだけ行います。</p>
+ <span class="lbl">できたら</span>
+ <div class="after">自分のアカウントの内容が、AI の答えに出た。</div>
+ <label class="done"><input type="checkbox" data-k="s8c18"> できた</label>
+</article>
+
+<!-- 19 困ったとき -->
+<article class="card" id="card-19" data-sec="困ったとき" data-t="困ったとき">
+ <div class="top">
+  <div class="tl">
+   <span class="sec">困ったとき</span>
+  <h2>困ったとき</h2>
+  <p class="todo">このカードでやること：<b>読むだけ（困ったときに見る）</b></p>
+  </div>
+  <div class="mas"><span class="bubble">困ったら、まず確認</span><img class="pop" src="img/sensei2.png" alt="" width="90" height="96"></div>
+ </div>
+ <div class="warn"><p><b>AI が「取ってこられません」と言ったとき</b></p>
+ <p>GitHub の招待をまだ承認していないか、GitHub のログインが切れているのかもしれません。<a href="../step3/#card-4">ステップ3の「招待を承認する」</a>を済ませてから、同じ1文をもう一度貼ります。</p></div>
+ <div class="warn"><p><b>承認メールが見つからない・届かないとき</b>（前半）</p>
+ <p>承認が済んでいないまま、キーの作成には進めません。AI が止まります。承認メールが届いてから、同じ1文をもう一度貼ります。それまで、ステップ4〜7は、キーがなくても進められます。</p></div>
+ <div class="warn"><p><b>前半で、画面が説明と違うとき・迷ったとき</b></p>
+ <p>無理に進めず、そこで止まって、画面に出ている言葉をそのまま AI に伝えてください。<span class="hl">「+ Request another keyset」と「Rotate (Reset) Cert ID」は、押さないでください</span>。</p></div>
+ <div class="warn"><p><b><span class="key">/mcp</span> で ✘（つながらない）が出る</b></p>
+ <p>部品を入れていない、または登録したパスの間違いかもしれません。出た文面を、そのまま AI に伝えてください。AI が原因を調べます。直す前に、あなたの了解を取ります。</p></div>
+ <div class="warn"><p><b>「認証情報が足りません」（Missing credentials）と出る</b></p>
+ <p>キーのファイルが無いか、eBay の許可（リフレッシュトークン）がまだかもしれません。前半（2〜7枚目）に戻ります。</p></div>
+ <div class="warn"><p><b>401 や <code>invalid_grant</code> と出る</b></p>
+ <p>許可の期限切れか、取り消しかもしれません。前半の流れの6番（許可）から、やり直します。</p></div>
+ <div class="warn"><p><b>403 や「上限」と出る</b></p>
+ <p>キーセットが有効でないか、1日の呼び出し回数の上限かもしれません。時間をおきます。AI は自動で再試行しません。</p></div>
+ <div class="warn"><p><b>「<code>claude</code> が見つからない」と出る</b></p>
+ <p>方法B（<code>.mcp.json</code>）で登録します。AI が勝手にインストールすることはありません。</p></div>
+ <div class="warn"><p><b>方法Bで「承認待ち」（Pending approval）のままになる</b></p>
+ <p>あなたが、アプリの上で、このフォルダの道具を承認する必要があります。AI は承認の設定を変えません。承認したあと、アプリを再起動します。</p></div>
+ <div class="warn"><p><b>登録したのに見えない</b></p>
+ <p>アプリの再起動が足りないか、方法Bのとき別のフォルダで開いているかもしれません。登録したフォルダで開いて、もう一度再起動します。</p></div>
+ <div class="warn"><p><b>PowerShell で「スクリプトの実行が無効」と出る</b></p>
+ <p>Windows の安全設定です。AI は勝手に設定を変えません。止まって、あなたに相談します。</p></div>
+ <details><summary>そのほか</summary>
+  <p>道具の入っているフォルダ（mcp）を、移動したり消したりしないでください。登録した場所が無効になります。移動したときは、登録をやり直します。</p>
+  <p>記録の置き場（ebay-mcp-logs）は、消さないでください。消すと、返信の二重送信を防ぐ仕組みが効かなくなります。</p>
+  <p>キーや許可の値は、チャットにも LINE にも貼らないでください。</p>
+  <p>分からないときは、合宿の LINE グループで椛島まで。Zoom でのサポートも頼めます。</p>
+ </details>
+</article>
+
+<!-- 20 確認できていないこと -->
+<article class="card" id="card-20" data-sec="おわりに" data-t="確認できていないこと">
+ <div class="top">
+  <div class="tl">
+   <span class="sec">おわりに</span>
+  <h2>確認できていないこと</h2>
+  <p class="todo">このカードでやること：<b>読むだけ</b></p>
+  </div>
+  <div class="mas"><span class="bubble">読むだけのページです</span><img class="pop" src="img/sensei2.png" alt="" width="90" height="96"></div>
+ </div>
+ <ul class="l">
+  <li><b><span class="hl">前半・後半とも、Windows の実機では、まだ試していません。</span></b>前半は、Mac で手順書とスクリプトの構文などを確かめました。メモ帳の保存、<code>py</code> コマンドの動き、ブラウザが自動で開くか、などは、実機で初めて確かめることになります。後半は、Mac で、道具が起動して応答することだけ確かめました。</li>
+  <li>eBay への実際の呼び出し（読み取りも書き込みも）は、この配布用のコピーでは、試していません。</li>
+  <li>キーが無い状態で登録して再起動したとき、起動時にエラーにならないかは、確かめていません。コードを読んだ推測では、起動時にはエラーにならない見込みです。未実行です。エラーが出たら、そのまま AI に伝えてください。</li>
+  <li>Windows で、node の場所にスペースが入るとき（例：Program Files）に、登録がうまくいくか。パスをスラッシュで書く方式が動くか。</li>
+  <li>Claude アプリの Code タブの中で、<code>claude</code> コマンドが使えるか（公式の説明では保証されていません）。PowerShell で、標準入力を渡す登録が期待どおり動くか。</li>
+  <li>再起動したあと、<span class="key">/mcp</span> の画面にどう表示されるか。</li>
+  <li>PowerShell の実行ポリシー、<code>py</code> コマンド、OneDrive の中にフォルダがあるときの動き。</li>
+  <li>部品のバージョンは、将来、新しい版で変わる可能性があります。</li>
+  <li>公式の説明は 2026-11-27 時点のものです。画面やコマンドは変わることがあります。</li>
+  <li>サブアカウントの機能と、出品者IDの照合は、実アカウントでは試していません（通常は使いません）。</li>
+ </ul>
+ <p class="note">うまくいかないときは止まって、合宿の LINE グループか椛島までお知らせください。</p>
+</article>
+
+<!-- 21 次は -->
+<article class="card" id="card-21" data-sec="おわりに" data-t="次は">
+ <div class="top">
+  <div class="tl">
+   <span class="sec">おわりに</span>
+  <h2>次は</h2>
+  <p class="todo">このカードでやること：<b>読むだけ</b></p>
+  </div>
+  <div class="mas"><span class="bubble">おつかれさまでした！</span><img class="pop" src="img/sensei3.png" alt="" width="90" height="96"></div>
+ </div>
+ <div class="must">
+  <p class="must-h">ここで、このステップは終わりです</p>
+  <p>キーがまだの方は、eBay の承認メールが届いたら、前半（2〜7枚目）でキーを作ってから、アプリを再起動して、<span class="hl">18枚目のテストをします</span>。</p>
+ </div>
+ <ul class="l">
+  <li>外出先から指示を送りたいときは、番外編2「外から家のパソコンを使う」を開きます。総合ガイドから開いてください。</li>
+  <li>困ったときは、合宿の LINE グループで椛島までお知らせください。</li>
+ </ul>
+ <p><a href="../">← 総合ガイドへ戻る</a></p>
+ <p class="note">この資料は、Mac と Windows 11 の両方で使えるように作っています。ただ、作成者が Mac を使っているため、Windows での細かい確認がまだ進んでいない所もあります。お使いの環境によっては、違う画面が出ることもあります。そのときは、その都度、合宿の LINE グループか椛島までお知らせいただけると幸いです。このステップは、Windows での最初から最後までの確認がまだ終わっていません。うまくいかないときは止まって、合宿の LINE グループか椛島までお知らせください。</p>
+ <p>お疲れさまでした。</p>
+</article>
+
+</main>
+
+<p style="text-align:center"><button type="button" class="reset" id="reset">最初から</button></p>
+</div>
+
+<nav class="nav" aria-label="ページ送り">
+ <button type="button" class="prev" id="prev">戻る</button>
+ <button type="button" class="next" id="next">次へ</button>
+</nav>
+
+<script>
+(function(){
+ var de=document.documentElement;
+ if(de.className.indexOf('js')<0)de.className+=' js';
+ var cards=[].slice.call(document.querySelectorAll('.card'));
+ var N=cards.length,KEY='gasshuku-step8-v1',cur=0,st={};
+ var prog=document.getElementById('prog'),secn=document.getElementById('secname'),fill=document.getElementById('barfill');
+ var prev=document.getElementById('prev'),next=document.getElementById('next');
+ var boxes=[].slice.call(document.querySelectorAll('input[data-k]'));
+ [].forEach.call(document.querySelectorAll('.total'),function(e){e.textContent=N;});
+ function load(){
+  try{var s=JSON.parse(localStorage.getItem(KEY));if(s){cur=parseInt(s.i,10)||0;st=s.c||{};}}catch(e){}
+ }
+ function save(){
+  try{localStorage.setItem(KEY,JSON.stringify({i:cur,c:st}));}catch(e){}
+ }
+ function hashIndex(){
+  var m=/^#card-(\d+)$/.exec(location.hash);
+  if(m){var n=parseInt(m[1],10)-1;if(n>=0&&n<N)return n;}
+  return -1;
+ }
+ function show(i,dir,noFocus){
+  if(i<0)i=0;if(i>=N)i=N-1;
+  var back=(dir<0)||i<cur;
+  cards.forEach(function(c,k){
+   c.classList.remove('on','back');
+   if(k===i){c.classList.add('on');if(back)c.classList.add('back');}
+  });
+  cur=i;
+  prog.textContent=(i+1)+' / '+N;
+  secn.textContent=cards[i].getAttribute('data-prog')||cards[i].getAttribute('data-sec')||'';
+  fill.style.width=((i+1)/N*100)+'%';
+  prev.disabled=(i===0);
+  next.disabled=(i===N-1);
+  save();
+  if(!noFocus){
+   window.scrollTo(0,0);
+   var h=cards[i].querySelector('h1,h2');
+   if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}
+  }
+ }
+ function go(d){show(cur+d,d);}
+
+ var OSKEY='gasshuku-step8-os',os='';
+ try{var o=localStorage.getItem(OSKEY);if(o==='win'||o==='mac')os=o;}catch(e){}
+ var osbtns=document.getElementById('osbtns'),osnow=document.getElementById('osnow'),osname=document.getElementById('osname'),osswitch=document.getElementById('osswitch');
+ function setOS(v,persist){
+  os=v;
+  de.className=de.className.replace(/\bos-(win|mac|none)\b/g,'').replace(/\s+/g,' ').replace(/\s$/,'')+' os-'+(v||'none');
+  if(persist){try{localStorage.setItem(OSKEY,v);}catch(e){}}
+  osbtns.hidden=!!v;
+  osnow.hidden=!v;
+  if(v){osname.textContent=(v==='mac')?'Mac':'Windows';osswitch.textContent=(v==='mac')?'Windows に切り替える':'Mac に切り替える';osswitch.setAttribute('data-os',(v==='mac')?'win':'mac');}
+ }
+ [].forEach.call(document.querySelectorAll('.osbtn'),function(b){b.addEventListener('click',function(){setOS(b.getAttribute('data-os'),true);});});
+ osswitch.addEventListener('click',function(){setOS(osswitch.getAttribute('data-os'),true);});
+ setOS(os,false);
+ load();
+ boxes.forEach(function(b){
+  b.checked=!!st[b.getAttribute('data-k')];
+  b.addEventListener('change',function(){st[b.getAttribute('data-k')]=b.checked;save();});
+ });
+ prev.addEventListener('click',function(){go(-1);});
+ next.addEventListener('click',function(){go(1);});
+ [].forEach.call(document.querySelectorAll('[data-go="next"]'),function(b){b.addEventListener('click',function(){go(1);});});
+ document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  var t=e.target&&e.target.tagName;
+  if(t==='TEXTAREA'||t==='SELECT'||(e.target&&e.target.isContentEditable)||(t==='INPUT'&&e.target.type!=='checkbox'))return;
+  if(e.key==='ArrowRight'){go(1);}else if(e.key==='ArrowLeft'){go(-1);}
+ });
+ window.addEventListener('hashchange',function(){var n=hashIndex();if(n>=0&&n!==cur)show(n,n<cur?-1:1);});
+ document.getElementById('reset').addEventListener('click',function(){
+  if(!window.confirm('チェックを全部消して、最初からやり直します。よろしいですか？'))return;
+  st={};
+  boxes.forEach(function(b){b.checked=false;});
+  show(0,-1);
+ });
+ var opened=[];
+ window.addEventListener('beforeprint',function(){opened=[];[].forEach.call(document.querySelectorAll('details'),function(d){opened.push(d.open);d.open=true;});});
+ window.addEventListener('afterprint',function(){[].forEach.call(document.querySelectorAll('details'),function(d,k){d.open=!!opened[k];});});
+ [].forEach.call(document.querySelectorAll('.copy-btn'),function(cb){
+  var cm=document.getElementById(cb.getAttribute('data-msg')||'copyMsg');
+  var o=cb.textContent;
+  function cmsg(t){if(cm)cm.textContent=t;cb.textContent=t.indexOf('コピーしました')===0?'✅ コピーしました':o;setTimeout(function(){cb.textContent=o;},2500);}
+  cb.addEventListener('click',function(){
+   var el=document.getElementById(cb.getAttribute('data-target'));
+   var text=el?el.textContent:'';
+   function manual(){
+    try{var r=document.createRange();r.selectNodeContents(el);var sl=window.getSelection();sl.removeAllRanges();sl.addRange(r);
+     if(document.execCommand('copy')){cmsg('コピーしました。');return;}}catch(e){}
+    cmsg('自動でコピーできませんでした。枠の文章が選ばれているので、Ctrl+C（Mac は Command+C）でコピーしてください。');
+   }
+   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){cmsg('コピーしました。');},manual);}
+   else{manual();}
+  });
+ });
+ var hi=hashIndex();
+ show(hi>=0?hi:0,1,true);
+})();
+</script>
+</body>
+</html>
