@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>番外編2 パソコンを2台以上使う方へ</title>
+<script>document.documentElement.className+=" js";</script>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--text:#1d2330;--sub:#4a5568;--accent:#1a56c4;--accent-d:#123f93;--line:#d6dbe4;--warn-bg:#fff4e0;--warn-line:#c98512;--ok-bg:#e8f5ec;--ok-line:#2f8049;--ng:#fdecec;--ngl:#b83c3c;--key-bg:#e3ecff;--key-line:#8aa6e0;--key-text:#0f3485}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;font-size:18px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Sans","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif;font-size:1rem;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 40px}
+a{color:var(--accent);word-break:break-all}
+:focus-visible{outline:3px solid #f08c00;outline-offset:3px}
+h1{font-size:1.7rem;line-height:1.4;margin:0 0 12px}
+h2{font-size:1.45rem;line-height:1.4;margin:0 0 14px}
+.note{color:var(--sub);font-size:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px;margin:0 0 20px;box-shadow:0 2px 8px rgba(30,50,90,.06)}
+.sec{display:inline-block;font-size:.9rem;font-weight:700;color:var(--accent-d);background:var(--key-bg);border-radius:999px;padding:0 12px;margin:0 0 10px}
+.lbl{display:block;font-weight:700;font-size:.9rem;color:var(--sub);margin:16px 0 4px;letter-spacing:.05em}
+.card p{margin:6px 0}
+.card ul.l{margin:6px 0;padding-left:1.3em}
+.card ul.l li{margin:4px 0}
+.steps{list-style:none;padding:0;margin:6px 0}
+.steps li{margin:8px 0;padding-left:1.8em;text-indent:-1.8em}
+.steps li *{text-indent:0}
+.key{display:inline-block;background:var(--key-bg);color:var(--key-text);border:2px solid var(--key-line);border-radius:10px;padding:2px 14px;font-weight:700;margin:2px 4px 2px 0;box-shadow:0 2px 0 var(--key-line)}
+.after{background:var(--ok-bg);border:1px solid var(--ok-line);border-radius:12px;padding:8px 14px;margin:6px 0}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:12px;padding:8px 14px;margin:14px 0}
+.ng{background:var(--ng);border:1px solid var(--ngl);border-radius:12px;padding:8px 14px;margin:14px 0}
+.ng p,.warn p{margin:4px 0}
+.mac{background:#eef2fb;border-left:5px solid var(--accent);border-radius:8px;padding:6px 12px;margin:14px 0;font-size:1rem}
+.unk{background:#e8e8e8;padding:0 5px;border-radius:4px;font-size:.92em}
+details{border:1px solid var(--line);border-radius:12px;padding:6px 14px;margin:14px 0;background:#fafbfd;font-size:1rem}
+summary{cursor:pointer;font-weight:700;padding:6px 0;min-height:44px;display:flex;align-items:center}
+details p{margin:6px 0}
+.done{display:flex;align-items:center;gap:14px;margin:20px 0 4px;padding:14px 16px;border:3px solid var(--ok-line);border-radius:14px;background:var(--ok-bg);font-size:1.25rem;font-weight:700;cursor:pointer}
+.done input{width:34px;height:34px;flex:none;accent-color:var(--ok-line);cursor:pointer}
+.box{border:2px dashed var(--sub);border-radius:12px;padding:8px 14px;margin:12px 0;background:#fafafa;word-break:break-all}
+.ic{font-size:1.4rem;margin-right:8px}
+.toc{margin:10px 0}
+.toc-row{display:flex;align-items:center;gap:10px;min-height:60px;padding:10px 14px;margin:8px 0;border:2px solid var(--key-line);border-radius:14px;background:#fbfcfe;color:var(--text);text-decoration:none;font-weight:700;font-size:1.1rem;word-break:normal}
+.toc-row:hover{background:var(--key-bg)}
+.toc-row .tt{flex:1}
+.toc-row .st{flex:none;font-size:1rem;color:var(--accent-d)}
+@media (max-width:520px){.toc-row{flex-wrap:wrap;row-gap:2px}.toc-row .tt{flex:1 1 70%}.toc-row .st{flex:1 1 100%;padding-left:34px;font-size:.92rem}}
+.toc-row.done{background:var(--ok-bg);border-color:var(--ok-line)}
+.toc-row.done .st{color:#1f6a37}
+.tocbtn{display:none;font:inherit;font-weight:700;font-size:1rem;min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--accent);background:#fff;color:var(--accent-d);cursor:pointer}
+.js .tocbtn{display:inline-block}
+.tocbtn[hidden]{display:none!important}
+.hright{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.list5{list-style:none;padding:0;margin:10px 0}
+.list5 li{padding:8px 12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fbfcfe}
+.big{display:none;margin-top:14px;font-size:1.2rem;font-weight:700;background:var(--accent);color:#fff;border:0;border-radius:14px;padding:14px 32px;min-height:56px;cursor:pointer}
+.js .big{display:inline-block}
+.big:hover{background:var(--accent-d)}
+#sum{list-style:none;padding:0;margin:10px 0}
+#sum li{padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0;background:#fbfcfe;display:flex;gap:10px;align-items:flex-start;font-size:1rem;line-height:1.5}
+#sum li.y{background:var(--ok-bg);border-color:var(--ok-line)}
+#sum .m{flex:none;font-weight:700;width:1.6em}
+#sum a{word-break:normal}
+.head{display:none}
+/* JS on: one card at a time */
+.js .head{display:block;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;margin-bottom:10px}
+.js .hrow{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}
+.js #prog{font-size:1.1rem}
+.backlink{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 4px;font-size:.9rem;font-weight:700;line-height:1.2;color:var(--accent-d);text-decoration:underline;white-space:nowrap}
+.js #secname{font-size:1rem;color:var(--accent-d);text-align:right}
+.js .bar{height:8px;background:#d9e1f0;border-radius:99px;margin-top:6px;overflow:hidden}
+.js .bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .25s}
+.js .card{display:none}
+.js .card.on{display:block;animation:in .25s ease-out}
+.js .wrap{padding-bottom:120px}
+@keyframes in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.js .card.back.on{animation-name:inb}
+@keyframes inb{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+nav.nav{display:none}
+.js nav.nav{display:flex;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(243,246,251,.96);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));max-width:none;justify-content:center}
+.nav button{font:inherit;font-weight:700;font-size:1.2rem;min-height:58px;border-radius:14px;border:2px solid var(--accent);cursor:pointer}
+.nav .prev{flex:1;max-width:240px;background:#fff;color:var(--accent-d)}
+.nav .next{flex:2;max-width:380px;background:var(--accent);color:#fff}
+.nav button:disabled{opacity:.45;cursor:not-allowed}
+.reset{background:none;border:0;color:var(--sub);text-decoration:underline;font:inherit;font-size:.9rem;cursor:pointer;padding:8px 0;display:none}
+.js .reset{display:inline}
+@media (prefers-reduced-motion:reduce){.js .card.on,.js .card.back.on{animation:none}.js .bar i{transition:none}}
+.os-mac .only-win,.os-win .only-mac,.os-none .only-mac{display:none}
+.macnote{display:none}
+.os-none .macnote{display:block}
+html:not(.js) .only-win::before,html:not(.js) .only-mac::before{font-weight:700;color:var(--accent-d)}
+html:not(.js) .only-win::before{content:"【Windows の場合】 "}
+html:not(.js) .only-mac::before{content:"【Mac の場合】 "}
+.oschoose{margin:12px 0 16px;padding:14px 16px;border:2px solid var(--key-line);border-radius:14px;background:#f7faff}
+.oschoose p{margin:6px 0}
+.osbtns{display:none;gap:12px;flex-wrap:wrap;margin:10px 0}
+.js .osbtns{display:flex}
+.osbtns[hidden],.osnow[hidden]{display:none!important}
+.osbtn{flex:1 1 220px;font:inherit;font-weight:700;font-size:1.2rem;min-height:64px;padding:10px 16px;border-radius:14px;border:2px solid var(--accent);background:#fff;color:var(--accent-d);cursor:pointer}
+.osbtn:hover{background:var(--key-bg)}
+.osswitch{font:inherit;font-weight:700;font-size:1rem;min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--accent);background:#fff;color:var(--accent-d);cursor:pointer;margin-left:6px}
+.copy-pre{background:#f1f4f9;border:2px dashed var(--sub);border-radius:12px;padding:12px 14px;margin:6px 0;white-space:pre-wrap;word-break:break-all;font-family:inherit;font-size:1rem;line-height:1.7;user-select:all}
+.copy-btn{display:none;font:inherit;font-weight:700;font-size:1.1rem;min-height:52px;padding:0 20px;border-radius:12px;border:2px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;margin:6px 0}
+.js .copy-btn{display:inline-block}
+.copy-btn:hover{background:var(--accent-d)}
+.nojsnote{display:block}
+.js .nojsnote{display:none}
+
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}
+.top .tl{flex:1;min-width:0}
+.top h1,.top h2{margin-bottom:10px}
+.mas{flex:none;display:flex;align-items:flex-end}
+.mas img{display:block;height:96px;width:auto;max-width:90px;object-fit:contain}
+.mas.lg img{height:130px;max-width:110px}
+.mas img.pop{animation:pop .6s ease-out}
+@keyframes pop{0%{transform:scale(.6)}55%{transform:scale(1.18)}100%{transform:scale(1)}}
+.bubble{position:relative;display:inline-block;background:#fff8e1;border:2px solid #e0b84a;border-radius:14px;padding:4px 12px;font-size:1rem;line-height:1.5;margin:2px 14px 6px 0;color:var(--text)}
+.bubble::after{content:"";position:absolute;right:-10px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:10px solid #e0b84a;border-right:0}
+@media (min-width:600px){.mas img{height:130px;max-width:120px}.mas.lg img{height:170px;max-width:150px}}
+@media (prefers-reduced-motion:reduce){.mas img.pop{animation:none}}
+@media print{
+ body{background:#fff;font-size:12pt}
+ .head,nav.nav,.reset,.big,.osbtns,.osswitch,.macnote{display:none!important}
+ .os-mac .only-win,.os-win .only-mac,.os-none .only-mac{display:revert!important}
+ .only-win::before,.only-mac::before{font-weight:700}
+ .only-win::before{content:"【Windows の場合】 "}
+ .only-mac::before{content:"【Mac の場合】 "}
+ .js .card{display:block!important;animation:none}
+ .mas img.pop{animation:none}
+ .card{break-inside:avoid;box-shadow:none;margin:0 0 10pt;padding:12pt}
+ .js .wrap{padding-bottom:0}
+ a{color:#000}
+ details{display:block}
+ .done input{width:20px;height:20px}
+}
+.shot{margin:10px 0}.shot img{max-width:100%;height:auto;border-radius:10px;border:1px solid #ccd;display:block}.shot figcaption{font-size:.85rem;color:#555;margin-top:4px}@media print{.shot{break-inside:avoid}.shot img{max-width:80%}}
+.must{border:4px solid #e00000;background:#fff0f0;border-radius:14px;padding:12px 16px;margin:18px 0}
+.must .must-h{font-size:1.3rem;font-weight:800;color:#c00000;line-height:1.5;margin:0 0 6px}
+.must .must-ng{color:#c00000;font-weight:700}
+.must .shot img{border:2px solid #e00000}
+@media print{.must{break-inside:avoid;border-color:#000;background:#fff}.must .must-h,.must .must-ng{color:#000}}
+</style>
+<style>
+table.cmp{width:100%;border-collapse:collapse;margin:10px 0;font-size:1rem;line-height:1.6}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.cmp th{background:var(--key-bg);color:var(--key-text)}
+.case{border:2px solid var(--key-line);border-radius:14px;padding:6px 16px 10px;margin:14px 0;background:#f7faff}
+.case h3{font-size:1.2rem;margin:10px 0 4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="head" role="group" aria-label="進み具合">
+ <div class="hrow"><span id="prog" aria-live="polite">1 / 1</span><span class="hright"><a class="backlink" href="../">← 総合ガイド</a><span id="secname"></span></span></div>
+ <div class="bar" aria-hidden="true"><i id="barfill"></i></div>
+</div>
+
+<main id="cards">
+
+<article class="card" id="card-1" data-sec="はじめに" data-t="表紙">
+<a href="../" style="display:inline-block;font-size:.85rem;font-weight:400;line-height:1.4;margin:0 0 8px;color:var(--accent)">← 総合ガイドへ</a>
+ <div class="top">
+  <div class="tl">
+   <span class="sec">番外編2</span>
+   <h1>パソコンを2台以上使う方へ</h1>
+  </div>
+  <div class="mas lg"><img src="img/sensei1.png" alt="" width="110" height="130"></div>
+ </div>
+ <p>自宅にも別のパソコンがある方、パソコンが1台だけの方。どちらの方にも、<b>「どのパソコンに何を入れるか」</b>の考え方をお伝えします。</p>
+ <p>読むだけのページと、操作するページがあります。</p>
+ <p><b>全部で <span class="total">10</span> 枚。1枚ずつ進めば大丈夫です。</b></p>
+ <p class="note">下の「はじめる」（または「次へ」）を押して進みます。分からない所があれば、合宿の LINE グループで椛島までお知らせください。</p>
+ <button type="button" class="big" data-go="next">はじめる</button>
+</article>
+
+<article class="card" id="card-2" data-sec="考え方" data-t="まず「2つの役目」を知る">
+ <div class="top">
+  <div class="tl">
+   <span class="sec">考え方</span>
+   <h2>まず「2つの役目」を知る</h2>
+  </div>
+  <div class="mas"><img src="img/sensei1.png" alt="" width="90" height="96"></div>
+ </div>
+ <ul class="l">
+  <li><b>指示を出すパソコン</b>：ふだん自分が使い、AI に話しかけて作業を頼む方。家のパソコンでも、ノートパソコンでもかまいません。</li>
+  <li><b>動かし続けるパソコン</b>：自動出品などの作業を動かし続ける方。電源を入れたままにして、眠らせません。</li>
+ </ul>
+ <p>パソコンが1台なら、その1台が両方の役目をします。2台あれば、役目を分けられます。</p>
+ <span class="lbl">なぜ分けて考えるの？</span>
+ <p>自動の作業は、そのパソコンが起きている間だけ動きます。眠ったり電源が切れたりすると止まります。だから「動かし続けるパソコン」は、電源を入れたままにします。</p>
+ <p>このページでは、<b>先に設定したパソコン（合宿で使うパソコン）を『1台目』、あとから足すパソコンを『2台目』</b> と呼びます。</p>
+</article>
+
+<article class="card" id="card-3" data-sec="考え方" data-t="あなたはどちら">
+ <div class="top">
+  <div class="tl">
+   <span class="sec">考え方</span>
+   <h2>あなたはどちらですか？</h2>
+  </div>
+  <div class="mas"><img src="img/sensei1.png" alt="" width="90" height="96"></div>
+ </div>
+ <div class="case">
+  <h3>C：ノートパソコンが1台だけ</h3>
+  <p>そのノートパソコンが、両方の役目をします。自動の作業を動かしている間は、ふたを閉じず、電源につないだままにして、眠らせないでください。</p>
+ </div>
+ <div class="case">
+  <h3>A：合宿用のノートパソコン ＋ 自宅の別のパソコン</h3>
+  <p>合宿では、ノートパソコンで準備と練習をします。帰宅後に、自宅のパソコンにも同じものを入れます。</p>
+  <p>役目の分け方は、ふだんの使い方で決めます。</p>
+  <ul class="l">
+   <li>ふだん家で作業する → 自宅のパソコンが両方の役目</li>
+   <li>ふだんはノートパソコンで作業し、自宅のパソコンは動かすだけ → ノートパソコンが「指示を出す」、自宅のパソコンが「動かし続ける」</li>
+  </ul>
+  <p>外から指示を出す方法は、8枚目で説明します。</p>
+ </div>
+ <p class="note">どちらか迷うときは、合宿の LINE グループで椛島までお知らせください。</p>
+ <p class="note">合宿で使うパソコンから先に準備します。これは、すでにご案内したとおりです。</p>
+</article>
+
+<article class="card" id="card-4" data-sec="考え方" data-t="パソコンごとと共通">
+ <div class="top">
+  <div class="tl">
+   <span class="sec">考え方</span>
+   <h2>パソコンごとに入るもの・共通のもの</h2>
+  </div>
+  <div class="mas"><img src="img/sensei1.png" alt="" width="90" height="96"></div>
+ </div>
+ <table class="cmp">
+  <tr><th>パソコンごとに入れる</th><th>どのパソコンでも共通</th></tr>
+  <tr><td>AI の道具と設定<br>スキル<br>MCP（AI が外の道具とつながる仕組み）<br>ファイルから読み込む Chrome の拡張機能<br>大事な鍵のファイル（eBay の鍵など）<br>AI のルールのファイル（CLAUDE.md）</td>
+  <td>Google スプレッドシート<br>eBay<br>EAGLE の中身<br>GitHub<br>（同じアカウントなら、どのパソコンでも使えます）</td></tr>
+ </table>
+ <span class="lbl">作業の記録（開発ログ）は？</span>
+ <p>ステップ4の「非公開のバックアップ」で、パソコン同士で共有します。1台目から写すときは、保管庫ごと写せば、そのまま使えます。2台目でステップ4をやり直すとき（Mac と Windows のように種類が違うとき）は、AI の『1台目ですか？2台目ですか？』という質問に『2台目』と答えます。（送られるのは開発ログのノートだけです）</p>
+ <div class="warn"><p>「パソコンごとに入れる」の欄のものは、自動では引っ越しません。2台目にも入れます。入れ方は、次の3枚で説明します。</p></div>
+</article>
+
+<article class="card" id="card-5" data-sec="2台目の設定" data-t="2台目の設定：方法の使い分け">
+ <div class="top">
+  <div class="tl">
+   <span class="sec">2台目の設定</span>
+   <h2>2台目の設定：方法の使い分け</h2>
+  </div>
+  <div class="mas"><img src="img/sensei2.png" alt="" width="90" height="96"></div>
+ </div>
+ <p>2台目のパソコンを設定する方法は、1つではありません。状況によって使い分けます。</p>
+ <table class="cmp">
+  <tr><th>こんなとき</th><th>方法</th></tr>
+  <tr><td>最初のアプリ導入とログイン</td><td>2台目の前で操作する</td></tr>
+  <tr><td>スキルや設定ファイルを入れたい</td><td>SSH でつないで、1台目の AI に任せる</td></tr>
+  <tr><td>2台目の Claude Code に、1台目の Claude アプリから直接作業させたい</td><td>Claude アプリの SSH 接続の機能</td></tr>
+  <tr><td>ログインや許可など、画面を押す作業がある</td><td>画面共有や Chrome リモート デスクトップ。または2台目の前で操作する</td></tr>
+  <tr><td>外から AI に指示したい</td><td>リモートコントロール（8枚目）</td></tr>
+ </table>
+ <p>どれを使うか迷ったら、AI に状況を伝えて相談します。AI の案を聞いて、決めるのはあなたです。</p>
+ <label class="done"><input type="checkbox" data-k="mp9"> 読んだ</label>
+</article>
+
+<article class="card" id="card-6" data-sec="2台目の設定" data-t="2台目でやること（最初だけ）">
+ <div class="top">
+  <div class="tl">
+   <span class="sec">2台目の設定</span>
+   <h2>2台目でやること（最初だけ）</h2>
+  </div>
+  <div class="mas"><img src="img/sensei2.png" alt="" width="90" height="96"></div>
+ </div>
+ <p>2台目で、あなたが自分でやるのは次のことだけです。あとは、1台目の AI に任せられます（7枚目）。</p>
+ <ol style="margin:6px 0;padding-left:1.5em">
+  <li><b>SSH を受け付けるスイッチを入れる</b>
+   <ul class="l">
+    <li>Mac：システム設定 → 一般 → 共有 → 「リモートログイン」をオン</li>
+    <li>Windows：「オプション機能」から「OpenSSH サーバー」を追加し、起動を「自動」にする（管理者のアカウントが必要）</li>
+   </ul>
+  </li>
+  <li><b>画面でしかできない作業をする</b>
+   <ul class="l">
+    <li>Claude アプリ、Chrome、GitHub へのログイン</li>
+    <li>パスワードの入力や、許可のボタンを押すこと</li>
+   </ul>
+  </li>
+ </ol>
+ <p>家の中の同じネットワークなら、1のスイッチを入れるだけで、1台目からつながります。</p>
+ <p>外からつなぐ方法は、いくつかあります。ここでは Tailscale で説明します。2台とも Tailscale を入れて、同じアカウントでログインします。</p>
+ <label class="done"><input type="checkbox" data-k="mp10"> 読んだ</label>
+</article>
+
+<article class="card" id="card-7" data-sec="2台目の設定" data-t="1台目から2台目を設定する">
+ <div class="top">
+  <div class="tl">
+   <span class="sec">2台目の設定</span>
+   <h2>1台目から2台目を設定する</h2>
+  </div>
+  <div class="mas"><img src="img/sensei1.png" alt="" width="90" height="96"></div>
+ </div>
+ <p>2台目の SSH のスイッチが入ったら、あとは1台目の AI に任せます。各ステップをやり直さず、<b>1台目にあるものを、そのまま2台目へ写す</b>のがいちばん楽です。</p>
+ <table class="cmp">
+  <tr><th>2台の状態</th><th>方法</th></tr>
+  <tr><td>同じ種類（Mac と Mac など）で、ユーザー名も同じ</td><td>1台目にあるものを、そのまま写す</td></tr>
+  <tr><td>ユーザー名が違う</td><td>写したあと、AI にフォルダの場所を確かめさせ、違う所を直させる</td></tr>
+  <tr><td>Mac と Windows のように種類が違う</td><td>写さずに、各ステップの1文を2台目の AI にもう一度渡す</td></tr>
+ </table>
+ <span class="lbl">頼み方</span>
+ <p>1台目の Claude に、2台目の名前とユーザー名を伝えて、「SSH で2台目につないで、1台目のスキル・設定・フォルダを2台目に写して」と頼みます。</p>
+ <span class="lbl">鍵のファイル</span>
+ <p>鍵のファイルも、SSH で1台目から2台目へ送ってかまいません。中身は表示させません。LINE やメールでは送りません。</p>
+ <span class="lbl">2台目の画面が要るとき</span>
+ <p>ログインや許可のボタンなど、2台目の画面で操作が要る所は、AI が教えてくれます。そのときだけ2台目の前で操作します。</p>
+ <label class="done"><input type="checkbox" data-k="mp11"> 読んだ</label>
+</article>
+
+<article class="card" id="card-8" data-sec="外から" data-t="外から家のパソコンを使う">
+ <div class="top">
+  <div class="tl">
+   <span class="sec">外から</span>
+   <h2>外から家のパソコンを使う</h2>
+  </div>
+  <div class="mas"><img src="img/sensei2.png" alt="" width="90" height="96"></div>
+ </div>
+ <span class="lbl">外から AI に指示したいとき（自動出品、作業の続きなど）</span>
+ <p>→ Claude の「リモートコントロール」を使います。</p>
+ <ul class="l">
+  <li>家のパソコンで動いている Claude Code を、外からスマホの Claude アプリで操作できます。</li>
+  <li>始め方：家のパソコンの Claude アプリで、設定 → Code → 「Remote Control」の <b>「新しいセッションを Remote Control に接続」</b> をオンにします。オンにすると、会話を始めるだけで自動でつながります。スマホでは、Claude アプリの「Code」の一覧からその作業を選びます。<figure class="shot"><img src="img/remote_control_setting.webp" alt="Claude アプリの設定画面の Remote Control。「新しいセッションを Remote Control に接続」の切り替えがある" width="800" height="283" loading="lazy"><figcaption>設定 → Code → Remote Control の画面</figcaption></figure></li>
+  <li>使えるプラン：Pro、Max などの有料プラン。</li>
+  <li>条件：家のパソコンの電源を入れたままにし、Claude アプリを閉じないこと。スリープや回線切れから戻ると、自動でつながり直します。</li>
+ </ul>
+ <span class="lbl">パソコンを開けないときも、スマホで AI と話して片付けられます</span>
+ <p>スマホでパソコンの画面を見ると、小さすぎて操作しにくいことがあります。そんなときは画面を見ずに、AI に頼めば済む作業がたくさんあります。</p>
+ <ul class="l">
+  <li>今日のアカウントの状況（注文、未返信のメッセージ）を確認させる</li>
+  <li>未返信のメッセージに返信させる</li>
+  <li>価格交渉（買い手へのオファー）をさせる</li>
+ </ul>
+ <p class="note">※ eBay の API キー（ステップ3）とスキル（ステップ6）の準備が済んでいることが前提です。</p>
+ <span class="lbl">海外や外出先から eBay の画面を開きたいとき</span>
+ <p>→ Chrome リモート デスクトップで、家のパソコンのブラウザを操作します。</p>
+ <ul class="l">
+  <li>eBay は、公共 Wi-Fi や普段と違う場所からのログインを警戒し、アカウントを止めることがあります。家のパソコンのブラウザを使えば、家の回線から開くことになります。</li>
+  <li>外で手元のパソコンから直接開くときは、公共 Wi-Fi ではなく、スマホのテザリングを使います。</li>
+  <li>始め方：家のパソコンに Chrome リモート デスクトップを設定し、PIN（暗証番号）を決めます。外では、スマホのアプリかブラウザから PIN を入れてつなぎます。</li>
+  <li>条件：家のパソコンはスリープさせない。</li>
+ </ul>
+ <div class="must">
+  <p class="must-h">どちらも共通：家のパソコンはスリープさせない</p>
+  <p>スリープ中の家のパソコンには、外からつながらないことがあります。出かける前に、スリープしない設定にしておきます。</p>
+  <ul class="l">
+   <li>Windows：設定 → システム → 電源とバッテリー → 「画面、スリープ、休止状態のタイムアウト」で、スリープを「なし」にする</li>
+   <li>Mac：システム設定 → 「エネルギー」（ノートパソコンは「バッテリー」→「オプション」）で、自動でスリープしない設定にする</li>
+  </ul>
+ </div>
+ <label class="done"><input type="checkbox" data-k="mp7"> 読んだ</label>
+</article>
+
+<article class="card" id="card-9" data-sec="決まり" data-t="トラブルを防ぐ決まり">
+ <div class="top">
+  <div class="tl">
+   <span class="sec">決まり</span>
+   <h2>トラブルを防ぐ決まり</h2>
+  </div>
+  <div class="mas"><img src="img/sensei1.png" alt="" width="90" height="96"></div>
+ </div>
+ <div class="must">
+  <p class="must-h">2台で同時に自動の作業を動かすときは、仕事を分けてください</p>
+  <p>同じアカウントでも、<b>シートとカテゴリが別</b>なら、2台で同時に動かしてかまいません。</p>
+  <p>同じシートに2台の AI が同時に書き込むと、エラーで止まります。筆者も、カテゴリは別だったのに、うっかり同じシートを指定してしまい、2つの AI が両方ともエラーで止まったことがあります。同じアカウントで2台を動かすときは、<b>シートだけは必ず分けてください</b>。</p>
+  <p>同じ検索・同じカテゴリを2台で動かすと、<b>同じ商品が二重に出品されるおそれ</b>もあります。</p>
+ </div>
+ <span class="lbl">ほかの決まり</span>
+ <ul class="l">
+  <li>パソコンで作業を始める前に、最新の記録を取ってきます。</li>
+  <li>作業が終わったら、記録を送ります。</li>
+  <li>この2つは、ステップ4の決まりにそって、AI がやります。</li>
+  <li>鍵は、LINE・メール・チャットで送りません。</li>
+ </ul>
+ <label class="done"><input type="checkbox" data-k="mp6"> 読んだ</label>
+</article>
+
+<article class="card" id="card-10" data-sec="困ったとき" data-t="困ったとき">
+ <div class="top">
+  <div class="tl">
+   <span class="sec">困ったとき</span>
+   <h2>困ったとき</h2>
+  </div>
+  <div class="mas"><img src="img/sensei2.png" alt="" width="90" height="96"></div>
+ </div>
+ <div class="warn"><p><b>自分が C か A か、迷うとき</b></p><p>いまお使いのパソコンの台数と、普段どこで作業するかを、LINE グループで椛島までお知らせください。</p></div>
+ <div class="warn"><p><b>2台目の AI が途中で止まって、相談してきたとき</b></p><p>勝手に別の方法を試さず、止まって伝えるように指示されています。その内容を、LINE グループで椛島までお知らせください。パスワードや鍵は、貼らないでください。</p></div>
+ <div class="warn"><p><b>2台が同じシートに書き込んでしまったかもしれないとき</b></p>
+ <ol class="steps">
+  <li>2台とも、自動の作業を止めます。</li>
+  <li>両方の AI に「同じシートに2台で書き込んでしまった」と、状況を伝えます。</li>
+  <li>AI が、直し方の案を出します。案を聞いて、進めるかどうかは、あなたが決めます。</li>
+ </ol>
+ <p class="note">（例：筆者は、片方の作業を先に終わらせてから、もう片方を進めました。）</p>
+ <p>うまくいかないときは、LINE グループで椛島までお知らせください。</p></div>
+ <p>分からないときは、合宿の LINE グループで椛島まで。</p>
+ <div class="must">
+  <p class="must-h">これで番外編は終わりです。</p>
+  <p>総合ガイドに戻ってください。</p>
+ </div>
+ <p><a href="../">← 総合ガイドへ戻る</a></p>
+</article>
+
+</main>
+
+<p style="text-align:center"><button type="button" class="reset" id="reset">最初から</button></p>
+</div>
+
+<nav class="nav" aria-label="ページ送り">
+ <button type="button" class="prev" id="prev">戻る</button>
+ <button type="button" class="next" id="next">次へ</button>
+</nav>
+
+<script>
+(function(){
+ var de=document.documentElement;
+ if(de.className.indexOf('js')<0)de.className+=' js';
+ var cards=[].slice.call(document.querySelectorAll('.card'));
+ var N=cards.length,KEY='gasshuku-extra2-v1',cur=0,st={};
+ var prog=document.getElementById('prog'),secn=document.getElementById('secname'),fill=document.getElementById('barfill');
+ var prev=document.getElementById('prev'),next=document.getElementById('next');
+ var boxes=[].slice.call(document.querySelectorAll('input[data-k]'));
+ [].forEach.call(document.querySelectorAll('.total'),function(e){e.textContent=N;});
+ function load(){
+  try{var s=JSON.parse(localStorage.getItem(KEY));if(s){cur=parseInt(s.i,10)||0;st=s.c||{};}}catch(e){}
+ }
+ function save(){
+  try{localStorage.setItem(KEY,JSON.stringify({i:cur,c:st}));}catch(e){}
+ }
+ function hashIndex(){
+  var m=/^#card-(\d+)$/.exec(location.hash);
+  if(m){var n=parseInt(m[1],10)-1;if(n>=0&&n<N)return n;}
+  return -1;
+ }
+ function show(i,dir,noFocus){
+  if(i<0)i=0;if(i>=N)i=N-1;
+  var back=(dir<0)||i<cur;
+  cards.forEach(function(c,k){
+   c.classList.remove('on','back');
+   if(k===i){c.classList.add('on');if(back)c.classList.add('back');}
+  });
+  cur=i;
+  prog.textContent=(i+1)+' / '+N;
+  secn.textContent=cards[i].getAttribute('data-sec')||'';
+  fill.style.width=((i+1)/N*100)+'%';
+  prev.disabled=(i===0);
+  next.disabled=(i===N-1);
+  save();
+  if(!noFocus){
+   window.scrollTo(0,0);
+   var h=cards[i].querySelector('h1,h2');
+   if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}
+  }
+ }
+ function go(d){show(cur+d,d);}
+ load();
+ boxes.forEach(function(b){
+  b.checked=!!st[b.getAttribute('data-k')];
+  b.addEventListener('change',function(){st[b.getAttribute('data-k')]=b.checked;save();});
+ });
+ prev.addEventListener('click',function(){go(-1);});
+ next.addEventListener('click',function(){go(1);});
+ [].forEach.call(document.querySelectorAll('[data-go="next"]'),function(b){b.addEventListener('click',function(){go(1);});});
+ document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  var t=e.target&&e.target.tagName;
+  if(t==='TEXTAREA'||t==='SELECT'||(e.target&&e.target.isContentEditable)||(t==='INPUT'&&e.target.type!=='checkbox'))return;
+  if(e.key==='ArrowRight'){go(1);}else if(e.key==='ArrowLeft'){go(-1);}
+ });
+ window.addEventListener('hashchange',function(){var n=hashIndex();if(n>=0&&n!==cur)show(n,n<cur?-1:1);});
+ document.getElementById('reset').addEventListener('click',function(){
+  if(!window.confirm('チェックを全部消して、最初からやり直します。よろしいですか？'))return;
+  st={};
+  boxes.forEach(function(b){b.checked=false;});
+  show(0,-1);
+ });
+ var opened=[];
+ window.addEventListener('beforeprint',function(){opened=[];[].forEach.call(document.querySelectorAll('details'),function(d){opened.push(d.open);d.open=true;});});
+ window.addEventListener('afterprint',function(){[].forEach.call(document.querySelectorAll('details'),function(d,k){d.open=!!opened[k];});});
+ var hi=hashIndex();
+ show(hi>=0?hi:0,1,true);
+})();
+</script>
+</body>
+</html>
