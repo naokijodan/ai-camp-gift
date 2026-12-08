@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ステップ9 出品の数字の分析ツールを入れる</title>
+<script>document.documentElement.className+=" js";</script>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--text:#1d2330;--sub:#4a5568;--accent:#1a56c4;--accent-d:#123f93;--line:#d6dbe4;--warn-bg:#fff4e0;--warn-line:#c98512;--ok-bg:#e8f5ec;--ok-line:#2f8049;--ng:#fdecec;--ngl:#b83c3c;--key-bg:#e3ecff;--key-line:#8aa6e0;--key-text:#0f3485}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;font-size:18px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Sans","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif;font-size:1rem;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 40px}
+a{color:var(--accent);word-break:break-all}
+:focus-visible{outline:3px solid #f08c00;outline-offset:3px}
+h1{font-size:1.7rem;line-height:1.4;margin:0 0 12px}
+h2{font-size:1.45rem;line-height:1.4;margin:0 0 14px}
+.note{color:var(--sub);font-size:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px;margin:0 0 20px;box-shadow:0 2px 8px rgba(30,50,90,.06)}
+.sec{display:inline-block;font-size:.9rem;font-weight:700;color:var(--accent-d);background:var(--key-bg);border-radius:999px;padding:0 12px;margin:0 0 10px}
+.lbl{display:block;font-weight:700;font-size:.9rem;color:var(--sub);margin:16px 0 4px;letter-spacing:.05em}
+.card p{margin:6px 0}
+.card ul.l{margin:6px 0;padding-left:1.3em}
+.card ul.l li{margin:4px 0}
+.steps{list-style:none;padding:0;margin:6px 0}
+.steps li{margin:8px 0;padding-left:1.8em;text-indent:-1.8em}
+.steps li *{text-indent:0}
+.key{display:inline-block;background:var(--key-bg);color:var(--key-text);border:2px solid var(--key-line);border-radius:10px;padding:2px 14px;font-weight:700;margin:2px 4px 2px 0;box-shadow:0 2px 0 var(--key-line)}
+.after{background:var(--ok-bg);border:1px solid var(--ok-line);border-radius:12px;padding:8px 14px;margin:6px 0}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:12px;padding:8px 14px;margin:14px 0}
+.ng{background:var(--ng);border:1px solid var(--ngl);border-radius:12px;padding:8px 14px;margin:14px 0}
+.ng p,.warn p{margin:4px 0}
+.mac{background:#eef2fb;border-left:5px solid var(--accent);border-radius:8px;padding:6px 12px;margin:14px 0;font-size:1rem}
+.unk{background:#e8e8e8;padding:0 5px;border-radius:4px;font-size:.92em}
+details{border:1px solid var(--line);border-radius:12px;padding:6px 14px;margin:14px 0;background:#fafbfd;font-size:1rem}
+summary{cursor:pointer;font-weight:700;padding:6px 0;min-height:44px;display:flex;align-items:center}
+details p{margin:6px 0}
+.done{display:flex;align-items:center;gap:14px;margin:20px 0 4px;padding:14px 16px;border:3px solid var(--ok-line);border-radius:14px;background:var(--ok-bg);font-size:1.25rem;font-weight:700;cursor:pointer}
+.done input{width:34px;height:34px;flex:none;accent-color:var(--ok-line);cursor:pointer}
+.box{border:2px dashed var(--sub);border-radius:12px;padding:8px 14px;margin:12px 0;background:#fafafa;word-break:break-all}
+.ic{font-size:1.4rem;margin-right:8px}
+.toc{margin:10px 0}
+.toc-row{display:flex;align-items:center;gap:10px;min-height:60px;padding:10px 14px;margin:8px 0;border:2px solid var(--key-line);border-radius:14px;background:#fbfcfe;color:var(--text);text-decoration:none;font-weight:700;font-size:1.1rem;word-break:normal}
+.toc-row:hover{background:var(--key-bg)}
+.toc-row .tt{flex:1}
+.toc-row .st{flex:none;font-size:1rem;color:var(--accent-d)}
+@media (max-width:520px){.toc-row{flex-wrap:wrap;row-gap:2px}.toc-row .tt{flex:1 1 70%}.toc-row .st{flex:1 1 100%;padding-left:34px;font-size:.92rem}}
+.toc-row.done{background:var(--ok-bg);border-color:var(--ok-line)}
+.toc-row.done .st{color:#1f6a37}
+.tocbtn{display:none;font:inherit;font-weight:700;font-size:1rem;min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--accent);background:#fff;color:var(--accent-d);cursor:pointer}
+.js .tocbtn{display:inline-block}
+.tocbtn[hidden]{display:none!important}
+.hright{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.list5{list-style:none;padding:0;margin:10px 0}
+.list5 li{padding:8px 12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fbfcfe}
+.big{display:none;margin-top:14px;font-size:1.2rem;font-weight:700;background:var(--accent);color:#fff;border:0;border-radius:14px;padding:14px 32px;min-height:56px;cursor:pointer}
+.js .big{display:inline-block}
+.big:hover{background:var(--accent-d)}
+#sum{list-style:none;padding:0;margin:10px 0}
+#sum li{padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0;background:#fbfcfe;display:flex;gap:10px;align-items:flex-start;font-size:1rem;line-height:1.5}
+#sum li.y{background:var(--ok-bg);border-color:var(--ok-line)}
+#sum .m{flex:none;font-weight:700;width:1.6em}
+#sum a{word-break:normal}
+.head{display:none}
+/* JS on: one card at a time */
+.js .head{display:block;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;margin-bottom:10px}
+.js .hrow{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}
+.js #prog{font-size:1.1rem}
+.backlink{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 4px;font-size:.9rem;font-weight:700;line-height:1.2;color:var(--accent-d);text-decoration:underline;white-space:nowrap}
+.js #secname{font-size:1rem;color:var(--accent-d);text-align:right}
+.js .bar{height:8px;background:#d9e1f0;border-radius:99px;margin-top:6px;overflow:hidden}
+.js .bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .25s}
+.js .card{display:none}
+.js .card.on{display:block;animation:in .25s ease-out}
+.js .wrap{padding-bottom:120px}
+@keyframes in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.js .card.back.on{animation-name:inb}
+@keyframes inb{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+nav.nav{display:none}
+.js nav.nav{display:flex;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(243,246,251,.96);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));max-width:none;justify-content:center}
+.nav button{font:inherit;font-weight:700;font-size:1.2rem;min-height:58px;border-radius:14px;border:2px solid var(--accent);cursor:pointer}
+.nav .prev{flex:1;max-width:240px;background:#fff;color:var(--accent-d)}
+.nav .next{flex:2;max-width:380px;background:var(--accent);color:#fff}
+.nav button:disabled{opacity:.45;cursor:not-allowed}
+.reset{background:none;border:0;color:var(--sub);text-decoration:underline;font:inherit;font-size:.9rem;cursor:pointer;padding:8px 0;display:none}
+.js .reset{display:inline}
+@media (prefers-reduced-motion:reduce){.js .card.on,.js .card.back.on{animation:none}.js .bar i{transition:none}}
+.os-mac .only-win,.os-win .only-mac,.os-none .only-mac{display:none}
+.macnote{display:none}
+.os-none .macnote{display:block}
+html:not(.js) .only-win::before,html:not(.js) .only-mac::before{font-weight:700;color:var(--accent-d)}
+html:not(.js) .only-win::before{content:"【Windows の場合】 "}
+html:not(.js) .only-mac::before{content:"【Mac の場合】 "}
+.oschoose{margin:12px 0 16px;padding:14px 16px;border:2px solid var(--key-line);border-radius:14px;background:#f7faff}
+.oschoose p{margin:6px 0}
+.osbtns{display:none;gap:12px;flex-wrap:wrap;margin:10px 0}
+.js .osbtns{display:flex}
+.osbtns[hidden],.osnow[hidden]{display:none!important}
+.osbtn{flex:1 1 220px;font:inherit;font-weight:700;font-size:1.2rem;min-height:64px;padding:10px 16px;border-radius:14px;border:2px solid var(--accent);background:#fff;color:var(--accent-d);cursor:pointer}
+.osbtn:hover{background:var(--key-bg)}
+.osswitch{font:inherit;font-weight:700;font-size:1rem;min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--accent);background:#fff;color:var(--accent-d);cursor:pointer;margin-left:6px}
+.copy-pre{background:#f1f4f9;border:2px dashed var(--sub);border-radius:12px;padding:12px 14px;margin:6px 0;white-space:pre-wrap;word-break:break-all;font-family:inherit;font-size:1rem;line-height:1.7;user-select:all}
+.copy-btn{display:none;font:inherit;font-weight:700;font-size:1.1rem;min-height:52px;padding:0 20px;border-radius:12px;border:2px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;margin:6px 0}
+.js .copy-btn{display:inline-block}
+.copy-btn:hover{background:var(--accent-d)}
+.nojsnote{display:block}
+.js .nojsnote{display:none}
+
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}
+.top .tl{flex:1;min-width:0}
+.top h1,.top h2{margin-bottom:10px}
+.mas{flex:none;display:flex;align-items:flex-end}
+.mas img{display:block;height:96px;width:auto;max-width:90px;object-fit:contain}
+.mas.lg img{height:130px;max-width:110px}
+.mas img.pop{animation:pop .6s ease-out}
+@keyframes pop{0%{transform:scale(.6)}55%{transform:scale(1.18)}100%{transform:scale(1)}}
+.bubble{position:relative;display:inline-block;background:#fff8e1;border:2px solid #e0b84a;border-radius:14px;padding:4px 12px;font-size:1rem;line-height:1.5;margin:2px 14px 6px 0;color:var(--text)}
+.bubble::after{content:"";position:absolute;right:-10px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:10px solid #e0b84a;border-right:0}
+@media (min-width:600px){.mas img{height:130px;max-width:120px}.mas.lg img{height:170px;max-width:150px}}
+@media (prefers-reduced-motion:reduce){.mas img.pop{animation:none}}
+@media print{
+ body{background:#fff;font-size:12pt}
+ .head,nav.nav,.reset,.big,.osbtns,.osswitch,.macnote{display:none!important}
+ .os-mac .only-win,.os-win .only-mac,.os-none .only-mac{display:revert!important}
+ .only-win::before,.only-mac::before{font-weight:700}
+ .only-win::before{content:"【Windows の場合】 "}
+ .only-mac::before{content:"【Mac の場合】 "}
+ .js .card{display:block!important;animation:none}
+ .mas img.pop{animation:none}
+ .card{break-inside:avoid;box-shadow:none;margin:0 0 10pt;padding:12pt}
+ .js .wrap{padding-bottom:0}
+ a{color:#000}
+ details{display:block}
+ .done input{width:20px;height:20px}
+}
+.shot{margin:10px 0}.shot img{max-width:100%;height:auto;border-radius:10px;border:1px solid #ccd;display:block}.shot figcaption{font-size:.85rem;color:#555;margin-top:4px}@media print{.shot{break-inside:avoid}.shot img{max-width:80%}}
+.must{border:4px solid #e00000;background:#fff0f0;border-radius:14px;padding:12px 16px;margin:18px 0}
+.must .must-h{font-size:1.3rem;font-weight:800;color:#c00000;line-height:1.5;margin:0 0 6px}
+.must .must-ng{color:#c00000;font-weight:700}
+.must .shot img{border:2px solid #e00000}
+@media print{.must{break-inside:avoid;border-color:#000;background:#fff}.must .must-h,.must .must-ng{color:#000}}
+
+.first{margin:14px 0}
+.first .ribbon{display:inline-block;background:#c00000;color:#fff;font-weight:800;font-size:1.1rem;line-height:1.4;padding:4px 16px;border-radius:8px 8px 0 0;letter-spacing:.05em}
+.first .arrow{color:#c00000;font-size:1.8rem;line-height:1;margin:0 0 2px 22px;font-weight:800}
+.first .must{margin:0;border-width:5px;background:#ffe3e3;box-shadow:0 4px 14px rgba(192,0,0,.35)}
+.first .must .must-h{font-size:1.5rem}
+.hl{font-weight:800;background:linear-gradient(transparent 55%,#ffe066 55%)}
+.pbox{border-radius:12px;padding:8px 14px;margin:10px 0;background:#fff}
+.pbox .pl{display:block;font-weight:800;margin:0 0 2px}
+.pbox p{margin:4px 0}
+.pbox.pok{border:2px solid var(--ok-line);background:var(--ok-bg)}
+.pbox.pok .pl{color:#1f6a37}
+.pbox.png{border:3px solid var(--warn-line);background:var(--warn-bg)}
+.pbox.png .pl{color:#8a5a00}
+.mas .bubble{margin:0 0 12px;padding:3px 10px;font-size:.85rem;font-weight:700;min-width:150px;max-width:170px;text-align:center}
+.mas .bubble::after{right:auto;left:50%;top:auto;bottom:-10px;margin:0 0 0 -6px;border:6px solid transparent;border-top:10px solid #e0b84a;border-bottom:0;border-left-color:transparent}
+.mas{flex-direction:column;align-items:center}
+@media (max-width:520px){.first .ribbon{font-size:1rem}.first .must .must-h{font-size:1.3rem}
+.top{flex-direction:column}.top .mas,.top .mas.lg{align-self:flex-end;flex-direction:row;align-items:flex-end}
+.mas .bubble{min-width:140px;max-width:160px;font-size:.8rem;margin:0 14px 6px 0}
+.mas .bubble::after{right:-10px;left:auto;top:50%;bottom:auto;margin:-6px 0 0 0;border:6px solid transparent;border-left:10px solid #e0b84a;border-right:0}}
+.steps{counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:8px 10px 8px 2.8em;text-indent:0;border:1px solid var(--line);border-radius:10px;background:#fbfcfe;margin:8px 0}
+.steps li::before{content:counter(s);position:absolute;left:8px;top:8px;width:1.7em;height:1.7em;border-radius:50%;background:var(--accent);color:#fff;text-align:center;font-weight:800;line-height:1.7em;font-size:.95rem}
+.todo{margin:0 0 8px;color:var(--sub);font-size:.95rem;line-height:1.5}
+.todo b{color:var(--accent-d)}
+.card[data-sec^="前半"]{border-top:6px solid var(--accent)}
+.card[data-sec^="後半"]{border-top:6px solid var(--ok-line)}
+.tblwrap tbody tr:nth-child(even){background:#f1f5fb}
+.tblwrap tr.rw td{background:var(--warn-bg);font-weight:700}
+.tblwrap tr.rw td:first-child{border-left:5px solid var(--warn-line)}
+code{background:#eef1f6;border-radius:4px;padding:0 4px;font-size:.92em;word-break:break-all}
+.tblwrap{overflow-x:auto;margin:10px 0}
+.tblwrap table{border-collapse:collapse;width:100%;font-size:.95rem;line-height:1.5}
+.tblwrap th,.tblwrap td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.tblwrap th{background:var(--key-bg);color:var(--key-text);white-space:nowrap}
+.card ul.l ul.l{margin:4px 0}
+.card .copy-wrap{margin:4px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="head" role="group" aria-label="進み具合">
+ <div class="hrow"><span id="prog" aria-live="polite">1 / 1</span><span class="hright"><a class="backlink" href="../">← 総合ガイド</a><span id="secname"></span></span></div>
+ <div class="bar" aria-hidden="true"><i id="barfill"></i></div>
+</div>
+
+<main id="cards">
+
+<!-- 1 このステップでやること -->
+<article class="card" id="card-1" data-sec="はじめに" data-t="このステップでやること">
+<a href="../" style="display:inline-block;font-size:.85rem;font-weight:400;line-height:1.4;margin:0 0 8px;color:var(--accent)">← 総合ガイドへ</a>
+ <div class="top">
+  <div class="tl">
+   <span class="sec">ステップ9</span>
+  <h1>出品の数字の分析ツールを入れる</h1>
+  </div>
+  <div class="mas lg"><span class="bubble">合宿の前に入れます！</span><img class="pop" src="img/sensei1.png" alt="" width="110" height="130"></div>
+ </div>
+ <p><b>目的：売れたデータで、「何を出すか」の精度を上げる道具を入れます。</b></p>
+ <p>自分の eBay の数字（出品・閲覧・広告・注文）を、毎日、自分のパソコンに貯めます。貯まった数字が、次に何を出すかを決める材料になります。<span class="hl">決めるのは、あなたです。</span></p>
+ <span class="lbl">なぜ、合宿の前に入れるのか</span>
+ <ul class="l">
+  <li>数字は、入れてすぐにはそろいません。画面がそろうまでに<b>数日かかります</b>。</li>
+  <li>先に入れて毎日動かしておけば、当日までにデータが貯まっています。</li>
+  <li>当日は、入れる作業ではなく、<b>使い方</b>に集中できます。</li>
+ </ul>
+ <p class="note">下の「はじめる」（または「次へ」）を押して進みます。全部で <span class="total">10</span> 枚です。</p>
+ <button type="button" class="big" data-go="next">はじめる</button>
+</article>
+
+<!-- 2 何ができる道具か -->
+<article class="card" id="card-2" data-sec="はじめに" data-t="何ができる道具か">
+ <div class="top">
+  <div class="tl">
+   <span class="sec">はじめに</span>
+  <h2>何ができる道具か</h2>
+  <p class="todo">このカードでやること：<b>読んで知る</b></p>
+  </div>
+  <div class="mas"><span class="bubble">出品は変えません</span><img class="pop" src="img/sensei2.png" alt="" width="90" height="96"></div>
+ </div>
+ <ul class="list5">
+  <li><b>画面</b><br>数字をグラフにした画面（1枚の HTML ファイル）です。ダブルクリックで開けます。</li>
+  <li><b>朝の要約</b><br>毎朝、数字の変わりを短い文章にまとめます。</li>
+  <li><b>AI に数字を聞く</b><br>「先週よく見られた出品は？」のように、AI に質問できます（任意。当日でも入れられます）。</li>
+ </ul>
+ <div class="must">
+  <p class="must-h">出品は変えない道具です</p>
+  <p><b>eBay の出品は、一切変えません。</b>出品・値下げ・終了などの書き込みは、できない作りです。（eBay に『広告のレポートを作ってください』と頼む依頼だけは送ります。出品も広告も変わりません。）</p>
+  <p>貯めた数字は、<b>自分のパソコンの中</b>だけに置かれます。</p>
+ </div>
+ <div class="must">
+  <p class="must-h">これは「ひな形」です。完成品ではありません</p>
+  <p>今は、<b>eBay から今の時点で取れそうな数字を、ひと通り取っているだけ</b>です。</p>
+  <p>ここから、自分で育てていきます。</p>
+  <ul>
+   <li>自分が欲しい数字に<b>絞る</b></li>
+   <li>要らない数字は<b>外す</b></li>
+   <li>新しい分析の数字を<b>足す</b></li>
+  </ul>
+  <p>そして、<b>どの数字とどの数字を組み合わせてグラフにするか</b>。ここが、<span class="hl">あなたの力の見せ所</span>です。AI に相談しながら作り変えられます。</p>
+ </div>
+ <span class="lbl">できたら</span>
+ <div class="after">どんな道具か、分かった。</div>
+ <label class="done"><input type="checkbox" data-k="s9c2"> 読んだ</label>
+</article>
+
+<!-- 3 始める前に -->
+<article class="card" id="card-3" data-sec="はじめる前に" data-t="始める前に">
+ <div class="top">
+  <div class="tl">
+   <span class="sec">はじめる前に</span>
+  <h2>始める前に</h2>
+  <p class="todo">このカードでやること：<b>済んでいることを確かめる</b></p>
+  </div>
+  <div class="mas"><span class="bubble">先に、ステップ8です</span><img class="pop" src="img/sensei1.png" alt="" width="90" height="96"></div>
+ </div>
+ <div class="must">
+  <p class="must-h">ステップ8（キーを取る）が、先に終わっていること</p>
+  <p>この道具は、ステップ8の前半（STEP08-1）で作った<b>キーのファイルを、そのまま使います</b>。新しいキーは要りません。</p>
+  <p class="must-ng">ステップ8の前半が済んでいない方は、先にそちらをやってください。</p>
+ </div>
+ <ul class="l">
+  <li>AI は、キーのファイルがあるかを、<b>名前と大きさだけ</b>で確かめます。中身は見ません。</li>
+  <li>キーは、チャットに貼りません。</li>
+ </ul>
+<p>Python（STEP02 で入れたもの）が動くことも必要です。AI が最初に確かめます。</p>
+ <div class="warn"><p><b>Windows の方へ：</b>この道具は、<span class="hl">Windows のパソコンでは、まだ試していません</span>。動作を確かめたのは Mac です。</p><p>エラーが出ても、<b>あわてなくて大丈夫です</b>。AI が出た文をそのまま見せてくるので、止まって、合宿の LINE グループで椛島までお知らせください。</p></div>
+ <span class="lbl">できたら</span>
+ <div class="after">ステップ8の前半が終わっている。</div>
+ <label class="done"><input type="checkbox" data-k="s9c3"> 済んでいる</label>
+</article>
+
+<!-- 4 AI に渡す1文 -->
+<article class="card" id="card-4" data-sec="はじめる" data-t="AI に渡す1文">
+ <div class="top">
+  <div class="tl">
+   <span class="sec">はじめる</span>
+  <h2>AI に、次の1文を貼る</h2>
+  <p class="todo">このカードでやること：<b>コピーして、AI に貼る</b></p>
+  </div>
+  <div class="mas"><span class="bubble">ここはコピーして貼るだけ！</span><img class="pop" src="img/sensei2.png" alt="" width="90" height="96"></div>
+ </div>
+ <span class="lbl">やること</span>
+ <ol class="steps">
+  <li>Claude アプリの左上の <span class="key">&lt;/&gt;</span>（Code）を押して、<b><span class="hl">新しい会話</span></b>を開きます。</li>
+  <li>すぐ下の枠の文章を、<b><span class="hl">📋 コピー</span></b>のボタンでコピーして、入力欄に貼り付けて送ります。</li>
+ </ol>
+ <span class="lbl">貼る1文（コピーして使います）</span>
+ <div class="copy-wrap">
+  <pre class="copy-pre" id="copyText1">GitHub の非公開リポジトリ ebay-ai-camp/ai-camp-files を、ホームフォルダの直下に gh repo clone ebay-ai-camp/ai-camp-files で取ってきてください。すでに同じフォルダがあれば、その中で git pull をして最新にしてください。取ってこられないときは『招待の承認がまだか、GitHub のログインが切れているかもしれません』と私に伝えて止まってください。取ってきたら、その中の STEP09_マーケティングツール.md だけを読んで、書いてある通りに進めてください。</pre>
+  <button type="button" class="copy-btn" id="copyBtn1" data-target="copyText1" data-msg="copyMsg1">📋 コピー</button>
+ </div>
+ <p class="note" id="copyMsg1" aria-live="polite"></p>
+ <div class="must">
+  <p class="must-h">途中で止まっても、同じ1文で大丈夫です</p>
+  <p>あとで戻るときも、この1文を貼れば、AI が確かめて続きから進めます。</p>
+  <p class="must-ng">パスワードやキーの値は、チャットに貼らない。</p>
+ </div>
+ <span class="lbl">できたら</span>
+ <div class="after">AI が手順書を読み、「パソコンは Windows ですか？ Mac ですか？」などと聞いてきた。</div>
+ <label class="done"><input type="checkbox" data-k="s9c4"> できた</label>
+</article>
+
+<!-- 5 AI が聞いてくること -->
+<article class="card" id="card-5" data-sec="進め方" data-t="AI が聞いてくること">
+ <div class="top">
+  <div class="tl">
+   <span class="sec">進め方</span>
+  <h2>AI が聞いてくること（8つの段）</h2>
+  <p class="todo">このカードでやること：<b>読むだけ</b></p>
+  </div>
+  <div class="mas"><span class="bubble">1段ずつ進みます</span><img class="pop" src="img/sensei1.png" alt="" width="90" height="96"></div>
+ </div>
+ <div class="tblwrap"><table>
+  <thead><tr><th>段</th><th>AI が言うこと</th><th>あなたがやること</th><th>eBay と通信</th></tr></thead>
+  <tbody>
+   <tr><td>1 置く</td><td>キーのファイルを確かめて、道具をホームフォルダに置きます</td><td>Windows か Mac かを答える。同じ名前がすでにあれば、どうするか答える</td><td>しない</td></tr>
+   <tr><td>2 見本を写す</td><td>設定の見本を、自分用にコピーします</td><td>特にありません</td><td>しない</td></tr>
+   <tr><td>3 出品者 ID</td><td>出品者 ID を聞きます</td><td>自分の eBay ユーザー名を伝える</td><td>しない</td></tr>
+   <tr><td>4 通信なしの確認</td><td>設定を確かめて、「結果: 問題なし」と出します</td><td>結果を読む</td><td>しない</td></tr>
+   <tr class="rw"><td>5 通信ありの確認</td><td>「進めてよいですか？」と聞きます</td><td>答える</td><td>する（出品は変わりません）</td></tr>
+   <tr class="rw"><td>6 最初の収集</td><td>「時間がかかります。進めてよいですか？」と聞きます</td><td>答えて、待つ</td><td>する（出品は変わりません）</td></tr>
+   <tr><td>7 画面を開く</td><td>画面を作って、開き方を伝えます</td><td>ダブルクリックで開く</td><td>しない</td></tr>
+   <tr class="rw"><td>8 毎日の自動実行</td><td>「登録してよいですか？」と聞きます</td><td>パソコンが起きている時刻に、時刻を決めて、答える</td><td>確認のため1回する</td></tr>
+  </tbody>
+ </table></div>
+ <div class="must">
+  <p class="must-h">色のついた行（5・6・8）は、AI が必ず止まります</p>
+  <p>eBay につながる前や、パソコンに設定を足す前に、AI は<b>あなたの「はい」を待ちます</b>。読んでから答えてください。</p>
+  <p class="must-ng">毎日の自動実行は、AI が勝手に登録することはありません。</p>
+ </div>
+ <span class="lbl">できたら</span>
+ <div class="after">AI が聞いてくることの流れが、分かった。</div>
+ <label class="done"><input type="checkbox" data-k="s9c5"> 読んだ</label>
+</article>
+
+<!-- 6 止まる所 -->
+<article class="card" id="card-6" data-sec="進め方" data-t="止まる所">
+ <div class="top">
+  <div class="tl">
+   <span class="sec">進め方</span>
+  <h2>止まる所（確認を求められたら）</h2>
+  <p class="todo">このカードでやること：<b>読むだけ</b></p>
+  </div>
+  <div class="mas"><span class="bubble">読んでから答えます</span><img class="pop" src="img/sensei3.png" alt="" width="90" height="96"></div>
+ </div>
+ <p>AI が「進めてよいですか？」と聞いてきたら、<b>何をするかを読んでから</b>答えてください。</p>
+ <ul class="l">
+  <li>聞かれる内容は、<b>何をするか</b>と、<b>eBay につながるか</b>です。</li>
+  <li>分からなければ、「どういう意味ですか？」と聞き返して大丈夫です。</li>
+  <li>やめたいときは、「止まって」と伝えます。</li>
+ </ul>
+ <div class="pbox pok"><span class="pl">✅ こう答える</span><p>「はい、進めてください」</p></div>
+ <div class="pbox png"><span class="pl">✋ 迷ったら</span><p>答えずに、「ここで止まってください」と伝えます。</p></div>
+ <span class="lbl">できたら</span>
+ <div class="after">止まる所の読み方が、分かった。</div>
+ <label class="done"><input type="checkbox" data-k="s9c6"> 読んだ</label>
+</article>
+
+<!-- 7 待つ所 -->
+<article class="card" id="card-7" data-sec="進め方" data-t="待つ所">
+ <div class="top">
+  <div class="tl">
+   <span class="sec">進め方</span>
+  <h2>待つ所（最初の収集）</h2>
+  <p class="todo">このカードでやること：<b>読むだけ</b></p>
+  </div>
+  <div class="mas"><span class="bubble">待つのも作業です</span><img class="pop" src="img/sensei2.png" alt="" width="90" height="96"></div>
+ </div>
+ <div class="must">
+  <p class="must-h">最初の収集は、時間がかかります。途中で止めないでください</p>
+  <p>注文を過去までさかのぼって読み、広告のレポートが出るのを待つので、<b>長くかかります</b>（広告だけで10分近くかかることがあります）。</p>
+  <p class="must-ng">画面が止まって見えても、閉じない。</p>
+ </div>
+ <ul class="l">
+  <li>終わると、AI が結果を見せます。</li>
+  <li>「続きは次回」のような警告が出ても、<b>正常です</b>。残りは、次の毎日の実行が続けて読みます。</li>
+  <li>かかる時間は、まだ測れていません <span class="unk">（未確認）</span>。</li>
+ </ul>
+ <span class="lbl">できたら</span>
+ <div class="after">待ち方が、分かった。</div>
+ <label class="done"><input type="checkbox" data-k="s9c7"> 読んだ</label>
+</article>
+
+<!-- 8 エラーが出たら -->
+<article class="card" id="card-8" data-sec="進め方" data-t="エラーが出たら">
+ <div class="top">
+  <div class="tl">
+   <span class="sec">進め方</span>
+  <h2>エラーが出たら</h2>
+  <p class="todo">このカードでやること：<b>読むだけ</b></p>
+  </div>
+  <div class="mas"><span class="bubble">あわてなくて大丈夫</span><img class="pop" src="img/sensei3.png" alt="" width="90" height="96"></div>
+ </div>
+ <ul class="l">
+  <li>AI は、エラーを<b>自分で直そうとしません</b>。出た文を、そのまま見せて、どうするかを聞いてきます。</li>
+  <li>安全の仕掛けや、確認のテストを、通るように変えることもしません。</li>
+  <li>あなたは、その文を読んで、答えてください。分からなければ、止まってください。</li>
+  <li>Windows で『時刻のデータが無い』と出たら、AI が許可を取ってから、足りない部品を1つだけ追加します。</li>
+ </ul>
+ <div class="warn"><p><b>止まって、椛島に相談してください。</b></p><p>合宿の LINE グループで、出た文をそのまま貼ってお知らせください（キーの値が入っていないか、確かめてから）。合宿の当日もサポートします。</p></div>
+ <span class="lbl">できたら</span>
+ <div class="after">エラーが出たときの動き方が、分かった。</div>
+ <label class="done"><input type="checkbox" data-k="s9c8"> 読んだ</label>
+</article>
+
+<!-- 9 うまくいった印 -->
+<article class="card" id="card-9" data-sec="おわりに" data-t="うまくいった印">
+ <div class="top">
+  <div class="tl">
+   <span class="sec">おわりに</span>
+  <h2>うまくいった印</h2>
+  <p class="todo">このカードでやること：<b>印を確かめる</b></p>
+  </div>
+  <div class="mas"><span class="bubble">この3つが出れば成功！</span><img class="pop" src="img/sensei1.png" alt="" width="90" height="96"></div>
+ </div>
+ <ol class="steps">
+  <li>確認の最後に、<b>「結果: 問題なし」</b>と出る。</li>
+  <li>画面（<code>dashboard/index.html</code>）が<b>開く</b>。最初は、空欄や「データがまだありません」が多くて、正常です。</li>
+  <li>毎日の実行の記録（<code>logs/daily_run.log</code>）が、<b>1行増える</b>。</li>
+ </ol>
+ <p>数字は、<b>数日かけて</b>だんだんそろいます。</p>
+ <div class="after">3つとも確かめられたら、準備は完了です。あとは、毎日の自動実行をそのままにしておきます。</div>
+ <label class="done"><input type="checkbox" data-k="s9c9"> 確かめた</label>
+</article>
+
+<!-- 10 合宿当日 -->
+<article class="card" id="card-10" data-sec="おわりに" data-t="合宿当日">
+ <div class="top">
+  <div class="tl">
+   <span class="sec">おわりに</span>
+  <h2>合宿当日は</h2>
+  <p class="todo">このカードでやること：<b>読むだけ</b></p>
+  </div>
+  <div class="mas"><span class="bubble">おつかれさまでした！</span><img class="pop" src="img/sensei3.png" alt="" width="90" height="96"></div>
+ </div>
+ <p><b>特別な準備は、要りません。</b></p>
+ <ul class="l">
+  <li>それまで、毎日の自動実行を<b>入れたままにして</b>おきます。パソコンが起きている時刻に動く設定にしておきます（寝ている・電源が切れている時刻は、その日は動きません）。</li>
+  <li>パソコンを持ってきてください。</li>
+  <li>AI に数字を聞く道具（MCP）は、まだなら当日に入れられます。</li>
+ </ul>
+ <div class="must">
+  <p class="must-h">この道具の本質</p>
+  <p>画面を、人がじっと見る必要はありません。AI に<b>「これを分析して、結果を教えて」</b>と頼めば、AI が数字をまとめて報告してくれます。<b>判断するのは、あなた</b>です。</p>
+  <p>たとえば：</p>
+  <ul>
+   <li><b>カテゴリーごとに見る</b>：トレカなら、シングルとまとめ売りのどちらが売れているか。どのシリーズにビュー・ウォッチ・販売数が多いか。→ 弱いところを埋めるか、強いところを伸ばすかを決めて、出品につなげる。</li>
+   <li><b>出してから日数が経った出品を見る</b>：→ 残すか、外すか、出し直すかを、数字で決める。</li>
+  </ul>
+ </div>
+ <p>合宿では、この道具の使い方を<b>基本 → 応用 → 実践</b>の順にやります。記事「さあ、自動出品を始めましょう」の<b>8章「計画から始まり、売れたデータで回る循環」</b>で、くわしく説明します。</p>
+ <p><a href="../">← 総合ガイドへ戻る</a></p>
+ <p class="note">この道具は、Mac で動作を確かめています。Windows では、まだ確かめていません。うまくいかないときは、合宿の LINE グループか椛島までお知らせください。</p>
+ <p>お疲れさまでした。</p>
+</article>
+
+</main>
+
+
+<p style="text-align:center"><button type="button" class="reset" id="reset">最初から</button></p>
+</div>
+
+<nav class="nav" aria-label="ページ送り">
+ <button type="button" class="prev" id="prev">戻る</button>
+ <button type="button" class="next" id="next">次へ</button>
+</nav>
+
+<script>
+(function(){
+ var de=document.documentElement;
+ if(de.className.indexOf('js')<0)de.className+=' js';
+ var cards=[].slice.call(document.querySelectorAll('.card'));
+ var N=cards.length,KEY='gasshuku-step9-v1',cur=0,st={};
+ var prog=document.getElementById('prog'),secn=document.getElementById('secname'),fill=document.getElementById('barfill');
+ var prev=document.getElementById('prev'),next=document.getElementById('next');
+ var boxes=[].slice.call(document.querySelectorAll('input[data-k]'));
+ [].forEach.call(document.querySelectorAll('.total'),function(e){e.textContent=N;});
+ function load(){
+  try{var s=JSON.parse(localStorage.getItem(KEY));if(s){cur=parseInt(s.i,10)||0;st=s.c||{};}}catch(e){}
+ }
+ function save(){
+  try{localStorage.setItem(KEY,JSON.stringify({i:cur,c:st}));}catch(e){}
+ }
+ function hashIndex(){
+  var m=/^#card-(\d+)$/.exec(location.hash);
+  if(m){var n=parseInt(m[1],10)-1;if(n>=0&&n<N)return n;}
+  return -1;
+ }
+ function show(i,dir,noFocus){
+  if(i<0)i=0;if(i>=N)i=N-1;
+  var back=(dir<0)||i<cur;
+  cards.forEach(function(c,k){
+   c.classList.remove('on','back');
+   if(k===i){c.classList.add('on');if(back)c.classList.add('back');}
+  });
+  cur=i;
+  prog.textContent=(i+1)+' / '+N;
+  secn.textContent=cards[i].getAttribute('data-prog')||cards[i].getAttribute('data-sec')||'';
+  fill.style.width=((i+1)/N*100)+'%';
+  prev.disabled=(i===0);
+  next.disabled=(i===N-1);
+  save();
+  if(!noFocus){
+   window.scrollTo(0,0);
+   var h=cards[i].querySelector('h1,h2');
+   if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}
+  }
+ }
+ function go(d){show(cur+d,d);}
+
+ load();
+ boxes.forEach(function(b){
+  b.checked=!!st[b.getAttribute('data-k')];
+  b.addEventListener('change',function(){st[b.getAttribute('data-k')]=b.checked;save();});
+ });
+ prev.addEventListener('click',function(){go(-1);});
+ next.addEventListener('click',function(){go(1);});
+ [].forEach.call(document.querySelectorAll('[data-go="next"]'),function(b){b.addEventListener('click',function(){go(1);});});
+ document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  var t=e.target&&e.target.tagName;
+  if(t==='TEXTAREA'||t==='SELECT'||(e.target&&e.target.isContentEditable)||(t==='INPUT'&&e.target.type!=='checkbox'))return;
+  if(e.key==='ArrowRight'){go(1);}else if(e.key==='ArrowLeft'){go(-1);}
+ });
+ window.addEventListener('hashchange',function(){var n=hashIndex();if(n>=0&&n!==cur)show(n,n<cur?-1:1);});
+ document.getElementById('reset').addEventListener('click',function(){
+  if(!window.confirm('チェックを全部消して、最初からやり直します。よろしいですか？'))return;
+  st={};
+  boxes.forEach(function(b){b.checked=false;});
+  show(0,-1);
+ });
+ var opened=[];
+ window.addEventListener('beforeprint',function(){opened=[];[].forEach.call(document.querySelectorAll('details'),function(d){opened.push(d.open);d.open=true;});});
+ window.addEventListener('afterprint',function(){[].forEach.call(document.querySelectorAll('details'),function(d,k){d.open=!!opened[k];});});
+ [].forEach.call(document.querySelectorAll('.copy-btn'),function(cb){
+  var cm=document.getElementById(cb.getAttribute('data-msg')||'copyMsg');
+  var o=cb.textContent;
+  function cmsg(t){if(cm)cm.textContent=t;cb.textContent=t.indexOf('コピーしました')===0?'✅ コピーしました':o;setTimeout(function(){cb.textContent=o;},2500);}
+  cb.addEventListener('click',function(){
+   var el=document.getElementById(cb.getAttribute('data-target'));
+   var text=el?el.textContent:'';
+   function manual(){
+    try{var r=document.createRange();r.selectNodeContents(el);var sl=window.getSelection();sl.removeAllRanges();sl.addRange(r);
+     if(document.execCommand('copy')){cmsg('コピーしました。');return;}}catch(e){}
+    cmsg('自動でコピーできませんでした。枠の文章が選ばれているので、Ctrl+C（Mac は Command+C）でコピーしてください。');
+   }
+   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){cmsg('コピーしました。');},manual);}
+   else{manual();}
+  });
+ });
+ var hi=hashIndex();
+ show(hi>=0?hi:0,1,true);
+})();
+</script>
+</body>
+</html>
